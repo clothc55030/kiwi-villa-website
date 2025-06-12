@@ -787,46 +787,779 @@ body::before {
 .feature-card:nth-child(3) { animation-delay: 0.3s; }
 .feature-card:nth-child(4) { animation-delay: 0.4s; }
 
-/* Appended from testimonials.css */
-/* 客戶評價頁面樣式 */
+/* From: styles/glassmorphism-ocean.css */
+/* 玻璃擬態 + 莫蘭迪海洋沙灘主題樣式 - Glassmorphism Morandi Ocean Beach Theme */
 
-/* 評分概覽區域 */
-.rating-overview {
-    margin: 2rem 0;
-    padding: 2rem 0;
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-    border-radius: 12px;
+/* 莫蘭迪海洋沙灘主題色彩變數 */
+:root {
+    /* 莫蘭迪海洋沙灘漸變色彩 - 柔和低飽和度 */
+    --morandi-ocean-gradient: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    --morandi-ocean-overlay: rgba(255, 255, 255, 0.2);
+    --morandi-ocean-text-primary: #2D3748;
+    --morandi-ocean-text-secondary: #4A5568;
+    --morandi-ocean-text-light: #718096;
+    --morandi-ocean-background-light: #F7FAFC;
+    --morandi-ocean-background-white: #FFFFFF;
+    --morandi-ocean-border-color: #E2E8F0;
+    --morandi-ocean-shadow-light: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --morandi-ocean-shadow-medium: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --morandi-ocean-shadow-heavy: 0 10px 15px rgba(0, 0, 0, 0.1);
+    --morandi-ocean-border-radius: 8px;
+    --morandi-ocean-transition: all 0.3s ease;
 }
 
-.rating-card {
+/* 玻璃擬態樣式 */
+.glassmorphism-ocean {
+    background: var(--morandi-ocean-gradient);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(226, 232, 240, 0.3);
+    border-radius: var(--morandi-ocean-border-radius);
+    padding: 2rem;
+    color: var(--morandi-ocean-text-primary);
+    box-shadow: var(--morandi-ocean-shadow-light);
+    position: relative;
+    overflow: hidden;
+    transition: var(--morandi-ocean-transition);
+}
+
+.glassmorphism-ocean::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(74, 144, 226, 0.03) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 0;
+}
+
+.glassmorphism-ocean:hover::before {
+    opacity: 1;
+}
+
+.glassmorphism-ocean > * {
+    position: relative;
+    z-index: 1;
+}
+
+.glassmorphism-ocean:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--morandi-ocean-shadow-heavy);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.95) 100%);
+}
+
+/* 莫蘭迪海洋沙灘主題樣式 */
+body.morandi-ocean {
+    background: var(--morandi-ocean-gradient);
+    background-attachment: fixed;
+    background-size: 400% 400%;
+    animation: gentleGradientShift 15s ease infinite;
+    color: var(--morandi-ocean-text-primary);
+    font-family: 'Noto Sans TC', sans-serif;
+    line-height: 1.6;
+    position: relative;
+}
+
+body.morandi-ocean::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 25% 25%, rgba(148, 163, 184, 0.08) 2px, transparent 2px),
+        radial-gradient(circle at 75% 75%, rgba(59, 130, 246, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.03) 50%, transparent 50%);
+    background-size: 60px 60px, 40px 40px, 100px 100px;
+    background-position: 0 0, 30px 30px, 0 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.container.morandi-ocean {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.header.morandi-ocean {
+    background: var(--morandi-ocean-background-white);
+    box-shadow: var(--morandi-ocean-shadow-light);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+.navbar.morandi-ocean {
+    padding: 1rem 0;
+}
+
+.navbar.morandi-ocean .container {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 0 2rem;
 }
 
-.rating-summary {
+.nav-brand.morandi-ocean .logo {
+    height: 50px;
+}
+
+.nav-menu.morandi-ocean {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    align-items: center;
+}
+
+.nav-link.morandi-ocean {
+    text-decoration: none;
+    color: var(--morandi-ocean-text-primary);
+    font-weight: 500;
+    transition: var(--morandi-ocean-transition);
+    padding: 0.5rem 1rem;
+    border-radius: var(--morandi-ocean-border-radius);
+}
+
+.nav-link.morandi-ocean:hover,
+.nav-link.morandi-ocean.active {
+    color: var(--primary-color);
+    background-color: rgba(74, 144, 226, 0.1);
+}
+
+.booking-btn.morandi-ocean {
+    background: var(--primary-color);
+    color: white !important;
+}
+
+.booking-btn.morandi-ocean:hover {
+    background: var(--secondary-color) !important;
+    color: white !important;
+}
+
+.hamburger.morandi-ocean {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.hamburger.morandi-ocean .bar {
+    width: 25px;
+    height: 3px;
+    background-color: var(--morandi-ocean-text-primary);
+    margin: 3px 0;
+    transition: var(--morandi-ocean-transition);
+}
+
+.hero.morandi-ocean {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
+    color: white;
+    overflow: hidden;
+    padding-top: 80px;
 }
 
-.overall-rating {
+.hero-image.morandi-ocean {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -2;
+}
+
+.hero-image.morandi-ocean img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero.morandi-ocean::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: -1;
+}
+
+.hero-content.morandi-ocean {
+    z-index: 1;
+    padding: 4rem 0 2rem;
+}
+
+.hero-title.morandi-ocean {
+    font-size: 4rem;
+    font-weight: 700;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero-subtitle.morandi-ocean {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.hero-secondary.morandi-ocean {
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    color: var(--accent-color);
+}
+
+.hero-description.morandi-ocean {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-description.morandi-ocean p {
     margin-bottom: 1rem;
 }
 
-.rating-number {
-    font-size: 4rem;
-    font-weight: bold;
-    color: #4A90E2;
-    line-height: 1;
+.btn-primary.morandi-ocean {
+    display: inline-block;
+    background: var(--accent-color);
+    color: white;
+    padding: 1rem 2rem;
+    text-decoration: none;
+    border-radius: var(--morandi-ocean-border-radius);
+    font-weight: 600;
+    font-size: 1.2rem;
+    transition: var(--morandi-ocean-transition);
+    box-shadow: var(--morandi-ocean-shadow-medium);
 }
 
-.rating-stars {
-    margin: 0.5rem 0;
-    font-size: 1.5rem;
-    color: #ffc107;
+.btn-primary.morandi-ocean:hover {
+    background: #d97726;
+    transform: translateY(-2px);
+    box-shadow: var(--morandi-ocean-shadow-heavy);
 }
+
+.btn-secondary.morandi-ocean {
+    display: inline-block;
+    background: transparent;
+    color: var(--primary-color);
+    padding: 1rem 2rem;
+    text-decoration: none;
+    border-radius: var(--morandi-ocean-border-radius);
+    font-weight: 600;
+    font-size: 1.2rem;
+    transition: var(--morandi-ocean-transition);
+    border: 2px solid var(--primary-color);
+    box-shadow: var(--morandi-ocean-shadow-light);
+}
+
+.btn-secondary.morandi-ocean:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: var(--morandi-ocean-shadow-heavy);
+}
+
+.features.morandi-ocean {
+    padding: 5rem 0;
+    background: linear-gradient(135deg, rgba(248, 250, 252, 0.9) 0%, rgba(241, 245, 249, 0.95) 100%);
+    position: relative;
+    backdrop-filter: blur(1px);
+}
+
+.features.morandi-ocean::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 35px,
+            rgba(148, 163, 184, 0.03) 35px,
+            rgba(148, 163, 184, 0.03) 70px
+        ),
+        radial-gradient(circle at 20% 80%, rgba(59, 130, 246, 0.05) 0%, transparent 70%),
+        radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.04) 0%, transparent 70%);
+    background-size: 100px 100px, 800px 800px, 600px 600px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.features.morandi-ocean .container {
+    position: relative;
+    z-index: 1;
+}
+
+.section-title.morandi-ocean {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 3rem;
+    color: var(--morandi-ocean-text-primary);
+}
+
+.features-grid.morandi-ocean {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.feature-card.morandi-ocean {
+    background: var(--morandi-ocean-background-white);
+    padding: 2rem;
+    border-radius: var(--morandi-ocean-border-radius);
+    text-align: center;
+    box-shadow: var(--morandi-ocean-shadow-light);
+    transition: var(--morandi-ocean-transition);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.9) 100%);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(226, 232, 240, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card.morandi-ocean::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(74, 144, 226, 0.03) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 0;
+}
+
+.feature-card.morandi-ocean:hover::before {
+    opacity: 1;
+}
+
+.feature-card.morandi-ocean > * {
+    position: relative;
+    z-index: 1;
+}
+
+.feature-card.morandi-ocean:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--morandi-ocean-shadow-heavy);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.95) 100%);
+}
+
+.feature-icon.morandi-ocean {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.feature-card.morandi-ocean h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--morandi-ocean-text-primary);
+}
+
+.feature-card.morandi-ocean p {
+    color: var(--morandi-ocean-text-secondary);
+    line-height: 1.6;
+}
+
+.contact-info.morandi-ocean {
+    background-color: #f9f9f9;
+    padding: 60px 0;
+    margin-top: 60px;
+    background: linear-gradient(135deg, rgba(241, 245, 249, 0.8) 0%, rgba(248, 250, 252, 0.9) 50%, rgba(226, 232, 240, 0.7) 100%);
+    position: relative;
+}
+
+.contact-info.morandi-ocean::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(circle at 25% 25%, rgba(59, 130, 246, 0.04) 2px, transparent 2px),
+        radial-gradient(circle at 75% 75%, rgba(16, 185, 129, 0.04) 1px, transparent 1px),
+        repeating-linear-gradient(
+            60deg,
+            transparent,
+            transparent 50px,
+            rgba(148, 163, 184, 0.02) 50px,
+            rgba(148, 163, 184, 0.02) 100px
+        );
+    background-size: 80px 80px, 60px 60px, 200px 200px;
+    background-position: 0 0, 40px 40px, 0 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.contact-info.morandi-ocean .container {
+    position: relative;
+    z-index: 1;
+}
+
+.contact-grid.morandi-ocean {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.contact-item.morandi-ocean h3 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: #333;
+    position: relative;
+}
+
+.contact-item.morandi-ocean h3:after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 40px;
+    height: 3px;
+    background-color: #4A90E2;
+}
+
+.contact-item.morandi-ocean p {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.contact-item.morandi-ocean p i {
+    margin-right: 10px;
+    color: #4A90E2;
+    width: 20px;
+    text-align: center;
+}
+
+.contact-item.morandi-ocean p a {
+    color: inherit !important;
+    text-decoration: none !important;
+    transition: all 0.3s ease;
+    display: inline-block;
+    border-radius: 4px;
+    padding: 2px 4px;
+    margin: -2px -4px;
+}
+
+.contact-item.morandi-ocean p a:hover {
+    color: #4A90E2 !important;
+    background-color: rgba(74, 144, 226, 0.1);
+    transform: translateX(3px);
+}
+
+.contact-item.morandi-ocean p a:hover i {
+    color: #357ABD;
+}
+
+.contact-link.morandi-ocean {
+    position: relative;
+}
+
+.contact-link.morandi-ocean:hover {
+    cursor: pointer;
+}
+
+.contact-item.morandi-ocean p a[href*="line.me"]:hover {
+    background-color: rgba(0, 195, 0, 0.1);
+    color: #00c300 !important;
+}
+
+.contact-item.morandi-ocean p a[href*="line.me"]:hover i {
+    color: #00c300;
+}
+
+.contact-item.morandi-ocean p a[href^="tel:"]:hover {
+    background-color: rgba(34, 139, 34, 0.1);
+    color: #228B22 !important;
+}
+
+.contact-item.morandi-ocean p a[href^="tel:"]:hover i {
+    color: #228B22;
+}
+
+.contact-item.morandi-ocean p a[href^="mailto:"]:hover {
+    background-color: rgba(220, 20, 60, 0.1);
+    color: #DC143C !important;
+}
+
+.contact-item.morandi-ocean p a[href^="mailto:"]:hover i {
+    color: #DC143C;
+}
+
+.social-links.morandi-ocean {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.social-link.morandi-ocean {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: #4A90E2;
+    color: white;
+    border-radius: 50%;
+    font-size: 20px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    text-decoration: none;
+}
+
+.social-link.morandi-ocean:hover {
+    background-color: #357ABD;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+}
+
+.social-link.morandi-ocean i {
+    font-size: 20px;
+}
+
+.footer.morandi-ocean {
+    background: var(--morandi-ocean-text-primary);
+    color: white;
+    padding: 2rem 0;
+    text-align: center;
+}
+
+.footer-content.morandi-ocean p {
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .hero.morandi-ocean {
+        padding-top: 60px;
+    }
+    
+    .nav-menu.morandi-ocean {
+        position: fixed;
+        left: -100%;
+        top: 80px;
+        flex-direction: column;
+        background-color: var(--morandi-ocean-background-white);
+        width: 100%;
+        text-align: center;
+        transition: var(--morandi-ocean-transition);
+        box-shadow: var(--morandi-ocean-shadow-medium);
+        padding: 2rem 0;
+    }
+
+    .nav-menu.morandi-ocean.active {
+        left: 0;
+    }
+
+    .hamburger.morandi-ocean {
+        display: flex;
+    }
+
+    .hamburger.morandi-ocean.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger.morandi-ocean.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .hamburger.morandi-ocean.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    .hero-title.morandi-ocean {
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle.morandi-ocean {
+        font-size: 1.2rem;
+    }
+
+    .hero-secondary.morandi-ocean {
+        font-size: 1.8rem;
+    }
+
+    .hero-description.morandi-ocean {
+        font-size: 1rem;
+    }
+
+    .container.morandi-ocean {
+        padding: 0 15px;
+    }
+
+    .features-grid.morandi-ocean {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-grid.morandi-ocean {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .footer-content.morandi-ocean p {
+        font-size: 0.9rem;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content.morandi-ocean {
+        padding-top: 2.5rem;
+    }
+    
+    .hero-title.morandi-ocean {
+        font-size: 2rem;
+    }
+
+    .hero-secondary.morandi-ocean {
+        font-size: 1.5rem;
+    }
+
+    .section-title.morandi-ocean {
+        font-size: 2rem;
+    }
+
+    .feature-card.morandi-ocean {
+        padding: 1.5rem;
+    }
+    
+    .footer-content.morandi-ocean p {
+        font-size: 0.8rem;
+        white-space: nowrap;
+        padding: 0 10px;
+    }
+}
+
+@media (max-width: 360px) {
+    .footer-content.morandi-ocean p {
+        display: none;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pageHeaderFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes gentleGradientShift {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes subtleOverlayShift {
+    0%, 100% {
+        background-position: 0% 0%;
+    }
+    33% {
+        background-position: 100% 100%;
+    }
+    67% {
+        background-position: 0% 100%;
+    }
+}
+
+@keyframes gentleGlow {
+    0%, 100% {
+        text-shadow: 1px 1px 3px rgba(0,0,0,0.4), 0 0 10px rgba(255,255,255,0.2);
+    }
+    50% {
+        text-shadow: 1px 1px 3px rgba(0,0,0,0.4), 0 0 20px rgba(255,255,255,0.4), 0 0 30px rgba(255,255,255,0.1);
+    }
+}
+
+@keyframes gentleLineShimmer {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes floatParticle1 {
+    0%, 100% {
+        transform: translateY(0px) translateX(0px);
+        opacity: 0.4;
+    }
+    25% {
+        transform: translateY(-20px) translateX(10px);
+        opacity: 0.6;
+    }
+    50% {
+        transform: translateY(-10px) translateX(-5px);
+        opacity: 0.8;
+    }
+    75% {
+        transform: translateY(-25px) translateX(15px);
+        opacity: 0.5;
+    }
+}
+
+@keyframes floatParticle2 {
+    0%, 100% {
+        transform: translateY(0px) translateX(0px);
+        opacity: 0.3;
+    }
+    33% {
+        transform: translateY(-15px) translateX(-10px);
+        opacity: 0.5;
+    }
+    67% {
+        transform: translateY(-30px) translateX(8px);
+        opacity: 0.7;
+    }
+}
+
+.feature-card {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.feature-card:nth-child(1) { animation-delay: 0.1s; }
+.feature-card:nth-child(2) { animation-delay: 0.2s; }
+.feature-card:nth-child(3) { animation-delay: 0.3s; }
+.feature-card:nth-child(4) { animation-delay: 0.4s; }
 
 .rating-count {
     color: #666;
@@ -1108,492 +1841,6 @@ body::before {
     .elfsight-app-e293512e-82e9-44d4-a2d3-985ea51c4baf [class*="name"],
     .elfsight-app-e293512e-82e9-44d4-a2d3-985ea51c4baf [class*="author"] {
         font-size: 1rem !important;
-    }
-}
-/* From: styles/glassmorphism-ocean.css */
-/* 玻璃擬態 + 莫蘭迪海洋沙灘主題樣式 - Glassmorphism Morandi Ocean Beach Theme */
-
-/* 莫蘭迪海洋沙灘主題色彩變數 */
-:root {
-    /* 莫蘭迪海洋沙灘漸變色彩 - 柔和低飽和度 */
-    --morandi-ocean-light: #f5f7f8;
-    --morandi-ocean-primary: #d6e3e7;
-    --morandi-ocean-secondary: #b8ced4;
-    --morandi-ocean-accent: #9bb0b7;
-    --morandi-sand-light: #f7f5f0;
-    --morandi-sand-warm: #e8e0d5;
-    
-    /* 玻璃擬態色彩 - 增強視覺存在感 */
-    --glass-bg: rgba(255, 255, 255, 0.35);
-    --glass-bg-hover: rgba(255, 255, 255, 0.45);
-    --glass-border: rgba(255, 255, 255, 0.4);
-    --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.25);
-    --glass-shadow-hover: 0 8px 32px rgba(31, 38, 135, 0.35);
-    
-    /* 陽光斑點色彩 */
-    --sunlight-bright: rgba(255, 248, 235, 0.7);
-    --sunlight-medium: rgba(255, 248, 235, 0.5);
-    --sunlight-soft: rgba(255, 248, 235, 0.3);
-    
-    /* 莫蘭迪波紋色彩 */
-    --morandi-wave-primary: rgba(155, 176, 183, 0.25);
-    --morandi-wave-secondary: rgba(184, 206, 212, 0.2);
-    --morandi-wave-accent: rgba(232, 224, 213, 0.2);
-}
-
-/* 莫蘭迪海洋沙灘背景 */
-.ocean-body {
-    background: linear-gradient(135deg, 
-        var(--morandi-ocean-light) 0%, 
-        var(--morandi-ocean-primary) 25%, 
-        var(--morandi-ocean-secondary) 50%, 
-        var(--morandi-sand-light) 75%, 
-        var(--morandi-sand-warm) 100%);
-    background-attachment: fixed;
-    min-height: 100vh;
-    position: relative;
-    overflow-x: hidden;
-}
-
-/* 移除沙紋動畫背景 - 只保留漸變效果 */
-.ocean-body::before {
-    display: none;
-}
-
-/* 移除陽光斑點效果 - 避免方塊紋理 */
-.ocean-body::after {
-    display: none;
-}
-
-/* 沙灘動畫 */
-@keyframes sandFlow {
-    0%, 100% {
-        transform: rotate(0deg) scale(1);
-        opacity: 0.6;
-    }
-    25% {
-        transform: rotate(0.5deg) scale(1.08);
-        opacity: 0.7;
-    }
-    50% {
-        transform: rotate(0deg) scale(1.04);
-        opacity: 0.8;
-    }
-    75% {
-        transform: rotate(-0.5deg) scale(1.08);
-        opacity: 0.7;
-    }
-}
-
-@keyframes sunlightFloat {
-    0% {
-        transform: translateX(-20px) translateY(0) rotate(0deg);
-        opacity: 0.8;
-    }
-    50% {
-        transform: translateX(20px) translateY(-15px) rotate(180deg);
-        opacity: 1;
-    }
-    100% {
-        transform: translateX(-20px) translateY(0) rotate(360deg);
-        opacity: 0.8;
-    }
-}
-
-/* 沙紋裝飾動畫 */
-.wave-decoration {
-    position: absolute;
-    width: 100%;
-    height: 100px;
-    background: linear-gradient(90deg, 
-        transparent 0%, 
-        var(--sand-primary) 50%, 
-        transparent 100%);
-    transform: rotate(-1deg);
-    animation: sandMove 12s ease-in-out infinite;
-}
-
-@keyframes sandMove {
-    0%, 100% {
-        transform: rotate(-1deg) translateX(-30px);
-    }
-    50% {
-        transform: rotate(1deg) translateX(30px);
-    }
-}
-
-/* 覆蓋原始header樣式 */
-.header {
-    background: transparent !important;
-    box-shadow: none !important;
-}
-
-/* 玻璃擬態導航欄 */
-.glass-navbar {
-    background: var(--glass-bg);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: none;
-    border-bottom: 1px solid var(--glass-border);
-    box-shadow: var(--glass-shadow);
-    transition: all 0.3s ease;
-    position: relative;
-    z-index: 1000;
-    border-radius: 0;
-}
-
-.glass-navbar::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(90deg, 
-        transparent 0%, 
-        rgba(255, 255, 255, 0.1) 50%, 
-        transparent 100%);
-    animation: shimmer 3s linear infinite;
-}
-
-@keyframes shimmer {
-    0% {
-        transform: translateX(-100%);
-    }
-    100% {
-        transform: translateX(100%);
-    }
-}
-
-/* 玻璃擬態導航鏈接 - 增強視覺感 */
-.glass-nav-link {
-    background: transparent;
-    color: #2c3e50;
-    padding: 10px 18px;
-    margin: 2px;
-    border-radius: 12px;
-    text-decoration: none;
-    font-weight: 600;
-    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    border: 1px solid transparent;
-    position: relative;
-    text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.9);
-    box-sizing: border-box;
-    display: inline-block;
-    vertical-align: top;
-}
-
-/* 確保覆蓋main.css中的nav-link樣式 - 增強視覺感 */
-.nav-link.glass-nav-link,
-.glass-nav-link.nav-link {
-    background: transparent !important;
-    color: #2c3e50 !important;
-    padding: 10px 18px !important;
-    margin: 2px !important;
-    border-radius: 12px !important;
-    text-decoration: none !important;
-    font-weight: 600 !important;
-    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
-    border: 1px solid transparent !important;
-    position: relative !important;
-    text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.9) !important;
-    box-sizing: border-box !important;
-    display: inline-block !important;
-    vertical-align: top !important;
-    transform: none !important;
-}
-
-.nav-link.glass-nav-link:hover,
-.glass-nav-link.nav-link:hover,
-.nav-link.glass-nav-link.active,
-.glass-nav-link.nav-link.active {
-    background: var(--glass-bg-hover) !important;
-    border-color: rgba(255, 255, 255, 0.4) !important;
-    box-shadow: 
-        0 4px 16px rgba(31, 38, 135, 0.4),
-        inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
-    color: #1a252f !important;
-    text-shadow: 1px 1px 3px rgba(255, 255, 255, 1) !important;
-    transform: none !important;
-}
-
-/* 玻璃擬態按鈕 - 增強視覺感 */
-.glass-btn-primary {
-    background: var(--glass-bg-hover);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid var(--glass-border);
-    border-radius: 16px;
-    padding: 12px 24px;
-    color: #2c3e50;
-    font-weight: 700;
-    text-decoration: none;
-    display: inline-block;
-    box-shadow: var(--glass-shadow);
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-    cursor: pointer;
-    text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.9);
-}
-
-.glass-btn-primary::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(45deg, 
-        rgba(255, 255, 255, 0.1) 0%, 
-        rgba(255, 255, 255, 0.3) 50%, 
-        rgba(255, 255, 255, 0.1) 100%);
-    transform: translateX(-100%);
-    transition: transform 0.6s;
-}
-
-.glass-btn-primary:hover::before {
-    transform: translateX(100%);
-}
-
-.glass-btn-primary:hover {
-    background: rgba(255, 255, 255, 0.3);
-    box-shadow: 
-        0 12px 32px rgba(31, 38, 135, 0.4),
-        inset 0 1px 0 rgba(255, 255, 255, 0.4);
-    color: #1a252f;
-    text-shadow: 1px 1px 3px rgba(255, 255, 255, 1);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-}
-
-/* 導航欄中的玻璃按鈕特殊樣式 */
-.navbar .glass-btn-primary {
-    padding: 8px 16px;
-    border-radius: 12px;
-    font-size: 14px;
-}
-
-/* 玻璃擬態卡片 */
-.glass-card {
-    background: rgba(255, 255, 255, 0.9);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    border: 1px solid rgba(184, 206, 212, 0.5);
-    border-radius: 20px;
-    padding: 24px;
-    box-shadow: 0 8px 32px rgba(44, 62, 80, 0.15);
-    transition: all 0.4s ease;
-    position: relative;
-    overflow: hidden;
-}
-
-.glass-card::before {
-    content: '';
-    position: absolute;
-    top: -2px;
-    left: -2px;
-    right: -2px;
-    bottom: -2px;
-    background: linear-gradient(45deg, 
-        rgba(255, 255, 255, 0.1),
-        rgba(255, 255, 255, 0.05),
-        rgba(255, 255, 255, 0.1));
-    border-radius: 22px;
-    z-index: -1;
-}
-
-.glass-card:hover {
-    background: rgba(255, 255, 255, 0.95);
-    box-shadow: 0 12px 40px rgba(44, 62, 80, 0.2);
-    border: 1px solid rgba(184, 206, 212, 0.6);
-}
-
-/* 玻璃擬態圖標 */
-.glass-icon {
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(184, 206, 212, 0.6);
-    box-shadow: 0 4px 16px rgba(44, 62, 80, 0.15);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 16px;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-}
-
-.glass-icon::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
-    opacity: 0;
-    transition: opacity 0.3s;
-}
-
-.glass-icon:hover::before {
-    opacity: 1;
-}
-
-.glass-icon:hover {
-    box-shadow: 0 8px 24px rgba(44, 62, 80, 0.2);
-    background: rgba(255, 255, 255, 0.95);
-    border: 1px solid rgba(184, 206, 212, 0.8);
-}
-
-.glass-icon i {
-    font-size: 24px;
-    color: #4A90E2 !important;
-    z-index: 1;
-}
-
-/* 玻璃擬態社交鏈接 */
-.glass-social-link {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: var(--glass-bg);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    border: 1px solid var(--glass-border);
-    box-shadow: var(--glass-shadow);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 8px;
-    transition: all 0.3s ease;
-    text-decoration: none;
-    color: #2c3e50;
-    position: relative;
-    overflow: hidden;
-}
-
-.glass-social-link::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
-    opacity: 0;
-    transition: opacity 0.3s;
-}
-
-.glass-social-link:hover::before {
-    opacity: 1;
-}
-
-.glass-social-link:hover {
-    background: var(--glass-bg-hover);
-    box-shadow: 
-        0 8px 24px rgba(31, 38, 135, 0.4),
-        inset 0 1px 0 rgba(255, 255, 255, 0.4);
-    color: #2c3e50;
-    border: 1px solid rgba(255, 255, 255, 0.4);
-}
-
-/* 玻璃擬態聯絡資訊區塊 */
-.glass-contact-item {
-    background: var(--glass-bg);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid var(--glass-border);
-    border-radius: 16px;
-    padding: 24px;
-    box-shadow: var(--glass-shadow);
-    transition: all 0.3s ease;
-    color: #2c3e50;
-}
-
-.glass-contact-item:hover {
-    background: var(--glass-bg-hover);
-    box-shadow: 
-        0 16px 40px rgba(31, 38, 135, 0.4),
-        inset 0 1px 0 rgba(255, 255, 255, 0.3);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-}
-
-.glass-contact-item h3 {
-    color: #2c3e50;
-    margin-bottom: 16px;
-    font-weight: 700;
-}
-
-.glass-contact-item p {
-    color: #34495e;
-    font-weight: 500;
-}
-
-/* 莫蘭迪海洋沙灘主題標題 - 增強視覺感 */
-.ocean-title {
-    color: #2c3e50;
-    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
-    position: relative;
-    font-weight: 700;
-}
-
-.ocean-title::after {
-    content: '';
-    position: absolute;
-    bottom: -8px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 80px;
-    height: 4px;
-    background: linear-gradient(90deg, var(--morandi-ocean-accent), var(--morandi-sand-warm));
-    border-radius: 2px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-
-/* 沙灘主題功能區塊 */
-.ocean-features {
-    position: relative;
-    padding: 60px 0;
-}
-
-.ocean-features::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(180deg, 
-        rgba(184, 206, 212, 0.12) 0%, 
-        rgba(155, 176, 183, 0.06) 50%, 
-        rgba(232, 224, 213, 0.12) 100%);
-    border-radius: 0 0 50px 50px;
-    pointer-events: none;
-}
-
-/* 浮動動畫 */
-.float-animation {
-    animation: floatGentle 6s ease-in-out infinite;
-}
-
-.float-animation:nth-child(2) {
-    animation-delay: -2s;
-}
-
-.float-animation:nth-child(3) {
-    animation-delay: -4s;
-}
-
-@keyframes floatGentle {
-    0%, 100% {
-        transform: translateY(0px);
-    }
-    50% {
-        transform: translateY(-10px);
     }
 }
 
