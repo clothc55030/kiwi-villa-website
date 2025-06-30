@@ -1,20 +1,10 @@
 # build output
-/dist
+dist/
 # generated types
-/.astro
+.astro/
 
 # dependencies
-/node_modules
-/.pnp
-.pnp.js
-
-# misc
-.DS_Store
-*.pem
-
-# generated
-/src/data/blurhashes.json
-/src/content/rooms/*.json
+node_modules/
 
 # logs
 npm-debug.log*
@@ -22,10 +12,6 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# tests
-/coverage
-/playwright-report/
-/test-results/
 
 # environment variables
 .env

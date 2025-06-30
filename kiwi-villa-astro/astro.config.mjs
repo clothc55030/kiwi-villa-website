@@ -2,18 +2,14 @@
 import { defineConfig } from 'astro/config';
 import sitemap from "@astrojs/sitemap";
 import partytown from "@astrojs/partytown";
-import tailwind from "@astrojs/tailwind";
+import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://www.kiwi-villa.com', // Necessary for sitemap
   integrations: [
     sitemap(),
-    partytown(),
-    tailwind({
-      // Example: Disable injecting a basic CSS reset
-      applyBaseStyles: false,
-    }),
+    partytown()
   ],
   build: {
     format: 'file'
