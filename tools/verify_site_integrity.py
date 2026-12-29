@@ -32,7 +32,10 @@ if sys.platform == "win32":
     except Exception:
         pass
 
-SHARED_PAGES = ['index', 'intro', 'rooms', 'location', 'reviews', 'faq', 'policy', 'moses']
+SHARED_PAGES = [
+    'index', 'intro', 'rooms', 'private-villa', 'location', 'reviews',
+    'guides', 'moses', 'fireworks', 'souvenirs', 'experiences', 'faq', 'policy'
+]
 
 
 def read(path):
@@ -133,7 +136,8 @@ def _norm(s):
 
 def _shared_blocks(content):
     pats = {
-        '全螢幕選單': r'<div class="fullscreen-menu".*?</div>\s*</div>',
+        '頂部導覽列': r'<!-- NAV_ACTIONS:BEGIN -->.*?<!-- NAV_ACTIONS:END -->',
+        '全螢幕選單': r'<!-- FULLSCREEN_MENU:BEGIN -->.*?<!-- FULLSCREEN_MENU:END -->',
         '頁尾': r'<footer>.*?</footer>',
         '手機浮動列': r'<div class="mobile-cta-bar".*?</div>',
         'GA4 點擊追蹤': r'<script>\s*// 轉換追蹤（GA4 事件）.*?</script>',

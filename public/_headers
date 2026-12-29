@@ -51,6 +51,21 @@
 /moses
   Cache-Control: public, max-age=3600, must-revalidate
 
+/private-villa
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/guides
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/fireworks
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/souvenirs
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/experiences
+  Cache-Control: public, max-age=3600, must-revalidate
+
 # 住客工具頁（萬泰名產代訂，noindex）
 /wantai
   Cache-Control: public, max-age=3600, must-revalidate
