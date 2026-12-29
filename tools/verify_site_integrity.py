@@ -178,7 +178,14 @@ def verify_sitewide(workspace_dir):
             blocks = _shared_blocks(pages[page])
             for name, block in blocks.items():
                 if base[name] is not None and block != base[name]:
-                    errors.append(f'{page}.html 的「{name}」與 index.html 不一致（共用區塊要 8 頁一起改）')
+                    errors.append(f'{page}.html 的「{name}」與 index.html 不一致（共用區塊要 13 頁一起改）')
+        # 額外防呆：確認每頁都有全螢幕選單開啟樣式與鎖捲動規則（避免 2026-12 experiences.html 選單失效事故重演）
+        for page in SHARED_PAGES:
+            c = pages[page]
+            if not re.search(r'\.fullscreen-menu\.open\s*\{[^}]*opacity\s*:\s*1', c, re.S):
+                errors.append(f'{page}.html 缺少 .fullscreen-menu.open 顯示規則（全螢幕選單會打不開）')
+            if 'html.menu-open' not in c:
+                errors.append(f'{page}.html 缺少 html.menu-open 鎖捲動樣式')
 
     # 7. 每個網頁路徑在 _headers 都要有 Cache-Control（Cloudflare 會把多條規則的同名標頭串起來，所以不放在 /*）
     headers_path = os.path.join(public, '_headers')

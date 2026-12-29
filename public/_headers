@@ -12,8 +12,8 @@
   # 防止 MIME 類型嗅探
   X-Content-Type-Options: nosniff
 
-  # 強制使用 HTTPS（實際送出的是 Cloudflare 區域設定的 HSTS：180 天、includeSubDomains、preload，這裡寫成一樣，免得誤會）
-  Strict-Transport-Security: max-age=15552000; includeSubDomains; preload
+  # 強制使用 HTTPS（實際送出的是 Cloudflare 區域設定的 HSTS：1 年、includeSubDomains、preload，這裡寫成一樣，免得誤會）
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   
   # 控制 Referrer 資訊
   Referrer-Policy: strict-origin-when-cross-origin

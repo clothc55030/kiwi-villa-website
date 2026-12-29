@@ -111,7 +111,7 @@ def parse_month(html_text, year, month):
 
 # ============ 2. 驗證 ============
 def validate(all_days, year):
-    errs = []
+    errs, weekday_fixes = [], []
     expect = (datetime.date(year, 12, 31) - datetime.date(year, 1, 1)).days + 1
     if len(all_days) != expect:
         errs.append(f'天數 {len(all_days)} ≠ {expect}')
@@ -121,15 +121,30 @@ def validate(all_days, year):
         if d['date'] in seen:
             errs.append(f'{d["date"]} 重複')
         seen.add(d['date'])
-        if WEEKDAYS[dt.weekday()] != d['weekday']:
-            errs.append(f'{d["date"]} 星期不符: 表載{d["weekday"]} 曆算{WEEKDAYS[dt.weekday()]}')
+        real_w = WEEKDAYS[dt.weekday()]
+        if real_w != d['weekday']:
+            # 澎管處偶有單月星期欄手打忘記進位（例：116 年 11 月～12/1），記下警告並改採曆法正確星期
+            weekday_fixes.append(f'{d["date"]}（官方表載「{d["weekday"]}」→ 已校正為曆算「{real_w}」）')
+            d['weekday'] = real_w
         if not d['sessions']:
             errs.append(f'{d["date"]} 無場次')
         for s in d['sessions']:
             for k in ('highTide', 'lowTide'):
                 if not TIME_RE.match(s[k]):
                     errs.append(f'{d["date"]} {k} 格式錯: {s[k]}')
-    return errs
+    # 跨月潮汐連續性檢核：防範官方貼錯整年月份表（比對每月底與次月初乾潮時刻差距）
+    by_date = {d['date']: d for d in all_days}
+    for mm in range(1, 12):
+        d1 = (datetime.date(year, mm + 1, 1) - datetime.timedelta(days=1)).isoformat()
+        d2 = datetime.date(year, mm + 1, 1).isoformat()
+        if d1 in by_date and d2 in by_date:
+            lt1 = [to_min(s['lowTide']) for s in by_date[d1]['sessions']]
+            lt2 = [to_min(s['lowTide']) for s in by_date[d2]['sessions']]
+            # 次日乾潮應落在前日某場乾潮後 +10～+120 分鐘（含跨午夜）
+            ok = any(10 <= ((b - a) % 1440) <= 120 for a in lt1 for b in lt2)
+            if not ok:
+                errs.append(f'跨月潮汐不連續：{d1} 乾潮 {lt1} → {d2} 乾潮 {lt2}（可能官方貼錯年份表）')
+    return errs, weekday_fixes
 
 # ============ 3. 加值計算 (月相潮差 + NOAA 日出日落 + 行程時刻) ============
 SYNODIC = 29.530588853
@@ -380,6 +395,13 @@ def update_site(year, version, days, stats, data_refreshed=True):
             open(lp, 'w', encoding='utf-8').write(l2)
         elif f'提供 {yr} 全年奎壁山摩西分海' not in l:
             print('⚠ llms.txt 找不到摩西分海那一行的年份，請手動確認')
+    # guides.html（攻略總覽頁的摩西分海卡片標題年份）
+    gp = os.path.join(PUB, 'guides.html')
+    if os.path.exists(gp):
+        g = open(gp, encoding='utf-8').read()
+        g2 = re.sub(r'(奎壁山摩西分海時間・)\d{4}( 潮汐表查詢)', rf'\g<1>{yr}\g<2>', g)
+        if g2 != g:
+            open(gp, 'w', encoding='utf-8').write(g2)
     # sitemap.xml
     sp = os.path.join(PUB, 'sitemap.xml')
     x = open(sp, encoding='utf-8').read()
@@ -427,13 +449,19 @@ def fetch_and_build(year, out_path):
         print(f'✓ {mm:2d} 月：{len(month_days)} 天 / {sum(len(d["sessions"]) for d in month_days)} 場')
         time.sleep(0.6)
 
-    errs = validate(all_days, year)
+    errs, weekday_fixes = validate(all_days, year)
     if errs:
         print('\n✗ 驗證未通過（官方版式可能調整了，請把以下訊息回報給 Claude）:')
         for e in errs[:10]:
             print('  -', e)
         sys.exit(1)
-    print('\n✓ 驗證通過（天數 / 星期 / 時刻格式）')
+    if weekday_fixes:
+        print(f'\n⚠ 偵測到官方表有 {len(weekday_fixes)} 天星期誤植，已自動以曆法校正（潮汐連續性驗證通過）：')
+        for wf in weekday_fixes[:5]:
+            print('  -', wf)
+        if len(weekday_fixes) > 5:
+            print(f'  ... 等共 {len(weekday_fixes)} 天（最後一筆：{weekday_fixes[-1]}）')
+    print('\n✓ 驗證通過（天數 / 跨月潮汐連續性 / 星期校正 / 時刻格式）')
 
     days, stats = enrich(all_days, year)
 

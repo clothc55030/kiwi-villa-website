@@ -5,14 +5,14 @@
     <script>document.documentElement.classList.replace("no-js","js");</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>奎壁山摩西分海時間・2026 潮汐表查詢｜建議抵達時間｜澎湖期遇度假會館</title>
+    <title>奎壁山摩西分海時間・2027 潮汐表查詢｜建議抵達時間｜澎湖期遇度假會館</title>
     <meta name="description"
-        content="2026 奎壁山摩西分海潮汐表＋時間查詢：不只官方通行時段，直接給你建議抵達時間、最晚回程、合海時刻與潮差分級。全年僅 5 場的完美日出場日期、週末大潮場清單，一頁看懂。">
+        content="2027 奎壁山摩西分海潮汐表＋時間查詢：不只官方通行時段，直接給你建議抵達時間、最晚回程、合海時刻與潮差分級。全年僅 4 場的完美日出場日期、週末大潮場清單，一頁看懂。">
     <meta name="author" content="澎湖期遇度假會館">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.kiwi-villa.com/moses">
-    <meta property="og:title" content="奎壁山摩西分海時間・2026 潮汐表｜建議抵達一眼看懂">
-    <meta property="og:description" content="不只官方通行時段：建議抵達時間、最晚回程死線、合海觀賞時機、當日潮差等級，2026 全年一鍵查詢。">
+    <meta property="og:title" content="奎壁山摩西分海時間・2027 潮汐表｜建議抵達一眼看懂">
+    <meta property="og:description" content="不只官方通行時段：建議抵達時間、最晚回程死線、合海觀賞時機、當日潮差等級，2027 全年一鍵查詢。">
     <meta property="og:image" content="https://www.kiwi-villa.com/assets/og-moses.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -20,8 +20,8 @@
     <meta property="og:locale" content="zh_TW">
     <meta property="og:site_name" content="澎湖期遇度假會館 Kiwi Villa">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="奎壁山摩西分海時間・2026 潮汐表｜建議抵達一眼看懂">
-    <meta name="twitter:description" content="2026 全年摩西分海查詢：建議抵達時間、最晚回程、合海時刻、潮差等級。看懂分海，一次就看到最美的瞬間。">
+    <meta name="twitter:title" content="奎壁山摩西分海時間・2027 潮汐表｜建議抵達一眼看懂">
+    <meta name="twitter:description" content="2027 全年摩西分海查詢：建議抵達時間、最晚回程、合海時刻、潮差等級。看懂分海，一次就看到最美的瞬間。">
     <meta name="twitter:image" content="https://www.kiwi-villa.com/assets/og-moses.jpg">
     <link rel="canonical" href="https://www.kiwi-villa.com/moses">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -1371,11 +1371,56 @@
         }
         body.menu-open .nav-dropdown { display: none !important; }
 
-        /* 2. 全螢幕選單：左右兩欄分區（會館與住宿 / 澎湖攻略） */
+        /* 2. 全螢幕選單：基礎開關動畫＋左右兩欄分區（會館與住宿 / 澎湖攻略） */
         .fullscreen-menu {
-            padding: var(--menu-top) 6% 2rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            background: var(--color-ocean);
+            z-index: 90;
+            display: flex;
+            flex-direction: column;
             justify-content: flex-start;
             align-items: center;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            box-sizing: border-box;
+            --menu-top: 88px;
+            --menu-fit: calc(100vh - var(--menu-top) - 142px);
+            padding: var(--menu-top) 6% 2rem;
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+                        visibility 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: opacity;
+        }
+        @supports (height: 100dvh) {
+            .fullscreen-menu {
+                --menu-fit: calc(100dvh - var(--menu-top) - 142px);
+            }
+        }
+        .fullscreen-menu.open {
+            visibility: visible;
+            opacity: 1;
+        }
+        html.menu-open {
+            overflow: hidden;
+            scrollbar-gutter: stable;
+        }
+        body.menu-open nav {
+            mix-blend-mode: normal !important;
+            color: var(--color-bg) !important;
+            background: transparent !important;
+            box-shadow: none !important;
+        }
+        body.menu-open .logo-img {
+            filter: brightness(0) invert(1) !important;
+        }
+        body.menu-open .noise-overlay {
+            display: none;
         }
         .menu-inner {
             width: 100%;
@@ -1412,13 +1457,42 @@
             text-align: center;
         }
         .fullscreen-menu .menu-link {
+            font-family: var(--font-display);
+            font-style: italic;
+            color: var(--color-bg);
+            text-decoration: none;
             font-size: clamp(1.1rem, calc(var(--menu-fit) * 0.044), 1.85rem);
             padding: 0.35rem 1rem;
             min-height: 44px;
+            box-sizing: border-box;
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                        color 0.15s ease;
         }
+        .fullscreen-menu.open .menu-link {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .fullscreen-menu .menu-link:hover {
+            color: var(--color-accent);
+            transition-delay: 0s, 0s, 0s;
+        }
+        .fullscreen-menu:not(.open) .menu-link {
+            transition-delay: 0s !important;
+        }
+        .fullscreen-menu.open .menu-links a:nth-child(1) { transition-delay: 0.05s, 0.05s, 0s; }
+        .fullscreen-menu.open .menu-links a:nth-child(2) { transition-delay: 0.10s, 0.10s, 0s; }
+        .fullscreen-menu.open .menu-links a:nth-child(3) { transition-delay: 0.15s, 0.15s, 0s; }
+        .fullscreen-menu.open .menu-links a:nth-child(4) { transition-delay: 0.20s, 0.20s, 0s; }
+        .fullscreen-menu.open .menu-links a:nth-child(5) { transition-delay: 0.25s, 0.25s, 0s; }
+        .fullscreen-menu.open .menu-links a:nth-child(6) { transition-delay: 0.30s, 0.30s, 0s; }
+        .fullscreen-menu.open .menu-links a:nth-child(7) { transition-delay: 0.35s, 0.35s, 0s; }
+        .fullscreen-menu.open .menu-links a:nth-child(8) { transition-delay: 0.40s, 0.40s, 0s; }
         .fullscreen-menu .menu-link[aria-current="page"] {
             color: var(--color-accent);
             text-decoration: underline;
@@ -1621,6 +1695,9 @@
             <a href="/reviews" style="color:#F9F7F3;margin:0 1rem;text-decoration:none;">客戶評價</a>
             <a href="/guides" style="color:#F9F7F3;margin:0 1rem;text-decoration:none;">澎湖攻略</a>
             <a href="/moses" style="color:#F9F7F3;margin:0 1rem;text-decoration:none;">摩西分海</a>
+            <a href="/fireworks" style="color:#F9F7F3;margin:0 1rem;text-decoration:none;">花火節攻略</a>
+            <a href="/souvenirs" style="color:#F9F7F3;margin:0 1rem;text-decoration:none;">伴手禮攻略</a>
+            <a href="/experiences" style="color:#F9F7F3;margin:0 1rem;text-decoration:none;">澎湖玩法體驗</a>
             <a href="/faq" style="color:#F9F7F3;margin:0 1rem;text-decoration:none;">常見問題</a>
             <a href="/policy" style="color:#F9F7F3;margin:0 1rem;text-decoration:none;">訂房須知</a>
         </nav>
@@ -1698,13 +1775,13 @@
             <div class="reveal-up">
                 <div class="section-label">Tide Finder</div>
                 <h2>你哪天去？</h2>
-                <p class="lead">選日期，直接看「幾點到、最晚幾點走」——不用自己解讀潮汐表。資料涵蓋 <span id="tide-years">2026</span> 全年；下一年度約每年 12 月澎管處公布後更新，想先排行程可以 <a href="https://page.line.me/ucz4004x" target="_blank" rel="noopener">LINE 問我們</a>。</p>
+                <p class="lead">選日期，直接看「幾點到、最晚幾點走」——不用自己解讀潮汐表。資料涵蓋 <span id="tide-years">2027</span> 全年；下一年度約每年 12 月澎管處公布後更新，想先排行程可以 <a href="https://page.line.me/ucz4004x" target="_blank" rel="noopener">LINE 問我們</a>。</p>
             </div>
             <div class="tool-controls reveal-up">
                 <button class="quick-btn" type="button" data-quick="0">今天</button>
                 <button class="quick-btn" type="button" data-quick="1">明天</button>
                 <button class="quick-btn" type="button" data-quick="2">後天</button>
-                <input type="date" id="tide-date" min="2026-01-01" max="2026-12-31" aria-label="選擇查詢日期">
+                <input type="date" id="tide-date" min="2027-01-01" max="2027-12-31" aria-label="選擇查詢日期">
             </div>
             <div id="tide-result" aria-live="polite">
                 <noscript>
@@ -1752,37 +1829,41 @@
         <section class="moses-section">
             <div class="reveal-up">
                 <div class="section-label">Highlights</div>
-                <h2 id="hl-title">2026 年值得<span class="nowrap">特別安排的場次</span></h2>
-                <p class="lead">從全年 435 個通行場次裡，我們挑出兩種最值得排進行程的日子——上方查詢器輸入日期可看完整時間軸。</p>
+                <h2 id="hl-title">2027 年值得<span class="nowrap">特別安排的場次</span></h2>
+                <p class="lead">從全年 432 個通行場次裡，我們挑出兩種最值得排進行程的日子——上方查詢器輸入日期可看完整時間軸。</p>
             </div>
             <div class="hl-grid">
                 <div class="hl-card reveal-up">
-                    <h3>完美日出場<span>全年僅 5 場</span></h3>
-                    <p class="hl-note">開門時分海尚未開始、日出正好同框：先看海讓路，再看太陽從赤嶼後方升起。2026 年只有這五天，攝影迷請直接請假。</p>
+                    <h3>完美日出場<span>全年僅 4 場</span></h3>
+                    <p class="hl-note">開門時分海尚未開始、日出正好同框：先看海讓路，再看太陽從赤嶼後方升起。2027 年只有這四天，攝影迷請直接請假。</p>
                     <ul id="hl-sun">
-                        <li><strong>4/22（三）</strong>日出 05:34・05:19 前到岸邊、05:30 回閘門口</li>
-                        <li><strong>5/7（四）</strong>日出 05:23・05:08 前到岸邊、05:30 回閘門口</li>
-                        <li><strong>5/21（四）</strong>日出 05:16・05:01 前到岸邊、05:30 回閘門口</li>
-                        <li><strong>6/5（五）</strong>日出 05:13・04:58 前到岸邊、05:30 回閘門口</li>
-                        <li><strong>7/5（日）</strong>日出 05:19・05:04 前到岸邊、05:30 回閘門口（唯一假日場）</li>
+                        <li><strong>4/26（一）</strong>日出 05:31・05:16 前到岸邊、05:30 回閘門口</li>
+                        <li><strong>5/11（二）</strong>日出 05:21・05:06 前到岸邊、05:30 回閘門口</li>
+                        <li><strong>6/9（三）</strong>日出 05:13・04:58 前到岸邊、05:30 回閘門口</li>
+                        <li><strong>6/24（四）</strong>日出 05:15・05:00 前到岸邊、05:30 回閘門口</li>
                     </ul>
                 </div>
                 <div class="hl-card reveal-up">
                     <h3>週末大潮場<span>親子首選</span></h3>
                     <p class="hl-note">大潮日退得最低、步道最寬，又落在週末白天——從完整分海一路玩到合海，時間最從容。</p>
                     <ul id="hl-wk">
-                        <li><strong>1/3（六）</strong>14:30–17:30・13:50 前抵達</li>
-                        <li><strong>1/18（日）</strong>15:00–17:30・14:20 前抵達</li>
-                        <li><strong>3/21（六）</strong>16:00–17:30・15:20 前抵達</li>
-                        <li><strong>4/5（日）</strong>16:00–18:30・15:20 前抵達</li>
-                        <li><strong>4/19（日）</strong>15:30–18:30・14:50 前抵達</li>
-                        <li><strong>5/16（六）</strong>13:30–17:30・12:50 前抵達</li>
-                        <li><strong>8/1（六）</strong>16:00–18:30・15:20 前抵達</li>
-                        <li><strong>8/15（六）</strong>16:00–18:30・15:20 前抵達</li>
-                        <li><strong>8/29（六）</strong>15:00–18:30・14:20 前抵達</li>
-                        <li><strong>9/12（六）</strong>15:00–17:30・14:20 前抵達</li>
-                        <li><strong>9/26（六）</strong>14:00–17:30・13:20 前抵達</li>
-                        <li><strong>12/26（六）</strong>16:30–17:30・15:50 前抵達</li>
+                        <li><strong>1/23（六）</strong>15:30–17:30・14:50 前抵達</li>
+                        <li><strong>2/6（六）</strong>15:00–17:30・14:20 前抵達</li>
+                        <li><strong>2/21（日）</strong>15:00–17:30・14:20 前抵達</li>
+                        <li><strong>3/7（日）</strong>14:30–17:30・13:50 前抵達</li>
+                        <li><strong>4/24（六）</strong>16:00–18:30・15:20 前抵達</li>
+                        <li><strong>5/8（六）</strong>15:30–18:30・14:50 前抵達</li>
+                        <li><strong>6/5（六）</strong>14:30–17:30・13:50 前抵達</li>
+                        <li><strong>6/19（六）</strong>14:30–17:30・13:50 前抵達</li>
+                        <li><strong>7/4（日）</strong>14:00–17:30・13:20 前抵達</li>
+                        <li><strong>7/18（日）</strong>14:00–17:30・13:20 前抵達</li>
+                        <li><strong>8/21（六）</strong>16:30–18:30・15:50 前抵達</li>
+                        <li><strong>9/19（日）</strong>16:30–18:30・15:50 前抵達</li>
+                        <li><strong>10/3（日）</strong>16:30–17:30・15:50 前抵達</li>
+                        <li><strong>10/16（六）</strong>15:00–17:30・14:20 前抵達</li>
+                        <li><strong>10/31（日）</strong>15:30–17:30・14:50 前抵達</li>
+                        <li><strong>11/13（六）</strong>14:00–17:30・13:20 前抵達</li>
+                        <li><strong>11/28（日）</strong>14:30–17:30・13:50 前抵達</li>
                     </ul>
                 </div>
             </div>
@@ -1864,7 +1945,7 @@
             </div>
         </section>
 
-        <p class="source-note">本頁由期遇度假會館（澎湖馬公・西衛）長期維護，結合官方公告與在地日常觀察。通行時段資料來源：澎湖國家風景區管理處「115 年北寮赤嶼陸連島海域乾滿潮潮汐預報表」（原始資料：交通部中央氣象署澎湖馬公潮汐預報）。建議抵達、最晚回程、合海時刻為本站依潮汐原理計算之參考值；潮差分級採月相估算。實際開放與通行請一律以現場旗幟、廣播及工作人員指示為準。資料更新：2026-07。</p>
+        <p class="source-note">本頁由期遇度假會館（澎湖馬公・西衛）長期維護，結合官方公告與在地日常觀察。通行時段資料來源：澎湖國家風景區管理處「116 年北寮赤嶼陸連島海域乾滿潮潮汐預報表」（原始資料：交通部中央氣象署澎湖馬公潮汐預報）。建議抵達、最晚回程、合海時刻為本站依潮汐原理計算之參考值；潮差分級採月相估算。實際開放與通行請一律以現場旗幟、廣播及工作人員指示為準。資料更新：2026-12。</p>
     </main>
 
     <footer>
@@ -1904,7 +1985,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 Kiwi Villa. All Rights Reserved.</p>
+            <p>&copy; 2027 Kiwi Villa. All Rights Reserved.</p>
             <p>Designed by Ricky Wang</p>
         </div>
     </footer>
@@ -2022,11 +2103,16 @@
             let TIDE = null;
             let TIDE_LABEL = '';
             // 潮汐資料檔 {年份: 版本}，由 tools/update-tide-data.py 自動維護（12 月更新明年資料時會保留今年，跨年那幾週兩年都查得到）
-            const TIDE_FILES = {"2026": "4bc5eff3fb"};
+            const TIDE_FILES = {"2026": "4bc5eff3fb", "2027": "7342120017"};
 
             const pad = n => String(n).padStart(2, '0');
             const hmAdd = (hm, mins) => { let t = parseInt(hm.slice(0, 2)) * 60 + parseInt(hm.slice(3)) + mins; t = ((t % 1440) + 1440) % 1440; return pad(Math.floor(t / 60)) + ':' + pad(t % 60); };
-            const isoOf = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+            // 統一以台灣時間（UTC+8）計算「今天」與偏移日期，避免海外訪客跨日查詢與訂房日期錯開
+            const twIso = (offsetDays = 0) => {
+                const d = new Date(Date.now() + 8 * 36e5);
+                d.setUTCDate(d.getUTCDate() + offsetDays);
+                return d.toISOString().slice(0, 10);
+            };
 
             function renderDay(iso) {
                 if (!TIDE) return;
@@ -2100,9 +2186,7 @@
             }
 
             function pickOffset(offset) {
-                const t = new Date();
-                t.setDate(t.getDate() + offset);
-                const iso = isoOf(t);
+                const iso = twIso(offset);
                 // 超出資料年份時不改寫日期，交由 renderDay 顯示「請查官方表」提示
                 tideDate.value = (iso >= tideDate.min && iso <= tideDate.max) ? iso : '';
                 setActiveQuick(offset);
@@ -2111,7 +2195,7 @@
 
             // ===== 精選場次：只列出「今天以後」的場次（hl 標記由 tools/update-tide-data.py 產生，與靜態清單同一套規則）=====
             function renderHighlights() {
-                const today = isoOf(new Date());
+                const today = twIso(0);
                 const isWeekend = function (w) { return w === '六' || w === '日'; };
                 const sun = [], wk = [], weekendSun = {};
                 Object.keys(TIDE.days).sort().forEach(function (iso) {
@@ -2151,7 +2235,7 @@
             }
 
             // 載入今年（以及已公布的明年）資料；舊年份檔案只在今年資料還沒上線時當備援
-            const nowYear = new Date().getFullYear();
+            const nowYear = Number(twIso(0).slice(0, 4));
             const allYears = Object.keys(TIDE_FILES).map(Number).sort(function (a, b) { return a - b; });
             let wantYears = allYears.filter(function (y) { return y >= nowYear; }).slice(0, 2);
             if (!wantYears.length) wantYears = allYears.slice(-1);
@@ -2257,12 +2341,12 @@
     {
         "@context": "https://schema.org",
         "@type": "Dataset",
-        "name": "2026 奎壁山摩西分海通行時段與建議時刻資料集",
-        "description": "澎湖奎壁山赤嶼陸連島步道 2026 全年每日安全通行時段、建議抵達時間、最晚回程、合海估計時刻、潮差分級與日出場標注，依澎湖國家風景區管理處公告加值計算。",
+        "name": "2027 奎壁山摩西分海通行時段與建議時刻資料集",
+        "description": "澎湖奎壁山赤嶼陸連島步道 2027 全年每日安全通行時段、建議抵達時間、最晚回程、合海估計時刻、潮差分級與日出場標注，依澎湖國家風景區管理處公告加值計算。",
         "url": "https://www.kiwi-villa.com/moses",
-        "temporalCoverage": "2026-01-01/2026-12-31",
+        "temporalCoverage": "2027-01-01/2027-12-31",
         "spatialCoverage": { "@type": "Place", "geo": { "@type": "GeoCoordinates", "latitude": 23.5979, "longitude": 119.6726 } },
-        "distribution": { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://www.kiwi-villa.com/assets/tide-2026.json" },
+        "distribution": { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://www.kiwi-villa.com/assets/tide-2027.json" },
         "isBasedOn": "https://www.penghu-nsa.gov.tw/Services/Tidenew",
         "license": "https://creativecommons.org/licenses/by/4.0/",
         "creator": { "@type": "Organization", "@id": "https://www.kiwi-villa.com/#lodging", "name": "澎湖期遇度假會館 Kiwi Villa" }

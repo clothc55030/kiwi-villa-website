@@ -534,11 +534,56 @@
         }
         body.menu-open .nav-dropdown { display: none !important; }
 
-        /* 2. 全螢幕選單：左右兩欄分區（會館與住宿 / 澎湖攻略） */
+        /* 2. 全螢幕選單：基礎開關動畫＋左右兩欄分區（會館與住宿 / 澎湖攻略） */
         .fullscreen-menu {
-            padding: var(--menu-top) 6% 2rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            background: var(--color-ocean);
+            z-index: 90;
+            display: flex;
+            flex-direction: column;
             justify-content: flex-start;
             align-items: center;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            box-sizing: border-box;
+            --menu-top: 88px;
+            --menu-fit: calc(100vh - var(--menu-top) - 142px);
+            padding: var(--menu-top) 6% 2rem;
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+                        visibility 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: opacity;
+        }
+        @supports (height: 100dvh) {
+            .fullscreen-menu {
+                --menu-fit: calc(100dvh - var(--menu-top) - 142px);
+            }
+        }
+        .fullscreen-menu.open {
+            visibility: visible;
+            opacity: 1;
+        }
+        html.menu-open {
+            overflow: hidden;
+            scrollbar-gutter: stable;
+        }
+        body.menu-open nav {
+            mix-blend-mode: normal !important;
+            color: var(--color-bg) !important;
+            background: transparent !important;
+            box-shadow: none !important;
+        }
+        body.menu-open .logo-img {
+            filter: brightness(0) invert(1) !important;
+        }
+        body.menu-open .noise-overlay {
+            display: none;
         }
         .menu-inner {
             width: 100%;
@@ -575,13 +620,42 @@
             text-align: center;
         }
         .fullscreen-menu .menu-link {
+            font-family: var(--font-display);
+            font-style: italic;
+            color: var(--color-bg);
+            text-decoration: none;
             font-size: clamp(1.1rem, calc(var(--menu-fit) * 0.044), 1.85rem);
             padding: 0.35rem 1rem;
             min-height: 44px;
+            box-sizing: border-box;
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                        color 0.15s ease;
         }
+        .fullscreen-menu.open .menu-link {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .fullscreen-menu .menu-link:hover {
+            color: var(--color-accent);
+            transition-delay: 0s, 0s, 0s;
+        }
+        .fullscreen-menu:not(.open) .menu-link {
+            transition-delay: 0s !important;
+        }
+        .fullscreen-menu.open .menu-links a:nth-child(1) { transition-delay: 0.05s, 0.05s, 0s; }
+        .fullscreen-menu.open .menu-links a:nth-child(2) { transition-delay: 0.10s, 0.10s, 0s; }
+        .fullscreen-menu.open .menu-links a:nth-child(3) { transition-delay: 0.15s, 0.15s, 0s; }
+        .fullscreen-menu.open .menu-links a:nth-child(4) { transition-delay: 0.20s, 0.20s, 0s; }
+        .fullscreen-menu.open .menu-links a:nth-child(5) { transition-delay: 0.25s, 0.25s, 0s; }
+        .fullscreen-menu.open .menu-links a:nth-child(6) { transition-delay: 0.30s, 0.30s, 0s; }
+        .fullscreen-menu.open .menu-links a:nth-child(7) { transition-delay: 0.35s, 0.35s, 0s; }
+        .fullscreen-menu.open .menu-links a:nth-child(8) { transition-delay: 0.40s, 0.40s, 0s; }
         .fullscreen-menu .menu-link[aria-current="page"] {
             color: var(--color-accent);
             text-decoration: underline;
@@ -782,6 +856,9 @@
             <a href="/reviews" style="color:#F9F7F3;margin:0 1rem;text-decoration:none;">客戶評價</a>
             <a href="/guides" style="color:#F9F7F3;margin:0 1rem;text-decoration:none;">澎湖攻略</a>
             <a href="/moses" style="color:#F9F7F3;margin:0 1rem;text-decoration:none;">摩西分海</a>
+            <a href="/fireworks" style="color:#F9F7F3;margin:0 1rem;text-decoration:none;">花火節攻略</a>
+            <a href="/souvenirs" style="color:#F9F7F3;margin:0 1rem;text-decoration:none;">伴手禮攻略</a>
+            <a href="/experiences" style="color:#F9F7F3;margin:0 1rem;text-decoration:none;">澎湖玩法體驗</a>
             <a href="/faq" style="color:#F9F7F3;margin:0 1rem;text-decoration:none;">常見問題</a>
             <a href="/policy" style="color:#F9F7F3;margin:0 1rem;text-decoration:none;">訂房須知</a>
         </nav>
@@ -843,7 +920,7 @@
             <div class="grid-2">
                 <article class="card">
                     <span class="card-tag">即時潮汐工具</span>
-                    <h3>奎壁山摩西分海時間・2026 潮汐表查詢</h3>
+                    <h3>奎壁山摩西分海時間・2027 潮汐表查詢</h3>
                     <p>不只搬運官方開放時段，直接幫你算好「建議抵達時間」、「最晚回程時間」與「合海時刻」，並整理全年完美日出場與週末大潮場清單，搭配澎管處即時影像。</p>
                     <a href="/moses" class="card-link">立即查詢分海時刻 →</a>
                 </article>
@@ -945,7 +1022,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 Kiwi Villa. All Rights Reserved.</p>
+            <p>&copy; 2027 Kiwi Villa. All Rights Reserved.</p>
             <p>Designed by Ricky Wang</p>
         </div>
     </footer>
