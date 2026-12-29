@@ -330,39 +330,46 @@ body {
     <script>
         // 轉換追蹤（GA4 事件）＋ 導覽列／選單當前頁面高亮與下拉互動
         (function () {
-            var cur = (location.pathname || '/').replace(/\.html$/, '').replace(/\/+$/, '') || '/';
-            document.querySelectorAll('.nav-actions a[href], .fullscreen-menu a[href]').forEach(function (a) {
-                var h = (a.getAttribute('href') || '').split('#')[0].split('?')[0];
-                if (!h.startsWith('/')) return;
-                var norm = h.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
-                if (norm === cur) a.setAttribute('aria-current', 'page');
-            });
-            var dd = document.querySelector('.nav-dropdown');
-            var trg = dd && dd.querySelector('.nav-dropdown-trigger');
-            if (trg && ['/guides', '/moses', '/fireworks', '/car-rental', '/souvenirs', '/experiences'].indexOf(cur) !== -1) {
-                trg.setAttribute('data-active', 'true');
-            }
-            // 點擊「澎湖攻略」按鈕只切換下拉選單，不跳轉頁面
-            if (dd && trg) {
-                var closeDd = function () {
-                    dd.classList.remove('is-open');
-                    trg.setAttribute('aria-expanded', 'false');
-                };
-                trg.addEventListener('click', function (e) {
-                    e.stopPropagation();
-                    var open = dd.classList.toggle('is-open');
-                    trg.setAttribute('aria-expanded', open ? 'true' : 'false');
-                    if (!open) trg.blur();
+            var initNav = function () {
+                var cur = (location.pathname || '/').replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+                document.querySelectorAll('.nav-actions a[href], .fullscreen-menu a[href]').forEach(function (a) {
+                    var h = (a.getAttribute('href') || '').split('#')[0].split('?')[0];
+                    if (!h.startsWith('/')) return;
+                    var norm = h.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+                    if (norm === cur) a.setAttribute('aria-current', 'page');
                 });
-                document.addEventListener('click', function (e) {
-                    if (!dd.contains(e.target)) closeDd();
-                });
-                document.addEventListener('keydown', function (e) {
-                    if (e.key === 'Escape' && dd.classList.contains('is-open')) {
-                        closeDd();
-                        trg.focus();
-                    }
-                });
+                var dd = document.querySelector('.nav-dropdown');
+                var trg = dd && dd.querySelector('.nav-dropdown-trigger');
+                if (trg && ['/guides', '/moses', '/fireworks', '/car-rental', '/souvenirs', '/experiences'].indexOf(cur) !== -1) {
+                    trg.setAttribute('data-active', 'true');
+                }
+                // 點擊「澎湖攻略」按鈕只切換下拉選單，不跳轉頁面
+                if (dd && trg) {
+                    var closeDd = function () {
+                        dd.classList.remove('is-open');
+                        trg.setAttribute('aria-expanded', 'false');
+                    };
+                    trg.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        var open = dd.classList.toggle('is-open');
+                        trg.setAttribute('aria-expanded', open ? 'true' : 'false');
+                        if (!open) trg.blur();
+                    });
+                    document.addEventListener('click', function (e) {
+                        if (!dd.contains(e.target)) closeDd();
+                    });
+                    document.addEventListener('keydown', function (e) {
+                        if (e.key === 'Escape' && dd.classList.contains('is-open')) {
+                            closeDd();
+                            trg.focus();
+                        }
+                    });
+                }
+            };
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initNav);
+            } else {
+                initNav();
             }
         })();
 
