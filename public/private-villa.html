@@ -33,6 +33,19 @@
     <!-- 圖示：內嵌 SVG，取自 Font Awesome Free 6.4.0（Icons: CC BY 4.0，https://fontawesome.com/license/free） -->
     <link rel="stylesheet" href="/assets/common.css?v=20261229">
     <link rel="stylesheet" href="/assets/subpage.css?v=20261229">
+    <style>
+        /* 樓層與床位配置表：樓層、房號、房型、人數、坪數保持單行不折行 */
+        .villa-table td:nth-child(1),
+        .villa-table td:nth-child(2),
+        .villa-table td:nth-child(3),
+        .villa-table td:nth-child(4),
+        .villa-table td:nth-child(5) {
+            white-space: nowrap;
+        }
+        .villa-table td:nth-child(6) {
+            min-width: 240px;
+        }
+    </style>
     <noscript><style>.reveal-up{opacity:1!important;transform:none!important}</style></noscript>
     <!-- Google Analytics 4-->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-RM6FLC5GW1"></script>
@@ -314,7 +327,7 @@
                         <ul class="check-list">
                             <li><strong>不可烤肉</strong>（即使包棟亦不開放烤肉），也<strong>不可在桌上打麻將</strong></li>
                             <li><strong>全面禁菸、禁止攜帶寵物入住</strong>，並無提供洗衣服務與嬰兒床</li>
-                            <li><strong>非專營包棟民宿</strong>，主人自住於館內；晚間 23:00 後請保持安靜（23:00–08:00）</li>
+                            <li><strong>非專營包棟民宿</strong>，主人自住於館內</li>
                             <li>入住 15:00–20:00、退房 11:00 前；包棟價格依日期與人數由 LINE 確認</li>
                         </ul>
                     </div>
