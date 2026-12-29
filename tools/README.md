@@ -99,3 +99,29 @@ python update-tide-data.py 2027 --from-json
 3. 要改顏色、字級：改 `location.html` 的 `.pm-*` 樣式（`MAP-CSS:BEGIN`／`MAP-CSS:END` 之間）。SVG 裡的 px 是地圖單位，會跟著地圖縮放，所以手機（600px 以下）另外放大字級。
 4. 改完一定要在手機（360～430 寬）和桌機各看一次：海面上的地名、時間不能壓到陸地，鄉市名要在陸地上；西嶼太窄放不下字，所以標在島西側的海面；「馬公」標在市區碼頭旁，不要放到南邊的澎南半島（會讓人以為馬公在那裡）。
 5. 跑 `python tools/verify_site_integrity.py`，本地預覽確認後 git commit 併回 main 部署。
+
+---
+
+# 全站共用維護工具（2026-12 新增）
+
+- **全站完整性、FAQ 同步與事實稽核**：
+  ```
+  python tools/verify_site_integrity.py
+  ```
+  檢查 15 個 HTML 的結尾閉合、JSON-LD 合法性、OG 圖格式與存在性、圖片與外部樣式表存在、共用區塊與 `common.css`／`subpage.css` 一致、`_headers` 快取標頭、站內連結與錨點、`sitemap.xml` 日期、房型價格 4 處一致、FAQ 正文與 `FAQPage` JSON-LD 同步，以及全站禁詞／過時事實防呆（Git pre-commit 與 GitHub Actions 皆跑同一支）。
+- **全站 13 頁共用區塊同步**：
+  ```
+  python tools/sync_shared_blocks.py
+  ```
+  修改導覽列、全螢幕選單、頁尾、手機浮動 CTA、GA4 追蹤或更新 `common.css` 版本號時，修改此腳本後執行即可同步 13 個主內容頁。
+- **專屬社群分享圖（`og-*.jpg`）批次產出**：
+  ```
+  uv run --with pillow python tools/generate-og-images.py
+  ```
+  以與原站一致的極簡米白底＋`Cormorant Garamond` 視覺產出 `1200×630` JPEG 分享圖。
+- **本地乾淨網址預覽伺服器**：
+  ```
+  python tools/preview_server.py
+  ```
+  於本機模擬 Cloudflare Pages 的乾淨網址（如 `/fireworks`、`/private-villa`）與 `404.html`。
+

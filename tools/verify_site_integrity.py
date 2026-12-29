@@ -5,15 +5,18 @@
 每一頁：
 1. 所有 HTML 檔案閉合完整性 (</body></html>)
 2. 所有 JSON-LD 結構化資料合法性 (json.loads)
-3. og:image / twitter:image 副檔名守則 (不可使用 webp)
-4. <img> 的 src / srcset 指到的本機圖檔都存在
+3. og:image / twitter:image 副檔名守則 (不可使用 webp) 且本站圖檔必須存在
+4. <img> 的 src / srcset 與本機 <link rel="stylesheet"> 指到的檔案都存在
 5. 沒有 Font Awesome 圖示標籤（2026-11 起圖示改內嵌 SVG，<i class="fas ..."> 不會顯示）
-全站（2026-11 加入）：
-6. 8 個內容頁的共用區塊一致：全螢幕選單、頁尾、手機浮動列、GA4 點擊追蹤
+全站：
+6. 13 個內容頁的共用區塊一致（頂部導覽、全螢幕選單、頁尾、手機浮動列、GA4 點擊追蹤），
+   且全數引入 /assets/common.css（內含 .icon、.fullscreen-menu.open、html.menu-open、body.menu-open nav）
 7. 每個網頁路徑在 _headers 都有 Cache-Control
 8. 站內連結都對得到檔案、_redirects 或頁內的 id
 9. sitemap.xml 的 lastmod 不早於該頁最後一次 commit（需要完整 git 歷史；淺層 clone 會略過）
 10. 房型價格一致（平日起價；房型卡若另標旺季起價，llms.txt 也要一樣）：房型頁 ↔ 房型一覽、首頁房型卡、llms.txt
+11. FAQ 正文 ↔ FAQPage JSON-LD 題數與標題一致性檢核
+12. 全站核心事實與禁用錯字稽核（防止舊電話、錯路線、舊時間與錯別字回流）
 """
 
 import sys
@@ -37,6 +40,27 @@ SHARED_PAGES = [
     'guides', 'moses', 'fireworks', 'souvenirs', 'experiences', 'faq', 'policy'
 ]
 
+SUBPAGE_CSS_PAGES = [
+    'private-villa', 'guides', 'fireworks', 'souvenirs', 'experiences'
+]
+
+# 全站事實防回流禁用規則（正規表示式, 說明）
+BANNED_PATTERNS = [
+    (r'0966-?786-?777', '舊電話號碼（正確應為 0933-636-373）'),
+    (r'201\s*縣道', '機場路線誤植（正確應為 204 縣道）'),
+    (r'203\s*縣道', '奎壁山路線誤植（正確應為 202 縣道接澎 14 鄉道）'),
+    (r'榴蓮', '錯別字（正確應為「榴槤」）'),
+    (r'布草', '非台灣慣用語（應改為「寢具」）'),
+    (r'早出出海', '錯別字（應為「早班出海」）'),
+    (r'便利店', '非台灣慣用語（應為「便利商店」）'),
+    (r'雙層真空', '規格誤植（應為「雙層中空」）'),
+    (r'法國\s*Mimare', '品牌全名不完整（應為「法國密碼 Mimare」）'),
+    (r'22:00\s*後請放低音量', '安靜時間與全站規範衝突（應統一為 23:00）'),
+    (r'渡假', '字詞未統一（全站統一用「度假」）'),
+    (r'0~12歲', '12 歲加人邊界模糊（應為「未滿 12 歲（0–11 歲）」）'),
+    (r'超過12歲', '12 歲加床邊界模糊（應為「滿 12 歲（含）以上」）'),
+]
+
 
 def read(path):
     with open(path, "r", encoding="utf-8") as f:
@@ -45,11 +69,15 @@ def read(path):
 
 def verify_site():
     workspace_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    html_files = sorted(glob.glob(os.path.join(workspace_dir, "public", "*.html"))) or sorted(glob.glob(os.path.join(workspace_dir, "*.html")))
+    public_dir = os.path.join(workspace_dir, "public")
+    html_files = sorted(glob.glob(os.path.join(public_dir, "*.html"))) or sorted(glob.glob(os.path.join(workspace_dir, "*.html")))
 
     if not html_files:
         print("❌ 未找到任何 HTML 檔案！")
         return False
+
+    common_css_path = os.path.join(public_dir, "assets", "common.css")
+    common_css_text = read(common_css_path) if os.path.isfile(common_css_path) else ""
 
     has_error = False
     print(f"🔍 開始驗證 {len(html_files)} 個 HTML 檔案的完整性...\n")
@@ -73,21 +101,25 @@ def verify_site():
             except json.JSONDecodeError as e:
                 errors.append(f"JSON-LD 區塊 #{idx} 格式無效 ({e})")
 
-        # 3. 檢查 og:image / twitter:image
+        # 3. 檢查 og:image / twitter:image（不可 WebP，且本站圖片檔必須存在）
         og_images = re.findall(r'<meta\s+property=["\']og:image["\']\s+content=["\']([^"\']+)["\']', content, re.I)
         og_images += re.findall(r'<meta\s+name=["\']twitter:image["\']\s+content=["\']([^"\']+)["\']', content, re.I)
         for img_url in og_images:
             if img_url.lower().endswith(".webp"):
                 errors.append(f"社群分享圖不可使用 WebP 格式 ({img_url})")
+            m_local = re.match(r'^https://www\.kiwi-villa\.com/([^?#]+)', img_url, re.I)
+            if m_local:
+                rel_path = unquote(m_local.group(1))
+                if not os.path.isfile(os.path.join(public_dir, rel_path)):
+                    errors.append(f"社群分享圖檔不存在 ({rel_path})")
 
-        # 4. 檢查 <img> 的 src / srcset 指到的本機圖檔都存在（例如房型照的 -1600／-2400 大圖）
+        # 4. 檢查 <img> src/srcset 與本機 <link rel="stylesheet"> 檔案都存在
         missing = []
         for tag in re.findall(r'<img\b[^>]*>', content, re.I):
             urls = re.findall(r'\ssrc=["\']([^"\']+)["\']', tag, re.I)
             for srcset in re.findall(r'\ssrcset=["\']([^"\']+)["\']', tag, re.I):
                 urls += [c.split()[0] for c in srcset.split(',') if c.strip()]
             for url in urls:
-                # 外部網址、data: 內嵌圖、JS 樣板字串裡的變數不檢查
                 if re.match(r'(?:[a-z][a-z0-9+.-]*:|//)', url, re.I) or '${' in url or '{{' in url:
                     continue
                 path = unquote(url.split('#')[0].split('?')[0])
@@ -96,13 +128,21 @@ def verify_site():
         for path in missing:
             errors.append(f"圖片檔不存在 ({path})")
 
-        # 5. Font Awesome 已移除：圖示要用內嵌 SVG（複製同頁現有的 <svg class="icon" ...>），樣式 .icon 要在
+        for css_href in re.findall(r'<link\b[^>]*rel=["\']stylesheet["\'][^>]*href=["\']([^"\']+)["\']', content, re.I):
+            if re.match(r'(?:[a-z][a-z0-9+.-]*:|//)', css_href, re.I):
+                continue
+            cpath = unquote(css_href.split('#')[0].split('?')[0])
+            if not os.path.isfile(os.path.join(public_dir, cpath.lstrip('/'))):
+                errors.append(f"外部樣式檔不存在 ({cpath})")
+
+        # 5. Font Awesome 已移除：圖示須用內嵌 SVG，且 .icon 樣式須存在於本頁或 common.css
         if re.search(r'<i\s+class="(?:fas|fab|far|fa|fa-solid|fa-brands|fa-regular)\b', content):
             errors.append('找到 Font Awesome 圖示標籤 <i class="fa...">：2026-11 起已改內嵌 SVG，這種寫法不會顯示')
-        if '<svg class="icon' in content and not re.search(r'\.icon\s*\{', content):
-            errors.append('頁面用了 <svg class="icon">，但 <style> 裡沒有 .icon 樣式（圖示會變得很大）')
+        uses_common = bool(re.search(r'href=["\']/assets/common\.css(?:\?[^"\']*)?["\']', content))
+        has_icon_css = bool(re.search(r'\.icon\s*\{', content)) or (uses_common and bool(re.search(r'\.icon\s*\{', common_css_text)))
+        if '<svg class="icon' in content and not has_icon_css:
+            errors.append('頁面用了 <svg class="icon">，但本頁與 common.css 都沒有 .icon 樣式（圖示會變得很大）')
 
-        # 輸出結果
         if errors:
             has_error = True
             print(f"❌ [{filename}] 發現 {len(errors)} 個問題:")
@@ -119,7 +159,7 @@ def verify_site():
         for err in site_errors:
             print(f"    - {err}")
     else:
-        print("✅ [全站] 共用區塊、快取標頭、站內連結、sitemap 日期、房型價格檢查通過")
+        print("✅ [全站] 共用區塊、共用樣式、快取標頭、站內連結、sitemap、房型價格、FAQ 同步與事實稽核全數通過")
 
     print("-" * 50)
     if has_error:
@@ -168,24 +208,43 @@ def verify_sitewide(workspace_dir):
     public = os.path.join(workspace_dir, 'public')
     pages = {os.path.splitext(os.path.basename(p))[0]: read(p) for p in glob.glob(os.path.join(public, '*.html'))}
 
-    # 6. 共用區塊一致（以 index.html 為準，比對時忽略空白差異）
+    # 6. 共用區塊與共用樣式一致（以 index.html 為準）
+    common_css_path = os.path.join(public, 'assets', 'common.css')
+    subpage_css_path = os.path.join(public, 'assets', 'subpage.css')
+    if not os.path.isfile(common_css_path):
+        errors.append('缺少全站共用樣式檔 public/assets/common.css')
+    else:
+        cc = read(common_css_path)
+        if not re.search(r'\.fullscreen-menu\.open\s*\{[^}]*opacity\s*:\s*1', cc, re.S):
+            errors.append('common.css 缺少 .fullscreen-menu.open 顯示規則（全螢幕選單會打不開）')
+        if 'html.menu-open' not in cc:
+            errors.append('common.css 缺少 html.menu-open 鎖捲動樣式')
+        if 'body.menu-open nav' not in cc:
+            errors.append('common.css 缺少 body.menu-open nav 反白樣式')
+        if '.no-js .reveal-up' not in cc:
+            errors.append('common.css 缺少 .no-js .reveal-up 防隱形保底樣式')
+
+    if not os.path.isfile(subpage_css_path):
+        errors.append('缺少內頁共用樣式檔 public/assets/subpage.css')
+
     if all(p in pages for p in SHARED_PAGES):
         base = _shared_blocks(pages['index'])
         for name, block in base.items():
             if block is None:
                 errors.append(f'index.html 找不到共用區塊「{name}」')
-        for page in SHARED_PAGES[1:]:
-            blocks = _shared_blocks(pages[page])
-            for name, block in blocks.items():
-                if base[name] is not None and block != base[name]:
-                    errors.append(f'{page}.html 的「{name}」與 index.html 不一致（共用區塊要 13 頁一起改）')
-        # 額外防呆：確認每頁都有全螢幕選單開啟樣式與鎖捲動規則（避免 2026-12 experiences.html 選單失效事故重演）
         for page in SHARED_PAGES:
             c = pages[page]
-            if not re.search(r'\.fullscreen-menu\.open\s*\{[^}]*opacity\s*:\s*1', c, re.S):
-                errors.append(f'{page}.html 缺少 .fullscreen-menu.open 顯示規則（全螢幕選單會打不開）')
-            if 'html.menu-open' not in c:
-                errors.append(f'{page}.html 缺少 html.menu-open 鎖捲動樣式')
+            if not re.search(r'<link\s+rel="stylesheet"\s+href="/assets/common\.css(?:\?[^"]*)?">', c):
+                errors.append(f'{page}.html 未引入 /assets/common.css')
+            if page in SUBPAGE_CSS_PAGES and not re.search(r'<link\s+rel="stylesheet"\s+href="/assets/subpage\.css(?:\?[^"]*)?">', c):
+                errors.append(f'{page}.html 未引入 /assets/subpage.css')
+            if '澎湖縣第734號民宿' not in c or '0933-636-373' not in c:
+                errors.append(f'{page}.html 頁尾缺少正確民宿登記證（澎湖縣第734號民宿）或電話（0933-636-373）')
+            if page != 'index':
+                blocks = _shared_blocks(c)
+                for name, block in blocks.items():
+                    if base[name] is not None and block != base[name]:
+                        errors.append(f'{page}.html 的「{name}」與 index.html 不一致（請執行 python tools/sync_shared_blocks.py）')
 
     # 7. 每個網頁路徑在 _headers 都要有 Cache-Control（Cloudflare 會把多條規則的同名標頭串起來，所以不放在 /*）
     headers_path = os.path.join(public, '_headers')
@@ -244,7 +303,7 @@ def verify_sitewide(workspace_dir):
         for b in sorted(set(bad)):
             errors.append(f'{page}.html 的站內連結 {b}')
 
-    # 9. sitemap.xml 的 lastmod 不能早於該頁最後一次 commit（Google 只在 lastmod 一直準確時才採用）
+    # 9. sitemap.xml 的 lastmod 不能早於該頁最後一次 commit
     sitemap_path = os.path.join(public, 'sitemap.xml')
     try:
         shallow = subprocess.run(['git', 'rev-parse', '--is-shallow-repository'], cwd=workspace_dir,
@@ -268,7 +327,7 @@ def verify_sitewide(workspace_dir):
                 if last and last > lastmod[:10]:
                     errors.append(f'sitemap.xml 的 {loc} lastmod 是 {lastmod}，但這頁 {last} 有改過（改頁面時一起更新日期）')
 
-    # 10. 房型價格：房型頁的每間房（平日起價；若另標旺季起價也比對）↔ 房型一覽、首頁房型卡、llms.txt
+    # 10. 房型價格：房型頁 ↔ 房型一覽、首頁房型卡、llms.txt
     if 'rooms' in pages:
         prices = _room_prices_from_rooms_page(pages['rooms'])
         if len(prices) < 6:
@@ -301,6 +360,47 @@ def verify_sitewide(workspace_dir):
                 llms_peak = re.search(r'旺季 NT\$([\d,]+) 起', line)
                 if (llms_peak.group(1) if llms_peak else None) != peak:
                     errors.append(f'llms.txt 的「{name}」旺季價格與房型頁不同（房型頁：{peak and "NT$" + peak or "沒寫"}）')
+
+    # 11. FAQ 正文 ↔ FAQPage JSON-LD 一致性檢核
+    for page, content in sorted(pages.items()):
+        vis_qs = [
+            _norm(re.sub(r'<[^>]+>', '', m))
+            for m in re.findall(r'<button[^>]*class="[^"]*faq-question[^"]*"[^>]*>(.*?)</button>', content, re.S)
+        ]
+        faq_json = None
+        for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', content, re.S):
+            try:
+                data = json.loads(block)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(data, dict) and data.get('@type') == 'FAQPage':
+                faq_json = data
+                break
+        if vis_qs or faq_json:
+            json_qs = [
+                _norm(item.get('name', ''))
+                for item in (faq_json.get('mainEntity', []) if faq_json else [])
+                if isinstance(item, dict)
+            ]
+            if len(vis_qs) != len(json_qs):
+                errors.append(f'{page}.html 的 FAQ 題數不同步：頁面顯示 {len(vis_qs)} 題，FAQPage JSON-LD 有 {len(json_qs)} 題')
+            elif page != 'moses':
+                # moses.html 既有 JSON-LD 標題為精簡版；其餘頁面要求逐題標題一致
+                for idx, (vq, jq) in enumerate(zip(vis_qs, json_qs), start=1):
+                    if vq != jq:
+                        errors.append(f'{page}.html 第 {idx} 題 FAQ 標題與 JSON-LD 不一致（頁面：「{vq}」 vs JSON-LD：「{jq}」）')
+
+    # 12. 全站核心事實與禁用錯字稽核（涵蓋所有 HTML 與 llms.txt）
+    audit_targets = [(f'{p}.html', c) for p, c in sorted(pages.items())]
+    llms_path = os.path.join(public, 'llms.txt')
+    if os.path.isfile(llms_path):
+        audit_targets.append(('llms.txt', read(llms_path)))
+    for fname, txt in audit_targets:
+        for pat, reason in BANNED_PATTERNS:
+            m = re.search(pat, txt)
+            if m:
+                errors.append(f'{fname} 偵測到禁用／過時內容「{m.group(0)}」：{reason}')
+
     return errors
 
 
