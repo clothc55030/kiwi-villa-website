@@ -5,11 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>澎湖租車推薦與 2027 汽機車價目表｜機場碼頭免費接駁・送行李｜期遇度假會館</title>
-    <meta name="description" content="澎湖期遇度假會館配合車行 2027 汽機車租車價目表與線上預約工具：5/7/8/9 人座汽車 $1,300 起、125cc 機車 $350 起，享機場／碼頭免費往返接駁、租機車免費送行李至民宿與甲租乙還。">
+    <meta name="description" content="澎湖期遇度假會館配合車行 2027 汽機車租車價目表與線上預約工具：5/7/8/9 人座汽車 $1,300 起、125cc 機車 $350 起，享機場／碼頭免費往返接駁、租機車免費送行李至民宿、甲租乙還與分段混租換車預約。">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.kiwi-villa.com/car-rental">
     <meta property="og:title" content="澎湖租車價目表與線上預約｜機場碼頭免費接駁送行李｜期遇度假會館">
-    <meta property="og:description" content="2027 旺季 5/7/8/9 人座汽車與機車透明價目，支援選主選與備選車款、安全座椅、甲租乙還，一鍵帶入標準格式傳 LINE 預約。">
+    <meta property="og:description" content="2027 旺季 5/7/8/9 人座汽車與機車透明價目，含車型照片參考、支援主選備選、分段混租換車、安全座椅與甲租乙還，一鍵傳 LINE 預約。">
     <meta property="og:image" content="https://www.kiwi-villa.com/assets/og-car-rental.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -17,7 +17,7 @@
     <meta property="og:site_name" content="澎湖期遇度假會館 Kiwi Villa">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="澎湖租車價目表與線上預約｜機場碼頭免費接駁送行李｜期遇度假會館">
-    <meta name="twitter:description" content="2027 旺季 5/7/8/9 人座汽車與機車透明價目，支援選主選與備選車款、安全座椅、甲租乙還，一鍵帶入標準格式傳 LINE 預約。">
+    <meta name="twitter:description" content="2027 旺季 5/7/8/9 人座汽車與機車透明價目，含車型照片參考、支援主選備選、分段混租換車、安全座椅與甲租乙還，一鍵傳 LINE 預約。">
     <meta name="twitter:image" content="https://www.kiwi-villa.com/assets/og-car-rental.jpg">
     <link rel="canonical" href="https://www.kiwi-villa.com/car-rental">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -34,7 +34,18 @@
     <link rel="stylesheet" href="/assets/common.css?v=20261229">
     <link rel="stylesheet" href="/assets/subpage.css?v=20261229">
     <style>
-        /* 本頁專屬：汽機車互動價目表與一鍵預約表單 */
+        /* 本頁專屬：5/7/8/9 人座視覺區隔、車款圖片卡片與單段／分段混租雙模式預約表單 */
+        :root {
+            --seat5: #234B6E;
+            --seat5-soft: rgba(35, 75, 110, 0.08);
+            --seat7: #8E704B;
+            --seat7-soft: rgba(142, 112, 75, 0.11);
+            --seat8: #2D6A56;
+            --seat8-soft: rgba(45, 106, 86, 0.10);
+            --seat9: #7B3F3C;
+            --seat9-soft: rgba(123, 63, 60, 0.10);
+        }
+
         .quick-jumps { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.8rem; justify-content: center; }
         .quick-jump {
             display: inline-flex; align-items: center; min-height: 44px; padding: 0.45rem 1.2rem;
@@ -47,54 +58,139 @@
 
         .season-banner {
             background: #fff; border: 1px solid rgba(142, 112, 75, 0.3);
-            border-left: 3px solid var(--color-accent); padding: 1.25rem 1.6rem; margin-bottom: 1.8rem;
-            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.8rem 1.5rem;
+            border-left: 3px solid var(--color-accent); padding: 1.2rem 1.5rem; margin-bottom: 1.5rem;
         }
         .season-banner strong { color: var(--color-text); font-weight: 500; }
         .season-banner p { font-size: 0.92rem; color: var(--color-text-light); font-weight: 300; line-height: 1.8; }
 
-        .filter-tabs { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.6rem; }
+        .split-sync-bar {
+            display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.65rem 1rem;
+            background: #162431; color: #F9F7F3; padding: 0.8rem 1.2rem; border-radius: 4px;
+            margin-bottom: 1.4rem; font-size: 0.88rem; line-height: 1.6;
+        }
+        .split-sync-bar.is-show { display: flex; }
+        .split-sync-bar strong { color: #E2C697; font-weight: 500; }
+        .split-sync-jump {
+            color: #162431; background: #E2C697; text-decoration: none; padding: 0.3rem 0.85rem;
+            border-radius: 3px; font-size: 0.82rem; font-weight: 500; white-space: nowrap;
+        }
+
+        /* 5 個獨立座位篩選頁籤 */
+        .filter-tabs { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.8rem; }
         .filter-tab {
-            min-height: 42px; padding: 0.45rem 1.15rem; background: #fff;
-            border: 1px solid rgba(22, 36, 49, 0.16); border-radius: 3px;
-            color: var(--color-text); font-family: var(--font-body); font-size: 0.9rem;
-            letter-spacing: 0.06em; cursor: pointer; transition: all 0.2s ease;
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            min-height: 44px; padding: 0.45rem 1.1rem; background: #fff;
+            border: 1px solid rgba(22, 36, 49, 0.16); border-radius: 999px;
+            color: var(--color-text); font-family: var(--font-body); font-size: 0.88rem;
+            letter-spacing: 0.05em; cursor: pointer; transition: all 0.2s ease;
         }
         .filter-tab:hover { border-color: var(--color-accent); color: var(--color-accent-text); }
         .filter-tab.is-active { background: var(--color-ocean); border-color: var(--color-ocean); color: #fff; }
+        .seat-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+        .filter-tab.is-active .seat-dot { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7); }
 
-        .car-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
-        .car-card {
-            background: #fff; border: 1px solid rgba(22, 36, 49, 0.1); padding: 1.35rem 1.3rem;
-            display: flex; flex-direction: column; transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        /* 5 / 7 / 8 / 9 人座四大獨立分組區塊 */
+        .seat-group {
+            --grp-color: var(--seat5);
+            --grp-soft: var(--seat5-soft);
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(22, 36, 49, 0.1);
+            border-top: 4px solid var(--grp-color);
+            border-radius: 6px;
+            padding: 1.6rem 1.5rem 1.8rem;
+            margin-bottom: 2.2rem;
         }
-        .car-card.is-hidden { display: none; }
-        .car-card.is-primary { border-color: var(--color-accent); box-shadow: 0 0 0 2px rgba(142, 112, 75, 0.22); }
-        .car-card.is-backup { border-color: var(--color-ocean); box-shadow: 0 0 0 2px rgba(22, 36, 49, 0.14); }
-        .car-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.55rem; }
+        .seat-group:last-of-type { margin-bottom: 0; }
+        .seat-group.is-hidden { display: none; }
+        .seat-group.seat-5 { --grp-color: var(--seat5); --grp-soft: var(--seat5-soft); }
+        .seat-group.seat-7 { --grp-color: var(--seat7); --grp-soft: var(--seat7-soft); }
+        .seat-group.seat-8 { --grp-color: var(--seat8); --grp-soft: var(--seat8-soft); }
+        .seat-group.seat-9 { --grp-color: var(--seat9); --grp-soft: var(--seat9-soft); }
+
+        .seat-group-head {
+            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+            gap: 0.75rem 1.2rem; padding-bottom: 1.15rem; margin-bottom: 1.35rem;
+            border-bottom: 1px solid rgba(22, 36, 49, 0.1);
+        }
+        .seat-group-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 0.9rem; }
+        .seat-badge {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 0.3rem 0.85rem; border-radius: 3px;
+            background: var(--grp-color); color: #fff;
+            font-size: 0.86rem; font-weight: 500; letter-spacing: 0.1em;
+        }
+        .seat-group-title {
+            font-family: var(--font-title); font-size: 1.4rem; font-weight: 400; color: var(--color-text);
+            margin: 0; line-height: 1.3;
+        }
+        .seat-group-desc { width: 100%; font-size: 0.86rem; color: var(--color-text-light); margin-top: 0.1rem; }
+        .seat-count-pill {
+            font-size: 0.8rem; letter-spacing: 0.08em; color: var(--grp-color);
+            background: var(--grp-soft); padding: 0.25rem 0.75rem; border-radius: 999px; font-weight: 500;
+            white-space: nowrap;
+        }
+
+        /* 車款卡片與車照 */
+        .car-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+        .car-grid.single-col { grid-template-columns: 1fr; }
+        .car-card {
+            background: #fff; border: 1px solid rgba(22, 36, 49, 0.1);
+            border-top: 3px solid var(--grp-color); border-radius: 4px;
+            padding: 1.15rem 1.15rem 1.25rem;
+            display: flex; flex-direction: column;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+        }
+        .car-card:hover { box-shadow: 0 10px 26px rgba(22, 36, 49, 0.07); }
+        .car-card.is-primary { border-color: var(--color-accent); box-shadow: 0 0 0 2px rgba(142, 112, 75, 0.28); }
+        .car-card.is-backup { border-color: var(--color-ocean); box-shadow: 0 0 0 2px rgba(22, 36, 49, 0.18); }
+
+        .car-card.is-wide {
+            display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.6rem; align-items: center;
+            padding: 1.35rem 1.5rem;
+        }
+        .car-card.is-wide .vehicle-photo { margin-bottom: 0; }
+        .car-wide-body { display: flex; flex-direction: column; height: 100%; }
+
+        .vehicle-photo {
+            position: relative; aspect-ratio: 16 / 9; width: 100%;
+            background: #F8F7F4; border: 1px solid rgba(22, 36, 49, 0.06); border-radius: 3px;
+            overflow: hidden; margin-bottom: 0.9rem;
+        }
+        .vehicle-photo img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+            transition: transform 0.35s ease;
+        }
+        .car-card:hover .vehicle-photo img, .scooter-card:hover .vehicle-photo img { transform: scale(1.03); }
+        .photo-mix-badge {
+            position: absolute; top: 8px; right: 8px;
+            background: rgba(22, 36, 49, 0.84); color: #F9F7F3;
+            font-size: 0.72rem; letter-spacing: 0.06em; padding: 0.16rem 0.52rem; border-radius: 2px;
+        }
+
+        .car-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.45rem; }
         .car-no {
             display: inline-flex; align-items: center; justify-content: center;
-            font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em;
-            background: var(--color-ocean); color: #fff; padding: 0.18rem 0.65rem; border-radius: 2px;
+            font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em;
+            background: var(--grp-color); color: #fff; padding: 0.16rem 0.62rem; border-radius: 2px;
         }
-        .car-seats { font-size: 0.82rem; color: var(--color-accent-text); letter-spacing: 0.06em; }
-        .car-name { font-family: var(--font-title); font-size: 1.2rem; font-weight: 400; color: var(--color-text); margin-bottom: 0.2rem; }
-        .car-meta { font-size: 0.82rem; color: var(--color-text-light); margin-bottom: 0.75rem; min-height: 1.4em; }
+        .car-seats { font-size: 0.8rem; color: var(--grp-color); font-weight: 500; letter-spacing: 0.06em; }
+        .car-name { font-family: var(--font-title); font-size: 1.18rem; font-weight: 400; color: var(--color-text); margin-bottom: 0.2rem; }
+        .car-meta { font-size: 0.81rem; color: var(--color-text-light); margin-bottom: 0.7rem; min-height: 1.4em; }
         .car-mix-tag {
-            display: inline-block; font-size: 0.73rem; color: #7a4b1e; background: rgba(142, 112, 75, 0.13);
-            padding: 0.12rem 0.5rem; border-radius: 2px; margin-left: 0.35rem;
+            display: inline-block; font-size: 0.72rem; color: #7a4b1e; background: rgba(142, 112, 75, 0.14);
+            padding: 0.1rem 0.45rem; border-radius: 2px; margin-left: 0.35rem;
         }
         .car-prices {
             display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;
-            padding: 0.75rem 0; border-top: 1px solid rgba(22, 36, 49, 0.08);
-            border-bottom: 1px solid rgba(22, 36, 49, 0.08); margin-bottom: 0.7rem;
+            padding: 0.65rem 0; border-top: 1px solid rgba(22, 36, 49, 0.08);
+            border-bottom: 1px solid rgba(22, 36, 49, 0.08); margin-bottom: 0.65rem;
         }
-        .car-price-item span { display: block; font-size: 0.75rem; color: var(--color-text-light); }
+        .car-price-item span { display: block; font-size: 0.74rem; color: var(--color-text-light); }
         .car-price-item strong { font-size: 1.12rem; color: var(--color-text); font-weight: 600; }
-        .car-overtime { font-size: 0.82rem; color: var(--color-text-light); margin-bottom: 0.9rem; }
+        .car-overtime { font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 0.85rem; }
         .car-actions { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
         .pick-btn {
-            min-height: 40px; padding: 0.35rem 0.5rem; font-family: var(--font-body); font-size: 0.83rem;
+            min-height: 40px; padding: 0.35rem 0.5rem; font-family: var(--font-body); font-size: 0.82rem;
             border: 1px solid rgba(142, 112, 75, 0.45); background: var(--color-bg);
             color: var(--color-accent-text); border-radius: 3px; cursor: pointer; transition: all 0.2s ease;
         }
@@ -102,16 +198,21 @@
         .pick-btn.active-primary { background: var(--color-accent); border-color: var(--color-accent); color: #fff; font-weight: 500; }
         .pick-btn.active-backup { background: var(--color-ocean); border-color: var(--color-ocean); color: #fff; font-weight: 500; }
 
+        .photo-footnote {
+            margin-top: 1.4rem; font-size: 0.82rem; color: var(--color-text-light); line-height: 1.75;
+        }
+
         /* 機車卡片 */
         .scooter-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
         .scooter-card {
-            background: #fff; border: 1px solid rgba(22, 36, 49, 0.1); padding: 1.8rem;
-            display: flex; flex-direction: column; gap: 0.6rem;
+            background: #fff; border: 1px solid rgba(22, 36, 49, 0.1); border-radius: 4px;
+            padding: 1.5rem; display: flex; flex-direction: column; gap: 0.55rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
-        .scooter-card.has-qty { border-color: var(--color-accent); box-shadow: 0 0 0 2px rgba(142, 112, 75, 0.2); }
+        .scooter-card.has-qty { border-color: var(--color-accent); box-shadow: 0 0 0 2px rgba(142, 112, 75, 0.22); }
         .scooter-price { font-size: 1.75rem; font-weight: 600; color: var(--color-accent-text); font-family: var(--font-display); }
-        .scooter-price small { font-family: var(--font-body); font-size: 0.88rem; font-weight: 400; color: var(--color-text-light); }
-        .qty-bar { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.6rem; }
+        .scooter-price small { font-family: var(--font-body); font-size: 0.86rem; font-weight: 400; color: var(--color-text-light); }
+        .qty-bar { display: flex; align-items: center; gap: 0.75rem; margin-top: auto; padding-top: 0.55rem; }
         .qty-btn {
             width: 42px; height: 42px; border-radius: 3px; border: 1px solid rgba(142, 112, 75, 0.45);
             background: var(--color-bg); color: var(--color-text); font-size: 1.2rem; cursor: pointer;
@@ -121,9 +222,9 @@
         .qty-val { min-width: 3rem; text-align: center; font-size: 1.05rem; font-weight: 500; }
 
         /* 預約表單與即時預覽 */
-        .booking-layout { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 2rem; align-items: start; }
+        .booking-layout { display: grid; grid-template-columns: 1.28fr 0.92fr; gap: 2rem; align-items: start; }
         .form-panel, .preview-panel {
-            background: #fff; border: 1px solid rgba(142, 112, 75, 0.28); padding: 2rem 1.8rem;
+            background: #fff; border: 1px solid rgba(142, 112, 75, 0.28); padding: 2rem 1.75rem; border-radius: 4px;
         }
         .preview-panel { position: sticky; top: 96px; }
         .form-step { padding-bottom: 1.35rem; margin-bottom: 1.35rem; border-bottom: 1px solid rgba(22, 36, 49, 0.08); }
@@ -144,9 +245,9 @@
         .field label { font-size: 0.82rem; color: var(--color-text); font-weight: 500; letter-spacing: 0.04em; }
         .field label small { color: var(--color-text-light); font-weight: 300; }
         .field input, .field select {
-            width: 100%; min-width: 0; height: 44px; padding: 0 0.8rem;
+            width: 100%; min-width: 0; height: 44px; padding: 0 0.75rem;
             border: 1px solid rgba(22, 36, 49, 0.22); border-radius: 4px;
-            background: #fff; color: var(--color-text); font-family: var(--font-body); font-size: 0.95rem;
+            background: #fff; color: var(--color-text); font-family: var(--font-body); font-size: 0.94rem;
         }
         .field input:focus, .field select:focus { outline: none; border-color: var(--color-accent); }
         .radio-group { display: flex; flex-wrap: wrap; gap: 0.85rem; padding-top: 0.25rem; }
@@ -158,25 +259,112 @@
         .radio-pill input { width: auto; height: auto; accent-color: var(--color-accent); }
         .check-inline {
             display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 0.55rem;
-            font-size: 0.86rem; color: var(--color-accent-text); cursor: pointer;
+            font-size: 0.85rem; color: var(--color-accent-text); cursor: pointer;
         }
-        .check-inline input { width: 16px; height: 16px; accent-color: var(--color-accent); }
+        .check-inline input { width: 16px; height: 16px; accent-color: var(--color-accent); flex-shrink: 0; }
+
+        /* 單段 ↔ 分段混租雙模式切換 */
+        .mode-switcher {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.15rem;
+        }
+        .mode-btn {
+            text-align: left; padding: 0.75rem 0.95rem; border-radius: 4px; cursor: pointer;
+            border: 1px solid rgba(22, 36, 49, 0.18); background: var(--color-bg);
+            color: var(--color-text); font-family: var(--font-body); transition: all 0.2s ease;
+        }
+        .mode-btn:hover { border-color: var(--color-accent); }
+        .mode-btn strong { display: block; font-size: 0.92rem; font-weight: 600; margin-bottom: 0.18rem; }
+        .mode-btn span { display: block; font-size: 0.77rem; color: var(--color-text-light); line-height: 1.45; }
+        .mode-btn.is-active {
+            background: var(--color-ocean); border-color: var(--color-ocean); color: #fff;
+        }
+        .mode-btn.is-active span { color: rgba(249, 247, 243, 0.78); }
+
+        /* 分段混租排程介面 */
+        .split-mode-panel { display: none; }
+        .split-mode-panel.is-show { display: block; }
+        .single-mode-panel.is-hidden { display: none; }
+
+        .preset-bar {
+            background: var(--color-bg); border: 1px dashed rgba(142, 112, 75, 0.45);
+            border-radius: 4px; padding: 0.85rem 0.95rem; margin-bottom: 1rem;
+        }
+        .preset-label { font-size: 0.8rem; color: var(--color-accent-text); font-weight: 500; margin-bottom: 0.5rem; }
+        .preset-btns { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .preset-btn {
+            min-height: 36px; padding: 0.35rem 0.8rem; border-radius: 3px; cursor: pointer;
+            border: 1px solid rgba(142, 112, 75, 0.45); background: #fff; color: var(--color-text);
+            font-family: var(--font-body); font-size: 0.8rem; transition: all 0.2s ease;
+        }
+        .preset-btn:hover { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+
+        .segments-list { display: flex; flex-direction: column; gap: 0.95rem; margin-bottom: 0.95rem; }
+        .seg-card {
+            background: #faf9f6; border: 1px solid rgba(22, 36, 49, 0.14); border-radius: 4px;
+            padding: 1rem; transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .seg-card.is-active {
+            background: #fff; border-color: var(--color-accent);
+            box-shadow: 0 0 0 2px rgba(142, 112, 75, 0.18);
+        }
+        .seg-card.has-error { border-color: #b54534; }
+        .seg-head {
+            display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+        .seg-head-left { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+        .seg-badge {
+            display: inline-flex; align-items: center; padding: 0.15rem 0.6rem; border-radius: 2px;
+            background: var(--color-ocean); color: #fff; font-size: 0.78rem; font-weight: 500;
+        }
+        .seg-card.is-active .seg-badge { background: var(--color-accent); }
+        .seg-editing-tag { font-size: 0.74rem; color: var(--color-accent-text); font-weight: 500; }
+        .seg-del-btn {
+            background: none; border: 1px solid rgba(181, 69, 52, 0.35); color: #9c3829;
+            border-radius: 3px; padding: 0.2rem 0.55rem; font-size: 0.76rem; cursor: pointer;
+            font-family: var(--font-body);
+        }
+        .seg-del-btn:hover { background: #b54534; border-color: #b54534; color: #fff; }
+
+        .seg-kind-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.8rem; }
+        .seg-kind-btn {
+            min-height: 34px; padding: 0.25rem 0.75rem; border-radius: 999px; cursor: pointer;
+            border: 1px solid rgba(22, 36, 49, 0.18); background: #fff; color: var(--color-text);
+            font-family: var(--font-body); font-size: 0.8rem; transition: all 0.18s ease;
+        }
+        .seg-kind-btn.is-active { background: var(--color-ocean); border-color: var(--color-ocean); color: #fff; }
+
+        .seg-summary {
+            margin-top: 0.75rem; padding-top: 0.6rem; border-top: 1px dashed rgba(22, 36, 49, 0.12);
+            font-size: 0.8rem; color: var(--color-text-light); display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;
+        }
+        .seg-summary strong { color: var(--color-text); font-weight: 500; }
+        .seg-summary.is-err { color: #b54534; }
+
+        .btn-add-seg {
+            width: 100%; min-height: 44px; padding: 0.55rem 1rem; border-radius: 4px; cursor: pointer;
+            border: 1px dashed var(--color-accent); background: rgba(142, 112, 75, 0.06);
+            color: var(--color-accent-text); font-family: var(--font-body); font-size: 0.88rem;
+            font-weight: 500; letter-spacing: 0.05em; transition: all 0.2s ease;
+        }
+        .btn-add-seg:hover { background: var(--color-accent); color: #fff; }
+        .btn-add-seg:disabled { opacity: 0.45; cursor: not-allowed; }
 
         .estimate-box {
             background: var(--color-bg); border: 1px solid rgba(142, 112, 75, 0.3);
-            padding: 1.1rem 1.2rem; margin-bottom: 1.15rem;
+            padding: 1.1rem 1.2rem; margin-bottom: 1.15rem; border-radius: 4px;
         }
-        .estimate-title { font-size: 0.8rem; letter-spacing: 0.14em; color: var(--color-accent-text); margin-bottom: 0.4rem; }
+        .estimate-title { font-size: 0.8rem; letter-spacing: 0.12em; color: var(--color-accent-text); margin-bottom: 0.4rem; }
         .estimate-val { font-size: 1.35rem; font-weight: 600; color: var(--color-text); }
-        .estimate-detail { font-size: 0.84rem; color: var(--color-text-light); line-height: 1.75; margin-top: 0.35rem; }
+        .estimate-detail { font-size: 0.83rem; color: var(--color-text-light); line-height: 1.75; margin-top: 0.35rem; white-space: pre-line; }
         .estimate-warn {
             margin-top: 0.65rem; padding: 0.6rem 0.8rem; background: rgba(142, 112, 75, 0.11);
-            font-size: 0.82rem; color: #6e4a1f; line-height: 1.65; border-radius: 3px;
+            font-size: 0.81rem; color: #6e4a1f; line-height: 1.65; border-radius: 3px;
         }
         .preview-msg {
-            width: 100%; min-height: 180px; padding: 1rem; border: 1px solid rgba(22, 36, 49, 0.14);
+            width: 100%; min-height: 185px; padding: 1rem; border: 1px solid rgba(22, 36, 49, 0.14);
             border-radius: 4px; background: #faf9f6; font-family: var(--font-body);
-            font-size: 0.9rem; line-height: 1.75; color: var(--color-text); white-space: pre-wrap;
+            font-size: 0.88rem; line-height: 1.75; color: var(--color-text); white-space: pre-wrap;
             margin-bottom: 1rem;
         }
         .send-actions { display: flex; flex-direction: column; gap: 0.7rem; }
@@ -202,18 +390,20 @@
         .form-alert.show { display: block; }
         .sample-box {
             margin-top: 1.15rem; padding-top: 1rem; border-top: 1px dashed rgba(22, 36, 49, 0.14);
-            font-size: 0.82rem; color: var(--color-text-light); line-height: 1.75;
+            font-size: 0.81rem; color: var(--color-text-light); line-height: 1.75;
         }
         .sample-box strong { color: var(--color-text); display: block; margin-bottom: 0.25rem; }
 
         @media (max-width: 1024px) {
             .car-grid { grid-template-columns: repeat(2, 1fr); }
+            .car-card.is-wide { grid-template-columns: 1fr; gap: 1rem; }
             .booking-layout { grid-template-columns: 1fr; }
             .preview-panel { position: static; }
         }
         @media (max-width: 768px) {
-            .car-grid, .scooter-grid, .field-row, .field-row.cols-3 { grid-template-columns: 1fr; }
-            .form-panel, .preview-panel { padding: 1.4rem 1.2rem; }
+            .seat-group { padding: 1.25rem 1rem 1.35rem; }
+            .car-grid, .scooter-grid, .field-row, .field-row.cols-3, .mode-switcher { grid-template-columns: 1fr; }
+            .form-panel, .preview-panel { padding: 1.4rem 1.15rem; }
         }
     </style>
     <noscript><style>.reveal-up{opacity:1!important;transform:none!important}</style></noscript>
@@ -394,9 +584,9 @@
     <header class="page-hero">
         <h1 class="page-hero-title"><span class="hero-cn">合作車行租車</span>Penghu <span class="accent-it">Rental</span></h1>
         <p class="page-hero-subtitle">2027 汽機車價目表・免費接駁・租機車免費送行李</p>
-        <p class="page-hero-desc">透過期遇預約配合車行，享機場／碼頭免費往返接駁、市區周邊免費行李送取與甲租乙還。先挑好車款與備選，下方一鍵帶入標準格式傳 LINE 即可完成詢車。</p>
+        <p class="page-hero-desc">透過期遇預約配合車行，享機場／碼頭免費往返接駁、市區周邊免費行李送取與甲租乙還。支援 5／7／8／9 人座分區挑選與「分段混租換車」，一鍵帶入標準格式傳 LINE 詢車。</p>
         <div class="quick-jumps">
-            <a href="#car-prices" class="quick-jump">汽車價目表（5–9 人座）</a>
+            <a href="#car-prices" class="quick-jump">汽車價目表（5／7／8／9 人座）</a>
             <a href="#scooter-prices" class="quick-jump">機車價目表（$350 起）</a>
             <a href="#rental-form" class="quick-jump primary">直接填寫預約資料 ↓</a>
         </div>
@@ -425,151 +615,228 @@
                     <p>騎機車載不下大件行李箱？配合車行提供市區周邊免費行李送取至期遇會館，落地即可直接騎車開始玩（註：早上 09:00 前還車與租期一天內行李須自行處理）。</p>
                 </div>
                 <div class="surface-card">
-                    <h3>支援甲租乙還・價目透明</h3>
-                    <p>配合車行於機場站與碼頭站皆有據點，支援「機場取車、碼頭還車」等甲租乙還安排；全系列車款明碼標價，透過期遇官方 LINE 協助聯繫最安心。</p>
+                    <h3>支援甲租乙還・分段混租</h3>
+                    <p>配合車行於機場站與碼頭站皆有據點，支援甲租乙還，也支援「一天機車、隔天換汽車」分段混租排程，透過期遇官方 LINE 協助聯繫最安心。</p>
                 </div>
             </div>
         </section>
 
-        <!-- 2. 汽車價目表 -->
+        <!-- 2. 汽車價目表（5 / 7 / 8 / 9 人座明顯區隔） -->
         <div class="content-band" id="car-prices">
             <section class="content-section reveal-up">
                 <p class="sec-kicker">Car Rental Price List</p>
-                <h2 class="sec-title">2027 配合車行・汽車價目表（5 / 7 / 8–9 人座）</h2>
+                <h2 class="sec-title">2027 配合車行・汽車價目表（5 / 7 / 8 / 9 人座分區）</h2>
                 <div class="season-banner">
                     <p><strong>適用期間：2027/4/25 – 2027/8/31（旺季參考價）</strong>｜其餘淡季日期價格通常更優惠，請直接填寫下方預約表單，我們會透過 LINE 為您確認當日實際租金與車況。<strong>混合車種（編號 3、編號 5）恕無法指定車型，如需指定須加 $100／天。</strong></p>
                 </div>
 
-                <div class="filter-tabs" role="tablist" aria-label="依座位數篩選車款">
-                    <button type="button" class="filter-tab is-active" data-seat-filter="all" role="tab" aria-selected="true">全部車款（15）</button>
-                    <button type="button" class="filter-tab" data-seat-filter="5" role="tab" aria-selected="false">5 人座（8）</button>
-                    <button type="button" class="filter-tab" data-seat-filter="7" role="tab" aria-selected="false">7 人座（3）</button>
-                    <button type="button" class="filter-tab" data-seat-filter="89" role="tab" aria-selected="false">8 / 9 人座（4）</button>
+                <div class="split-sync-bar" id="car-sync-bar" aria-live="polite">
+                    <span>目前為「分段混租」模式：點選車款會自動帶入 <strong id="car-sync-label">第 1 段</strong>（可於下方表單切換目標段落）</span>
+                    <a href="#rental-form" class="split-sync-jump">前往混租排程表單 ↓</a>
                 </div>
 
-                <div class="car-grid" id="car-grid">
-                    <!-- 卡片由下方 CARS 資料陣列同步渲染，同時保留靜態內容供無 JS 與搜尋引擎完整索引 -->
-                    <article class="car-card" data-car-id="1" data-seats="5">
-                        <div class="car-head"><span class="car-no">編號 1</span><span class="car-seats">5 人座</span></div>
-                        <h3 class="car-name">NEW VIOS</h3>
-                        <p class="car-meta">2024–2026 年份</p>
-                        <div class="car-prices"><div class="car-price-item"><span>一日 24h</span><strong>$1,600</strong></div><div class="car-price-item"><span>5 小時</span><strong>$1,300</strong></div></div>
-                        <p class="car-overtime">超時：$250 / H（超過 5H 以一天計）</p>
-                        <div class="car-actions"><button type="button" class="pick-btn" data-pick-primary="1">選為主選</button><button type="button" class="pick-btn" data-pick-backup="1">設為備選</button></div>
-                    </article>
-                    <article class="car-card" data-car-id="2" data-seats="5">
-                        <div class="car-head"><span class="car-no">編號 2</span><span class="car-seats">5 人座</span></div>
-                        <h3 class="car-name">SWIFT</h3>
-                        <p class="car-meta">2025–2026 年份</p>
-                        <div class="car-prices"><div class="car-price-item"><span>一日 24h</span><strong>$1,700</strong></div><div class="car-price-item"><span>5 小時</span><strong>$1,400</strong></div></div>
-                        <p class="car-overtime">超時：$250 / H（超過 5H 以一天計）</p>
-                        <div class="car-actions"><button type="button" class="pick-btn" data-pick-primary="2">選為主選</button><button type="button" class="pick-btn" data-pick-backup="2">設為備選</button></div>
-                    </article>
-                    <article class="car-card" data-car-id="3" data-seats="5">
-                        <div class="car-head"><span class="car-no">編號 3</span><span class="car-seats">5 人座</span></div>
-                        <h3 class="car-name">NEW ALTIS / NEW SENTRA</h3>
-                        <p class="car-meta">2024–2026 年份<span class="car-mix-tag">混合車種／不可指定</span></p>
-                        <div class="car-prices"><div class="car-price-item"><span>一日 24h</span><strong>$1,900</strong></div><div class="car-price-item"><span>5 小時</span><strong>$1,400</strong></div></div>
-                        <p class="car-overtime">超時：$250 / H（指定車款 +$100/天）</p>
-                        <div class="car-actions"><button type="button" class="pick-btn" data-pick-primary="3">選為主選</button><button type="button" class="pick-btn" data-pick-backup="3">設為備選</button></div>
-                    </article>
-                    <article class="car-card" data-car-id="5" data-seats="5">
-                        <div class="car-head"><span class="car-no">編號 5</span><span class="car-seats">5 人座</span></div>
-                        <h3 class="car-name">VIOS / YARIS</h3>
-                        <p class="car-meta">2018 年份<span class="car-mix-tag">混合車種／不可指定</span></p>
-                        <div class="car-prices"><div class="car-price-item"><span>一日 24h</span><strong>$1,300</strong></div><div class="car-price-item"><span>5 小時</span><strong>$1,100</strong></div></div>
-                        <p class="car-overtime">超時：$200 / H（指定車款 +$100/天）</p>
-                        <div class="car-actions"><button type="button" class="pick-btn" data-pick-primary="5">選為主選</button><button type="button" class="pick-btn" data-pick-backup="5">設為備選</button></div>
-                    </article>
-                    <article class="car-card" data-car-id="7" data-seats="5">
-                        <div class="car-head"><span class="car-no">編號 7</span><span class="car-seats">5 人座</span></div>
-                        <h3 class="car-name">ALTIS</h3>
-                        <p class="car-meta">2018 年份</p>
-                        <div class="car-prices"><div class="car-price-item"><span>一日 24h</span><strong>$1,500</strong></div><div class="car-price-item"><span>5 小時</span><strong>$1,200</strong></div></div>
-                        <p class="car-overtime">超時：$200 / H（超過 5H 以一天計）</p>
-                        <div class="car-actions"><button type="button" class="pick-btn" data-pick-primary="7">選為主選</button><button type="button" class="pick-btn" data-pick-backup="7">設為備選</button></div>
-                    </article>
-                    <article class="car-card" data-car-id="8" data-seats="5">
-                        <div class="car-head"><span class="car-no">編號 8</span><span class="car-seats">5 人座</span></div>
-                        <h3 class="car-name">SIENTA</h3>
-                        <p class="car-meta">2018–2022 年份</p>
-                        <div class="car-prices"><div class="car-price-item"><span>一日 24h</span><strong>$1,700</strong></div><div class="car-price-item"><span>5 小時</span><strong>$1,400</strong></div></div>
-                        <p class="car-overtime">超時：$250 / H（超過 5H 以一天計）</p>
-                        <div class="car-actions"><button type="button" class="pick-btn" data-pick-primary="8">選為主選</button><button type="button" class="pick-btn" data-pick-backup="8">設為備選</button></div>
-                    </article>
-                    <article class="car-card" data-car-id="9" data-seats="5">
-                        <div class="car-head"><span class="car-no">編號 9</span><span class="car-seats">5 人座</span></div>
-                        <h3 class="car-name">NEW SIENTA</h3>
-                        <p class="car-meta">2024–2025 年份</p>
-                        <div class="car-prices"><div class="car-price-item"><span>一日 24h</span><strong>$2,000</strong></div><div class="car-price-item"><span>5 小時</span><strong>$1,700</strong></div></div>
-                        <p class="car-overtime">超時：$300 / H（超過 5H 以一天計）</p>
-                        <div class="car-actions"><button type="button" class="pick-btn" data-pick-primary="9">選為主選</button><button type="button" class="pick-btn" data-pick-backup="9">設為備選</button></div>
-                    </article>
-                    <article class="car-card" data-car-id="15" data-seats="5">
-                        <div class="car-head"><span class="car-no">編號 15</span><span class="car-seats">5 人座</span></div>
-                        <h3 class="car-name">YARIS CROSS</h3>
-                        <p class="car-meta">2024–2025 年份</p>
-                        <div class="car-prices"><div class="car-price-item"><span>一日 24h</span><strong>$2,000</strong></div><div class="car-price-item"><span>5 小時</span><strong>$1,700</strong></div></div>
-                        <p class="car-overtime">超時：$300 / H（超過 5H 以一天計）</p>
-                        <div class="car-actions"><button type="button" class="pick-btn" data-pick-primary="15">選為主選</button><button type="button" class="pick-btn" data-pick-backup="15">設為備選</button></div>
-                    </article>
-                    <article class="car-card" data-car-id="11" data-seats="7">
-                        <div class="car-head"><span class="car-no">編號 11</span><span class="car-seats">7 人座</span></div>
-                        <h3 class="car-name">WISH</h3>
-                        <p class="car-meta">2014–2017 年份</p>
-                        <div class="car-prices"><div class="car-price-item"><span>一日 24h</span><strong>$2,000</strong></div><div class="car-price-item"><span>5 小時</span><strong>$1,700</strong></div></div>
-                        <p class="car-overtime">超時：$300 / H（超過 5H 以一天計）</p>
-                        <div class="car-actions"><button type="button" class="pick-btn" data-pick-primary="11">選為主選</button><button type="button" class="pick-btn" data-pick-backup="11">設為備選</button></div>
-                    </article>
-                    <article class="car-card" data-car-id="12" data-seats="7">
-                        <div class="car-head"><span class="car-no">編號 12</span><span class="car-seats">7 人座</span></div>
-                        <h3 class="car-name">SIENTA（7 人座）</h3>
-                        <p class="car-meta">2024–2025 年份</p>
-                        <div class="car-prices"><div class="car-price-item"><span>一日 24h</span><strong>$2,400</strong></div><div class="car-price-item"><span>5 小時</span><strong>$2,000</strong></div></div>
-                        <p class="car-overtime">超時：$350 / H（超過 5H 以一天計）</p>
-                        <div class="car-actions"><button type="button" class="pick-btn" data-pick-primary="12">選為主選</button><button type="button" class="pick-btn" data-pick-backup="12">設為備選</button></div>
-                    </article>
-                    <article class="car-card" data-car-id="13" data-seats="7">
-                        <div class="car-head"><span class="car-no">編號 13</span><span class="car-seats">7 人座</span></div>
-                        <h3 class="car-name">CUSTIN</h3>
-                        <p class="car-meta">2026 年份・旗艦 MPV</p>
-                        <div class="car-prices"><div class="car-price-item"><span>一日 24h</span><strong>$2,800</strong></div><div class="car-price-item"><span>5 小時</span><strong>$2,200</strong></div></div>
-                        <p class="car-overtime">超時：$400 / H（超過 5H 以一天計）</p>
-                        <div class="car-actions"><button type="button" class="pick-btn" data-pick-primary="13">選為主選</button><button type="button" class="pick-btn" data-pick-backup="13">設為備選</button></div>
-                    </article>
-                    <article class="car-card" data-car-id="16" data-seats="89">
-                        <div class="car-head"><span class="car-no">編號 16</span><span class="car-seats">8 人座</span></div>
-                        <h3 class="car-name">STAREX（8 人座）</h3>
-                        <p class="car-meta">2018–2022 年份</p>
-                        <div class="car-prices"><div class="car-price-item"><span>一日 24h</span><strong>$2,600</strong></div><div class="car-price-item"><span>5 小時</span><strong>$2,200</strong></div></div>
-                        <p class="car-overtime">超時：$400 / H（超過 5H 以一天計）</p>
-                        <div class="car-actions"><button type="button" class="pick-btn" data-pick-primary="16">選為主選</button><button type="button" class="pick-btn" data-pick-backup="16">設為備選</button></div>
-                    </article>
-                    <article class="car-card" data-car-id="17" data-seats="89">
-                        <div class="car-head"><span class="car-no">編號 17</span><span class="car-seats">9 人座</span></div>
-                        <h3 class="car-name">STARIA</h3>
-                        <p class="car-meta">2023–2025 年份</p>
-                        <div class="car-prices"><div class="car-price-item"><span>一日 24h</span><strong>$3,300</strong></div><div class="car-price-item"><span>5 小時</span><strong>$2,700</strong></div></div>
-                        <p class="car-overtime">超時：$500 / H（超過 5H 以一天計）</p>
-                        <div class="car-actions"><button type="button" class="pick-btn" data-pick-primary="17">選為主選</button><button type="button" class="pick-btn" data-pick-backup="17">設為備選</button></div>
-                    </article>
-                    <article class="car-card" data-car-id="20" data-seats="89">
-                        <div class="car-head"><span class="car-no">編號 20</span><span class="car-seats">9 人座</span></div>
-                        <h3 class="car-name">STAREX（9 人座）</h3>
-                        <p class="car-meta">2014–2018 年份</p>
-                        <div class="car-prices"><div class="car-price-item"><span>一日 24h</span><strong>$2,600</strong></div><div class="car-price-item"><span>5 小時</span><strong>$2,200</strong></div></div>
-                        <p class="car-overtime">超時：$400 / H（超過 5H 以一天計）</p>
-                        <div class="car-actions"><button type="button" class="pick-btn" data-pick-primary="20">選為主選</button><button type="button" class="pick-btn" data-pick-backup="20">設為備選</button></div>
-                    </article>
-                    <article class="car-card" data-car-id="21" data-seats="89">
-                        <div class="car-head"><span class="car-no">編號 21</span><span class="car-seats">9 人座</span></div>
-                        <h3 class="car-name">VITO</h3>
-                        <p class="car-meta">2018 年份・賓士商旅</p>
-                        <div class="car-prices"><div class="car-price-item"><span>一日 24h</span><strong>$3,500</strong></div><div class="car-price-item"><span>5 小時</span><strong>$2,700</strong></div></div>
-                        <p class="car-overtime">超時：$500 / H（超過 5H 以一天計）</p>
-                        <div class="car-actions"><button type="button" class="pick-btn" data-pick-primary="21">選為主選</button><button type="button" class="pick-btn" data-pick-backup="21">設為備選</button></div>
-                    </article>
+                <div class="filter-tabs" role="tablist" aria-label="依座位數篩選車款">
+                    <button type="button" class="filter-tab is-active" data-seat-filter="all" role="tab" aria-selected="true">全部車款（15）</button>
+                    <button type="button" class="filter-tab" data-seat-filter="5" role="tab" aria-selected="false"><span class="seat-dot" style="background:var(--seat5);"></span>5 人座（8）</button>
+                    <button type="button" class="filter-tab" data-seat-filter="7" role="tab" aria-selected="false"><span class="seat-dot" style="background:var(--seat7);"></span>7 人座（3）</button>
+                    <button type="button" class="filter-tab" data-seat-filter="8" role="tab" aria-selected="false"><span class="seat-dot" style="background:var(--seat8);"></span>8 人座（1）</button>
+                    <button type="button" class="filter-tab" data-seat-filter="9" role="tab" aria-selected="false"><span class="seat-dot" style="background:var(--seat9);"></span>9 人座（3）</button>
                 </div>
+
+                <!-- 分組一：5 人座 -->
+                <div class="seat-group seat-5" data-seat-group="5">
+                    <div class="seat-group-head">
+                        <div class="seat-group-title-wrap">
+                            <span class="seat-badge">5 人座</span>
+                            <h3 class="seat-group-title">5 人座房車／跨界休旅</h3>
+                            <p class="seat-group-desc">適合 2–4 人自由行；若 4 位大人且每人一件大行李箱，建議選後車廂寬敞的 SIENTA（編號 8、9）或 YARIS CROSS（編號 15）。</p>
+                        </div>
+                        <span class="seat-count-pill">共 8 款</span>
+                    </div>
+                    <div class="car-grid">
+                        <article class="car-card" data-car-id="1" data-seats="5">
+                            <div class="vehicle-photo"><img src="/images/rental/car-1.webp" width="800" height="450" loading="lazy" decoding="async" alt="編號 1 NEW VIOS 5 人座轎車示意圖"></div>
+                            <div class="car-head"><span class="car-no">編號 1</span><span class="car-seats">5 人座</span></div>
+                            <h4 class="car-name">NEW VIOS</h4>
+                            <p class="car-meta">2024–2026 年份</p>
+                            <div class="car-prices"><div class="car-price-item"><span>一日 24h</span><strong>$1,600</strong></div><div class="car-price-item"><span>5 小時</span><strong>$1,300</strong></div></div>
+                            <p class="car-overtime">超時：$250 / H（超過 5H 以一天計）</p>
+                            <div class="car-actions"><button type="button" class="pick-btn" data-pick-primary="1">選為主選</button><button type="button" class="pick-btn" data-pick-backup="1">設為備選</button></div>
+                        </article>
+                        <article class="car-card" data-car-id="2" data-seats="5">
+                            <div class="vehicle-photo"><img src="/images/rental/car-2.webp" width="800" height="450" loading="lazy" decoding="async" alt="編號 2 SWIFT 5 人座掀背車示意圖"></div>
+                            <div class="car-head"><span class="car-no">編號 2</span><span class="car-seats">5 人座</span></div>
+                            <h4 class="car-name">SWIFT</h4>
+                            <p class="car-meta">2025–2026 年份</p>
+                            <div class="car-prices"><div class="car-price-item"><span>一日 24h</span><strong>$1,700</strong></div><div class="car-price-item"><span>5 小時</span><strong>$1,400</strong></div></div>
+                            <p class="car-overtime">超時：$250 / H（超過 5H 以一天計）</p>
+                            <div class="car-actions"><button type="button" class="pick-btn" data-pick-primary="2">選為主選</button><button type="button" class="pick-btn" data-pick-backup="2">設為備選</button></div>
+                        </article>
+                        <article class="car-card" data-car-id="3" data-seats="5">
+                            <div class="vehicle-photo"><img src="/images/rental/car-3.webp" width="800" height="450" loading="lazy" decoding="async" alt="編號 3 NEW ALTIS / NEW SENTRA 5 人座混合車種示意圖"><span class="photo-mix-badge">混合車種</span></div>
+                            <div class="car-head"><span class="car-no">編號 3</span><span class="car-seats">5 人座</span></div>
+                            <h4 class="car-name">NEW ALTIS / NEW SENTRA</h4>
+                            <p class="car-meta">2024–2026 年份<span class="car-mix-tag">不可指定</span></p>
+                            <div class="car-prices"><div class="car-price-item"><span>一日 24h</span><strong>$1,900</strong></div><div class="car-price-item"><span>5 小時</span><strong>$1,400</strong></div></div>
+                            <p class="car-overtime">超時：$250 / H（指定車款 +$100/天）</p>
+                            <div class="car-actions"><button type="button" class="pick-btn" data-pick-primary="3">選為主選</button><button type="button" class="pick-btn" data-pick-backup="3">設為備選</button></div>
+                        </article>
+                        <article class="car-card" data-car-id="5" data-seats="5">
+                            <div class="vehicle-photo"><img src="/images/rental/car-5.webp" width="800" height="450" loading="lazy" decoding="async" alt="編號 5 VIOS / YARIS 5 人座混合車種示意圖"><span class="photo-mix-badge">混合車種</span></div>
+                            <div class="car-head"><span class="car-no">編號 5</span><span class="car-seats">5 人座</span></div>
+                            <h4 class="car-name">VIOS / YARIS</h4>
+                            <p class="car-meta">2018 年份<span class="car-mix-tag">不可指定</span></p>
+                            <div class="car-prices"><div class="car-price-item"><span>一日 24h</span><strong>$1,300</strong></div><div class="car-price-item"><span>5 小時</span><strong>$1,100</strong></div></div>
+                            <p class="car-overtime">超時：$200 / H（指定車款 +$100/天）</p>
+                            <div class="car-actions"><button type="button" class="pick-btn" data-pick-primary="5">選為主選</button><button type="button" class="pick-btn" data-pick-backup="5">設為備選</button></div>
+                        </article>
+                        <article class="car-card" data-car-id="7" data-seats="5">
+                            <div class="vehicle-photo"><img src="/images/rental/car-7.webp" width="800" height="450" loading="lazy" decoding="async" alt="編號 7 ALTIS 5 人座轎車示意圖"></div>
+                            <div class="car-head"><span class="car-no">編號 7</span><span class="car-seats">5 人座</span></div>
+                            <h4 class="car-name">ALTIS</h4>
+                            <p class="car-meta">2018 年份</p>
+                            <div class="car-prices"><div class="car-price-item"><span>一日 24h</span><strong>$1,500</strong></div><div class="car-price-item"><span>5 小時</span><strong>$1,200</strong></div></div>
+                            <p class="car-overtime">超時：$200 / H（超過 5H 以一天計）</p>
+                            <div class="car-actions"><button type="button" class="pick-btn" data-pick-primary="7">選為主選</button><button type="button" class="pick-btn" data-pick-backup="7">設為備選</button></div>
+                        </article>
+                        <article class="car-card" data-car-id="8" data-seats="5">
+                            <div class="vehicle-photo"><img src="/images/rental/car-8.webp" width="800" height="450" loading="lazy" decoding="async" alt="編號 8 SIENTA 5 人座滑門休旅車示意圖"></div>
+                            <div class="car-head"><span class="car-no">編號 8</span><span class="car-seats">5 人座</span></div>
+                            <h4 class="car-name">SIENTA</h4>
+                            <p class="car-meta">2018–2022 年份・側滑門大車廂</p>
+                            <div class="car-prices"><div class="car-price-item"><span>一日 24h</span><strong>$1,700</strong></div><div class="car-price-item"><span>5 小時</span><strong>$1,400</strong></div></div>
+                            <p class="car-overtime">超時：$250 / H（超過 5H 以一天計）</p>
+                            <div class="car-actions"><button type="button" class="pick-btn" data-pick-primary="8">選為主選</button><button type="button" class="pick-btn" data-pick-backup="8">設為備選</button></div>
+                        </article>
+                        <article class="car-card" data-car-id="9" data-seats="5">
+                            <div class="vehicle-photo"><img src="/images/rental/car-9.webp" width="800" height="450" loading="lazy" decoding="async" alt="編號 9 NEW SIENTA 5 人座新款滑門休旅車示意圖"></div>
+                            <div class="car-head"><span class="car-no">編號 9</span><span class="car-seats">5 人座</span></div>
+                            <h4 class="car-name">NEW SIENTA</h4>
+                            <p class="car-meta">2024–2025 年份・新款側滑門</p>
+                            <div class="car-prices"><div class="car-price-item"><span>一日 24h</span><strong>$2,000</strong></div><div class="car-price-item"><span>5 小時</span><strong>$1,700</strong></div></div>
+                            <p class="car-overtime">超時：$300 / H（超過 5H 以一天計）</p>
+                            <div class="car-actions"><button type="button" class="pick-btn" data-pick-primary="9">選為主選</button><button type="button" class="pick-btn" data-pick-backup="9">設為備選</button></div>
+                        </article>
+                        <article class="car-card" data-car-id="15" data-seats="5">
+                            <div class="vehicle-photo"><img src="/images/rental/car-15.webp" width="800" height="450" loading="lazy" decoding="async" alt="編號 15 YARIS CROSS 5 人座跨界休旅示意圖"></div>
+                            <div class="car-head"><span class="car-no">編號 15</span><span class="car-seats">5 人座</span></div>
+                            <h4 class="car-name">YARIS CROSS</h4>
+                            <p class="car-meta">2024–2025 年份・跨界 SUV</p>
+                            <div class="car-prices"><div class="car-price-item"><span>一日 24h</span><strong>$2,000</strong></div><div class="car-price-item"><span>5 小時</span><strong>$1,700</strong></div></div>
+                            <p class="car-overtime">超時：$300 / H（超過 5H 以一天計）</p>
+                            <div class="car-actions"><button type="button" class="pick-btn" data-pick-primary="15">選為主選</button><button type="button" class="pick-btn" data-pick-backup="15">設為備選</button></div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- 分組二：7 人座 -->
+                <div class="seat-group seat-7" data-seat-group="7">
+                    <div class="seat-group-head">
+                        <div class="seat-group-title-wrap">
+                            <span class="seat-badge">7 人座</span>
+                            <h3 class="seat-group-title">7 人座 MPV／家庭休旅</h3>
+                            <p class="seat-group-desc">適合 4–6 人家族親子同遊，或是 4 位大人攜帶多件大行李箱與嬰兒推車，第三排收折後置物空間充裕。</p>
+                        </div>
+                        <span class="seat-count-pill">共 3 款</span>
+                    </div>
+                    <div class="car-grid">
+                        <article class="car-card" data-car-id="11" data-seats="7">
+                            <div class="vehicle-photo"><img src="/images/rental/car-11.webp" width="800" height="450" loading="lazy" decoding="async" alt="編號 11 WISH 7 人座休旅車示意圖"></div>
+                            <div class="car-head"><span class="car-no">編號 11</span><span class="car-seats">7 人座</span></div>
+                            <h4 class="car-name">WISH</h4>
+                            <p class="car-meta">2014–2017 年份</p>
+                            <div class="car-prices"><div class="car-price-item"><span>一日 24h</span><strong>$2,000</strong></div><div class="car-price-item"><span>5 小時</span><strong>$1,700</strong></div></div>
+                            <p class="car-overtime">超時：$300 / H（超過 5H 以一天計）</p>
+                            <div class="car-actions"><button type="button" class="pick-btn" data-pick-primary="11">選為主選</button><button type="button" class="pick-btn" data-pick-backup="11">設為備選</button></div>
+                        </article>
+                        <article class="car-card" data-car-id="12" data-seats="7">
+                            <div class="vehicle-photo"><img src="/images/rental/car-12.webp" width="800" height="450" loading="lazy" decoding="async" alt="編號 12 SIENTA 7 人座側滑門休旅車示意圖"></div>
+                            <div class="car-head"><span class="car-no">編號 12</span><span class="car-seats">7 人座</span></div>
+                            <h4 class="car-name">SIENTA（7 人座）</h4>
+                            <p class="car-meta">2024–2025 年份・好上下車低底盤</p>
+                            <div class="car-prices"><div class="car-price-item"><span>一日 24h</span><strong>$2,400</strong></div><div class="car-price-item"><span>5 小時</span><strong>$2,000</strong></div></div>
+                            <p class="car-overtime">超時：$350 / H（超過 5H 以一天計）</p>
+                            <div class="car-actions"><button type="button" class="pick-btn" data-pick-primary="12">選為主選</button><button type="button" class="pick-btn" data-pick-backup="12">設為備選</button></div>
+                        </article>
+                        <article class="car-card" data-car-id="13" data-seats="7">
+                            <div class="vehicle-photo"><img src="/images/rental/car-13.webp" width="800" height="450" loading="lazy" decoding="async" alt="編號 13 CUSTIN 7 人座豪華旗艦 MPV 示意圖"></div>
+                            <div class="car-head"><span class="car-no">編號 13</span><span class="car-seats">7 人座</span></div>
+                            <h4 class="car-name">CUSTIN</h4>
+                            <p class="car-meta">2026 年份・旗艦豪華 MPV</p>
+                            <div class="car-prices"><div class="car-price-item"><span>一日 24h</span><strong>$2,800</strong></div><div class="car-price-item"><span>5 小時</span><strong>$2,200</strong></div></div>
+                            <p class="car-overtime">超時：$400 / H（超過 5H 以一天計）</p>
+                            <div class="car-actions"><button type="button" class="pick-btn" data-pick-primary="13">選為主選</button><button type="button" class="pick-btn" data-pick-backup="13">設為備選</button></div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- 分組三：8 人座（獨立專區，橫向寬卡無孤兒留白） -->
+                <div class="seat-group seat-8" data-seat-group="8">
+                    <div class="seat-group-head">
+                        <div class="seat-group-title-wrap">
+                            <span class="seat-badge">8 人座</span>
+                            <h3 class="seat-group-title">8 人座大型商旅車</h3>
+                            <p class="seat-group-desc">專為 6–8 人家族或兩組小家庭同車出遊設計，車身寬敞、獨立冷氣出風口，免分兩台車溝通更輕鬆。</p>
+                        </div>
+                        <span class="seat-count-pill">共 1 款</span>
+                    </div>
+                    <div class="car-grid single-col">
+                        <article class="car-card is-wide" data-car-id="16" data-seats="8">
+                            <div class="vehicle-photo"><img src="/images/rental/car-16.webp" width="800" height="450" loading="lazy" decoding="async" alt="編號 16 STAREX 8 人座大型商旅車示意圖"></div>
+                            <div class="car-wide-body">
+                                <div class="car-head"><span class="car-no">編號 16</span><span class="car-seats">8 人座商旅</span></div>
+                                <h4 class="car-name">STAREX（8 人座）</h4>
+                                <p class="car-meta">2018–2022 年份・寬敞長軸三排空間與大容量行李廂</p>
+                                <div class="car-prices"><div class="car-price-item"><span>一日 24h</span><strong>$2,600</strong></div><div class="car-price-item"><span>5 小時</span><strong>$2,200</strong></div></div>
+                                <p class="car-overtime">超時：$400 / H（超過 5H 以一天計）</p>
+                                <div class="car-actions"><button type="button" class="pick-btn" data-pick-primary="16">選為主選</button><button type="button" class="pick-btn" data-pick-backup="16">設為備選</button></div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- 分組四：9 人座 -->
+                <div class="seat-group seat-9" data-seat-group="9">
+                    <div class="seat-group-head">
+                        <div class="seat-group-title-wrap">
+                            <span class="seat-badge">9 人座</span>
+                            <h3 class="seat-group-title">9 人座大型商旅車</h3>
+                            <p class="seat-group-desc">適合 7–9 人三代同堂、同學好友或 15–25 人包棟分車（2–3 台即可承載全團），持一般小型車駕照即可駕駛。</p>
+                        </div>
+                        <span class="seat-count-pill">共 3 款</span>
+                    </div>
+                    <div class="car-grid">
+                        <article class="car-card" data-car-id="17" data-seats="9">
+                            <div class="vehicle-photo"><img src="/images/rental/car-17.webp" width="800" height="450" loading="lazy" decoding="async" alt="編號 17 STARIA 9 人座旗艦商旅車示意圖"></div>
+                            <div class="car-head"><span class="car-no">編號 17</span><span class="car-seats">9 人座</span></div>
+                            <h4 class="car-name">STARIA</h4>
+                            <p class="car-meta">2023–2025 年份・全景大窗新世代商旅</p>
+                            <div class="car-prices"><div class="car-price-item"><span>一日 24h</span><strong>$3,300</strong></div><div class="car-price-item"><span>5 小時</span><strong>$2,700</strong></div></div>
+                            <p class="car-overtime">超時：$500 / H（超過 5H 以一天計）</p>
+                            <div class="car-actions"><button type="button" class="pick-btn" data-pick-primary="17">選為主選</button><button type="button" class="pick-btn" data-pick-backup="17">設為備選</button></div>
+                        </article>
+                        <article class="car-card" data-car-id="20" data-seats="9">
+                            <div class="vehicle-photo"><img src="/images/rental/car-20.webp" width="800" height="450" loading="lazy" decoding="async" alt="編號 20 STAREX 9 人座商旅車示意圖"></div>
+                            <div class="car-head"><span class="car-no">編號 20</span><span class="car-seats">9 人座</span></div>
+                            <h4 class="car-name">STAREX（9 人座）</h4>
+                            <p class="car-meta">2014–2018 年份・高 CP 值九人座</p>
+                            <div class="car-prices"><div class="car-price-item"><span>一日 24h</span><strong>$2,600</strong></div><div class="car-price-item"><span>5 小時</span><strong>$2,200</strong></div></div>
+                            <p class="car-overtime">超時：$400 / H（超過 5H 以一天計）</p>
+                            <div class="car-actions"><button type="button" class="pick-btn" data-pick-primary="20">選為主選</button><button type="button" class="pick-btn" data-pick-backup="20">設為備選</button></div>
+                        </article>
+                        <article class="car-card" data-car-id="21" data-seats="9">
+                            <div class="vehicle-photo"><img src="/images/rental/car-21.webp" width="800" height="450" loading="lazy" decoding="async" alt="編號 21 VITO 9 人座賓士商旅車示意圖"></div>
+                            <div class="car-head"><span class="car-no">編號 21</span><span class="car-seats">9 人座</span></div>
+                            <h4 class="car-name">VITO</h4>
+                            <p class="car-meta">2018 年份・賓士九人座商旅</p>
+                            <div class="car-prices"><div class="car-price-item"><span>一日 24h</span><strong>$3,500</strong></div><div class="car-price-item"><span>5 小時</span><strong>$2,700</strong></div></div>
+                            <p class="car-overtime">超時：$500 / H（超過 5H 以一天計）</p>
+                            <div class="car-actions"><button type="button" class="pick-btn" data-pick-primary="21">選為主選</button><button type="button" class="pick-btn" data-pick-backup="21">設為備選</button></div>
+                        </article>
+                    </div>
+                </div>
+
+                <p class="photo-footnote">※ 以上汽車圖片為對應車型棚拍示意，實際出車顏色與內裝配備依配合車行現場安排為準。</p>
             </section>
         </div>
 
@@ -578,8 +845,15 @@
             <p class="sec-kicker">Scooter Rental Price List</p>
             <h2 class="sec-title">配合車行・機車價目表（免費手機支架・免費送行李）</h2>
             <p class="sec-lead">車型依現場安排、恕無法指定特定車款；超時以 <strong>$50 / H</strong> 計算，<strong>第 5 小時起以一日計算</strong>。提供機場站／碼頭站甲租乙還與免費手機支架。</p>
+
+            <div class="split-sync-bar" id="scooter-sync-bar" aria-live="polite">
+                <span>目前為「分段混租」模式：加減台數會自動套用至 <strong id="scooter-sync-label">第 1 段</strong></span>
+                <a href="#rental-form" class="split-sync-jump">前往混租排程表單 ↓</a>
+            </div>
+
             <div class="scooter-grid">
                 <div class="scooter-card" id="scooter-std-card">
+                    <div class="vehicle-photo"><img src="/images/rental/scooter-std.webp" width="800" height="450" loading="lazy" decoding="async" alt="一般 125cc 機車示意圖"></div>
                     <span class="card-tag">超值首選</span>
                     <h3>一般機車（125cc）</h3>
                     <div class="scooter-price">$350 <small>/ 天（超時 $50/H，第 5H 起算一天）</small></div>
@@ -592,6 +866,7 @@
                     </div>
                 </div>
                 <div class="scooter-card" id="scooter-new-card">
+                    <div class="vehicle-photo"><img src="/images/rental/scooter-new.webp" width="800" height="450" loading="lazy" decoding="async" alt="NEW 新車款 125cc 機車示意圖"></div>
                     <span class="card-tag">新款推薦</span>
                     <h3>NEW 新車款機車（125cc）</h3>
                     <div class="scooter-price">$400 <small>/ 天（超時 $50/H，第 5H 起算一天）</small></div>
@@ -604,14 +879,15 @@
                     </div>
                 </div>
             </div>
+            <p class="photo-footnote">※ 機車圖片為 125cc 車型棚拍示意，實際廠牌、車型與車色依車行現場安排為準，恕無法指定。</p>
         </section>
 
         <!-- 4. 線上預約表單＋即時試算＋一鍵傳 LINE -->
         <div class="content-band" id="rental-form">
             <section class="content-section reveal-up">
                 <p class="sec-kicker">Quick Reservation</p>
-                <h2 class="sec-title">填寫租車預約資料（一鍵帶入 LINE 傳給期遇）</h2>
-                <p class="sec-lead">依下方 5 個欄位填完資料，系統會自動依去回程時間估算參考租金並整理成標準預約訊息，點一下綠色按鈕即可直接傳送至期遇官方 LINE（<code>@kiwivilla</code>）由專人為您向配合車行確認車況。</p>
+                <h2 class="sec-title">填寫租車預約資料（支援分段混租・一鍵帶入 LINE）</h2>
+                <p class="sec-lead">依下方 5 步驟填完資料，系統會自動依去回程或各段換車時間試算參考租金並整理成標準格式；若行程想「第一天騎機車、第二天換汽車、第三天換回機車」，在第 3 步點選<strong>「分段混租／中途換車」</strong>即可輕鬆排程！</p>
 
                 <div class="booking-layout">
                     <div class="form-panel">
@@ -665,40 +941,68 @@
                             </div>
                         </div>
 
-                        <!-- Step 3 -->
+                        <!-- Step 3：雙模式切換（單段極簡 ↔ 分段混租） -->
                         <div class="form-step">
                             <h3 class="form-step-title"><span class="step-num">3</span>預約車款與加選項目</h3>
-                            <div class="field-row">
-                                <div class="field">
-                                    <label for="f-car-primary">汽車主選 <small>（只租機車請留空）</small></label>
-                                    <select id="f-car-primary">
-                                        <option value="">不租汽車</option>
-                                    </select>
-                                </div>
-                                <div class="field">
-                                    <label for="f-car-backup">汽車備選 <small>（旺季建議多填 1 款好調度）</small></label>
-                                    <select id="f-car-backup">
-                                        <option value="">無備選</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <label class="check-inline" id="mix-specify-wrap" style="display:none;">
-                                <input type="checkbox" id="f-mix-specify">
-                                <span>混合車種（編號 3 或 5）願加價 $100／天指定特定車款</span>
-                            </label>
-
-                            <div class="field-row" style="margin-top:0.85rem;">
-                                <div class="field">
-                                    <label for="f-scooter-std">一般機車（$350／天）</label>
-                                    <select id="f-scooter-std"></select>
-                                </div>
-                                <div class="field">
-                                    <label for="f-scooter-new">NEW 新車款機車（$400／天）</label>
-                                    <select id="f-scooter-new"></select>
-                                </div>
+                            <div class="mode-switcher" role="tablist" aria-label="選擇租車模式">
+                                <button type="button" class="mode-btn is-active" id="mode-single-btn" data-mode="single" role="tab" aria-selected="true">
+                                    <strong>全程同一組車款</strong>
+                                    <span>單租汽車、機車，或全程同時並租</span>
+                                </button>
+                                <button type="button" class="mode-btn" id="mode-split-btn" data-mode="split" role="tab" aria-selected="false">
+                                    <strong>分段混租／中途換車</strong>
+                                    <span>例：Day 1 機車 → Day 2 換汽車 → Day 3 機車</span>
+                                </button>
                             </div>
 
-                            <div class="field-row cols-3" style="margin-top:0.85rem;">
+                            <!-- 模式一：全程同一組車款 -->
+                            <div class="single-mode-panel" id="single-mode-panel">
+                                <div class="field-row">
+                                    <div class="field">
+                                        <label for="f-car-primary">汽車主選 <small>（只租機車請留空）</small></label>
+                                        <select id="f-car-primary">
+                                            <option value="">不租汽車</option>
+                                        </select>
+                                    </div>
+                                    <div class="field">
+                                        <label for="f-car-backup">汽車備選 <small>（旺季建議多填 1 款）</small></label>
+                                        <select id="f-car-backup">
+                                            <option value="">無備選</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <label class="check-inline" id="mix-specify-wrap" style="display:none;">
+                                    <input type="checkbox" id="f-mix-specify">
+                                    <span>混合車種（編號 3 或 5）願加價 $100／天指定特定車款</span>
+                                </label>
+
+                                <div class="field-row" style="margin-top:0.85rem;">
+                                    <div class="field">
+                                        <label for="f-scooter-std">一般機車（$350／天）</label>
+                                        <select id="f-scooter-std"></select>
+                                    </div>
+                                    <div class="field">
+                                        <label for="f-scooter-new">NEW 新車款機車（$400／天）</label>
+                                        <select id="f-scooter-new"></select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 模式二：分段混租／中途換車 -->
+                            <div class="split-mode-panel" id="split-mode-panel">
+                                <div class="preset-bar">
+                                    <div class="preset-label">快捷範本（依您填的去回程自動拆段，可再自由微調時間與車款）：</div>
+                                    <div class="preset-btns">
+                                        <button type="button" class="preset-btn" id="preset-moto-car-moto">首尾機車＋中間換汽車（3 段）</button>
+                                        <button type="button" class="preset-btn" id="preset-moto-car">前段機車＋後段換汽車（2 段）</button>
+                                    </div>
+                                </div>
+                                <div class="segments-list" id="segments-list"></div>
+                                <button type="button" class="btn-add-seg" id="btn-add-seg">＋ 新增下一段換車（自動銜接上一段結束時間）</button>
+                            </div>
+
+                            <!-- 共用加選項目 -->
+                            <div class="field-row cols-3" style="margin-top:1rem;">
                                 <div class="field">
                                     <label for="f-oneway">取還地點（甲租乙還）</label>
                                     <select id="f-oneway">
@@ -857,27 +1161,36 @@
 
                 <div class="faq-item">
                     <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-3">
-                        <span>為什麼預約要問「行李箱數量是否超過總人數」？4 人建議租哪一款汽車？</span><svg class="icon faq-icon" width="0.875em" height="1em" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M201.4 374.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 306.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/></svg>
+                        <span>可以中途換車「混租」嗎（例如第一天騎機車、第二天換汽車、第三天換回機車）？</span><svg class="icon faq-icon" width="0.875em" height="1em" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M201.4 374.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 306.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/></svg>
                     </button>
                     <div class="faq-answer" id="faq-ans-3">
-                        <div class="faq-answer-inner"><p>一般 5 人座小轎車放進 4 件大行李箱就接近滿載，若行李箱件數超過人數或還帶嬰兒推車，容易發生現場裝不下的狀況。4 大含大件行李推薦選擇後車廂較寬敞的 SIENTA（編號 8／9）、YARIS CROSS（編號 15）或直上 7 人座車款（編號 11／12／13）會更舒適。</p></div>
+                        <div class="faq-answer-inner"><p>可以！請在上方預約表單第 3 步切換至「分段混租／中途換車」，就能直接套用「首尾機車＋中間換汽車」範本或自行增減換車段落。提醒：中途換車通常須於配合車行據點辦理交接，單段租期一天內或早上 09:00 前還機車時行李須自行處理；實際換車銜接與計費以期遇官方 LINE 回覆確認為準。</p></div>
                     </div>
                 </div>
 
                 <div class="faq-item">
                     <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-4">
-                        <span>忘記帶駕照實體卡可以租車嗎？車行有附安全座椅與保險嗎？</span><svg class="icon faq-icon" width="0.875em" height="1em" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M201.4 374.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 306.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/></svg>
+                        <span>為什麼預約要問「行李箱數量是否超過總人數」？4 人建議租哪一款汽車？</span><svg class="icon faq-icon" width="0.875em" height="1em" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M201.4 374.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 306.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/></svg>
                     </button>
                     <div class="faq-answer" id="faq-ans-4">
-                        <div class="faq-answer-inner"><p>租汽車請務必攜帶有效汽車駕照；租機車若未攜帶實體駕照，現場可憑身分證查詢驗證駕照有效狀態後辦理。汽車提供加租兒童安全座椅／增高墊（$100／個／次）；所有車輛皆保有強制險，如需額外保險建議出發前自行上網加保。</p></div>
+                        <div class="faq-answer-inner"><p>一般 5 人座小轎車放進 4 件大行李箱就接近滿載，若行李箱件數超過人數或還帶嬰兒推車，容易發生現場裝不下的狀況。4 大含大件行李推薦選擇後車廂較寬敞的 SIENTA（編號 8／9）、YARIS CROSS（編號 15）或直上 7 人座車款（編號 11／12／13）會更舒適。</p></div>
                     </div>
                 </div>
 
                 <div class="faq-item">
                     <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-5">
-                        <span>非 2027/4/25–8/31 旺季期間的租車價格一樣嗎？</span><svg class="icon faq-icon" width="0.875em" height="1em" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M201.4 374.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 306.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/></svg>
+                        <span>忘記帶駕照實體卡可以租車嗎？車行有附安全座椅與保險嗎？</span><svg class="icon faq-icon" width="0.875em" height="1em" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M201.4 374.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 306.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/></svg>
                     </button>
                     <div class="faq-answer" id="faq-ans-5">
+                        <div class="faq-answer-inner"><p>租汽車請務必攜帶有效汽車駕照；租機車若未攜帶實體駕照，現場可憑身分證查詢驗證駕照有效狀態後辦理。汽車提供加租兒童安全座椅／增高墊（$100／個／次）；所有車輛皆保有強制險，如需額外保險建議出發前自行上網加保。</p></div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-6">
+                        <span>非 2027/4/25–8/31 旺季期間的租車價格一樣嗎？</span><svg class="icon faq-icon" width="0.875em" height="1em" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M201.4 374.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 306.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/></svg>
+                    </button>
+                    <div class="faq-answer" id="faq-ans-6">
                         <div class="faq-answer-inner"><p>本頁汽車價目表為 2027/4/25 至 2027/8/31 旺季標準；春初與秋冬淡季（4/25 前、9/1 後）實際租金通常更優惠，建議直接透過上方表單傳 LINE 告知您的日期與車款，我們會回覆最新當季報價。</p></div>
                     </div>
                 </div>
@@ -949,21 +1262,21 @@
 
     <script>
         const CARS = [
-            { id: '1',  seats: '5',  seatLabel: '5人座', name: 'NEW VIOS', year: '2024–2026', day: 1600, h5: 1300, ot: 250, mix: false },
-            { id: '2',  seats: '5',  seatLabel: '5人座', name: 'SWIFT', year: '2025–2026', day: 1700, h5: 1400, ot: 250, mix: false },
-            { id: '3',  seats: '5',  seatLabel: '5人座', name: 'NEW ALTIS / NEW SENTRA', year: '2024–2026', day: 1900, h5: 1400, ot: 250, mix: true },
-            { id: '5',  seats: '5',  seatLabel: '5人座', name: 'VIOS / YARIS', year: '2018', day: 1300, h5: 1100, ot: 200, mix: true },
-            { id: '7',  seats: '5',  seatLabel: '5人座', name: 'ALTIS', year: '2018', day: 1500, h5: 1200, ot: 200, mix: false },
-            { id: '8',  seats: '5',  seatLabel: '5人座', name: 'SIENTA', year: '2018–2022', day: 1700, h5: 1400, ot: 250, mix: false },
-            { id: '9',  seats: '5',  seatLabel: '5人座', name: 'NEW SIENTA', year: '2024–2025', day: 2000, h5: 1700, ot: 300, mix: false },
-            { id: '15', seats: '5',  seatLabel: '5人座', name: 'YARIS CROSS', year: '2024–2025', day: 2000, h5: 1700, ot: 300, mix: false },
-            { id: '11', seats: '7',  seatLabel: '7人座', name: 'WISH', year: '2014–2017', day: 2000, h5: 1700, ot: 300, mix: false },
-            { id: '12', seats: '7',  seatLabel: '7人座', name: 'SIENTA（7人座）', year: '2024–2025', day: 2400, h5: 2000, ot: 350, mix: false },
-            { id: '13', seats: '7',  seatLabel: '7人座', name: 'CUSTIN', year: '2026', day: 2800, h5: 2200, ot: 400, mix: false },
-            { id: '16', seats: '89', seatLabel: '8人座', name: 'STAREX（8人座）', year: '2018–2022', day: 2600, h5: 2200, ot: 400, mix: false },
-            { id: '17', seats: '89', seatLabel: '9人座', name: 'STARIA', year: '2023–2025', day: 3300, h5: 2700, ot: 500, mix: false },
-            { id: '20', seats: '89', seatLabel: '9人座', name: 'STAREX（9人座）', year: '2014–2018', day: 2600, h5: 2200, ot: 400, mix: false },
-            { id: '21', seats: '89', seatLabel: '9人座', name: 'VITO', year: '2018', day: 3500, h5: 2700, ot: 500, mix: false }
+            { id: '1',  seats: '5', seatLabel: '5人座', name: 'NEW VIOS', year: '2024–2026', day: 1600, h5: 1300, ot: 250, mix: false },
+            { id: '2',  seats: '5', seatLabel: '5人座', name: 'SWIFT', year: '2025–2026', day: 1700, h5: 1400, ot: 250, mix: false },
+            { id: '3',  seats: '5', seatLabel: '5人座', name: 'NEW ALTIS / NEW SENTRA', year: '2024–2026', day: 1900, h5: 1400, ot: 250, mix: true },
+            { id: '5',  seats: '5', seatLabel: '5人座', name: 'VIOS / YARIS', year: '2018', day: 1300, h5: 1100, ot: 200, mix: true },
+            { id: '7',  seats: '5', seatLabel: '5人座', name: 'ALTIS', year: '2018', day: 1500, h5: 1200, ot: 200, mix: false },
+            { id: '8',  seats: '5', seatLabel: '5人座', name: 'SIENTA', year: '2018–2022', day: 1700, h5: 1400, ot: 250, mix: false },
+            { id: '9',  seats: '5', seatLabel: '5人座', name: 'NEW SIENTA', year: '2024–2025', day: 2000, h5: 1700, ot: 300, mix: false },
+            { id: '15', seats: '5', seatLabel: '5人座', name: 'YARIS CROSS', year: '2024–2025', day: 2000, h5: 1700, ot: 300, mix: false },
+            { id: '11', seats: '7', seatLabel: '7人座', name: 'WISH', year: '2014–2017', day: 2000, h5: 1700, ot: 300, mix: false },
+            { id: '12', seats: '7', seatLabel: '7人座', name: 'SIENTA（7人座）', year: '2024–2025', day: 2400, h5: 2000, ot: 350, mix: false },
+            { id: '13', seats: '7', seatLabel: '7人座', name: 'CUSTIN', year: '2026', day: 2800, h5: 2200, ot: 400, mix: false },
+            { id: '16', seats: '8', seatLabel: '8人座', name: 'STAREX（8人座）', year: '2018–2022', day: 2600, h5: 2200, ot: 400, mix: false },
+            { id: '17', seats: '9', seatLabel: '9人座', name: 'STARIA', year: '2023–2025', day: 3300, h5: 2700, ot: 500, mix: false },
+            { id: '20', seats: '9', seatLabel: '9人座', name: 'STAREX（9人座）', year: '2014–2018', day: 2600, h5: 2200, ot: 400, mix: false },
+            { id: '21', seats: '9', seatLabel: '9人座', name: 'VITO', year: '2018', day: 3500, h5: 2700, ot: 500, mix: false }
         ];
         const CAR_MAP = {};
         CARS.forEach(function (c) { CAR_MAP[c.id] = c; });
@@ -1025,16 +1338,26 @@
                 });
             });
 
-            // 4. 初始化下拉選單與日期預設
+            // 4. 共用工具與單段下拉初始化
             var selPrimary = document.getElementById('f-car-primary');
             var selBackup = document.getElementById('f-car-backup');
-            CARS.forEach(function (c) {
-                var label = '編號 ' + c.id + '｜' + c.name + '（' + c.seatLabel + '・$' + c.day.toLocaleString() + '/日）';
-                selPrimary.add(new Option(label, c.id));
-                selBackup.add(new Option(label, c.id));
-            });
+            var buildCarOptions = function (sel, emptyLabel) {
+                sel.innerHTML = '';
+                sel.add(new Option(emptyLabel, ''));
+                ['5', '7', '8', '9'].forEach(function (seatKey) {
+                    var grp = document.createElement('optgroup');
+                    grp.label = '── ' + seatKey + ' 人座 ──';
+                    CARS.filter(function (c) { return c.seats === seatKey; }).forEach(function (c) {
+                        grp.appendChild(new Option('編號 ' + c.id + '｜' + c.name + '（$' + c.day.toLocaleString() + '/日）', c.id));
+                    });
+                    sel.appendChild(grp);
+                });
+            };
+            buildCarOptions(selPrimary, '不租汽車');
+            buildCarOptions(selBackup, '無備選');
 
             var fillNums = function (el, max, unit, defVal) {
+                el.innerHTML = '';
                 for (var i = 0; i <= max; i++) el.add(new Option(i + ' ' + unit, String(i)));
                 el.value = String(defVal);
             };
@@ -1045,16 +1368,34 @@
             fillNums(document.getElementById('f-infants'), 6, '位', 0);
 
             var arrDate = document.getElementById('f-arr-date');
+            var arrTimeEl = document.getElementById('f-arr-time');
             var depDate = document.getElementById('f-dep-date');
+            var depTimeEl = document.getElementById('f-dep-time');
             var iso = function (d) { return d.toISOString().slice(0, 10); };
             var addDays = function (v, k) { var d = new Date(v + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + k); return iso(d); };
+            var diffDays = function (a, b) {
+                if (!a || !b) return 0;
+                return Math.round((new Date(b + 'T00:00:00Z') - new Date(a + 'T00:00:00Z')) / 86400000);
+            };
             var todayTW = iso(new Date(Date.now() + 8 * 36e5));
             arrDate.min = todayTW;
             arrDate.value = todayTW < '2027-05-03' ? '2027-05-03' : todayTW;
             depDate.min = arrDate.value;
             depDate.value = addDays(arrDate.value, 2);
 
-            // 5. 座位篩選頁籤
+            var fmtMD = function (v) {
+                if (!v) return '未填日期';
+                var p = v.split('-');
+                return Number(p[1]) + '/' + Number(p[2]);
+            };
+            var calcHours = function (d1, t1, d2, t2) {
+                if (!d1 || !d2) return 0;
+                var s = new Date(d1 + 'T' + (t1 || '14:00') + ':00');
+                var e = new Date(d2 + 'T' + (t2 || '14:00') + ':00');
+                return (e - s) / 36e5;
+            };
+
+            // 5. 座位篩選頁籤（5 / 7 / 8 / 9 人座明顯區隔）
             document.querySelectorAll('.filter-tab').forEach(function (tab) {
                 tab.addEventListener('click', function () {
                     var target = tab.getAttribute('data-seat-filter');
@@ -1063,47 +1404,91 @@
                         t.classList.toggle('is-active', active);
                         t.setAttribute('aria-selected', active ? 'true' : 'false');
                     });
-                    document.querySelectorAll('.car-card').forEach(function (card) {
-                        var match = target === 'all' || card.getAttribute('data-seats') === target;
-                        card.classList.toggle('is-hidden', !match);
+                    document.querySelectorAll('.seat-group').forEach(function (grp) {
+                        var match = target === 'all' || grp.getAttribute('data-seat-group') === target;
+                        grp.classList.toggle('is-hidden', !match);
                     });
                 });
             });
 
-            // 6. 卡片點選主選／備選與機車數量按鈕
-            document.querySelectorAll('[data-pick-primary]').forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    var id = btn.getAttribute('data-pick-primary');
-                    selPrimary.value = (selPrimary.value === id) ? '' : id;
-                    if (selBackup.value === selPrimary.value) selBackup.value = '';
-                    updateAll();
-                });
-            });
-            document.querySelectorAll('[data-pick-backup]').forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    var id = btn.getAttribute('data-pick-backup');
-                    selBackup.value = (selBackup.value === id) ? '' : id;
-                    if (selPrimary.value === selBackup.value) selPrimary.value = '';
-                    updateAll();
-                });
-            });
-            document.querySelectorAll('[data-qty-target]').forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    var kind = btn.getAttribute('data-qty-target');
-                    var delta = Number(btn.getAttribute('data-qty-delta'));
-                    var sel = document.getElementById(kind === 'std' ? 'f-scooter-std' : 'f-scooter-new');
-                    var next = Math.max(0, Math.min(15, Number(sel.value) + delta));
-                    sel.value = String(next);
-                    updateAll();
-                });
-            });
+            // 6. 單段 / 分段混租狀態管理
+            var rentalMode = 'single'; // 'single' | 'split'
+            var segSeq = 1;
+            var segments = [];
+            var activeSegUid = null;
+            var MAX_SEGMENTS = 6;
 
-            var fmtMD = function (v) {
-                if (!v) return '未填日期';
-                var p = v.split('-');
-                return Number(p[1]) + '/' + Number(p[2]);
+            var makeSeg = function (opts) {
+                return {
+                    uid: 'seg-' + (segSeq++),
+                    startDate: opts.startDate || arrDate.value,
+                    startTime: opts.startTime || arrTimeEl.value || '14:00',
+                    endDate: opts.endDate || depDate.value,
+                    endTime: opts.endTime || depTimeEl.value || '14:00',
+                    kind: opts.kind || 'scooter', // 'scooter' | 'car' | 'both'
+                    carPrimary: opts.carPrimary || '',
+                    carBackup: opts.carBackup || '',
+                    mixSpecify: Boolean(opts.mixSpecify),
+                    scooterStd: Number(opts.scooterStd || 0),
+                    scooterNew: Number(opts.scooterNew || 0)
+                };
             };
 
+            var getActiveSeg = function () {
+                if (!segments.length) return null;
+                var found = segments.find(function (s) { return s.uid === activeSegUid; });
+                if (!found) {
+                    found = segments[0];
+                    activeSegUid = found.uid;
+                }
+                return found;
+            };
+
+            var applyPresetMotoCarMoto = function () {
+                var aD = arrDate.value, aT = arrTimeEl.value || '14:00';
+                var dD = depDate.value, dT = depTimeEl.value || '14:00';
+                var span = diffDays(aD, dD);
+                var s1EndD, s1EndT, s2EndD, s2EndT;
+                if (span >= 3) {
+                    s1EndD = addDays(aD, 1); s1EndT = '09:00';
+                    s2EndD = addDays(aD, 2); s2EndT = '09:00';
+                } else if (span === 2) {
+                    s1EndD = addDays(aD, 1); s1EndT = '09:00';
+                    s2EndD = dD; s2EndT = (dT > '09:00' ? '09:00' : '08:00');
+                } else {
+                    s1EndD = aD; s1EndT = (aT < '17:00' ? '18:00' : aT);
+                    s2EndD = dD; s2EndT = (dT > '09:00' ? '09:00' : dT);
+                }
+                var prefCar = selPrimary.value || '8';
+                var prefStd = Math.max(1, Number(document.getElementById('f-scooter-std').value) || 0);
+                segments = [
+                    makeSeg({ startDate: aD, startTime: aT, endDate: s1EndD, endTime: s1EndT, kind: 'scooter', scooterStd: prefStd }),
+                    makeSeg({ startDate: s1EndD, startTime: s1EndT, endDate: s2EndD, endTime: s2EndT, kind: 'car', carPrimary: prefCar, carBackup: selBackup.value || '' }),
+                    makeSeg({ startDate: s2EndD, startTime: s2EndT, endDate: dD, endTime: dT, kind: 'scooter', scooterStd: prefStd })
+                ];
+                activeSegUid = segments[1].uid;
+                renderSegments();
+                updateAll();
+            };
+
+            var applyPresetMotoCar = function () {
+                var aD = arrDate.value, aT = arrTimeEl.value || '14:00';
+                var dD = depDate.value, dT = depTimeEl.value || '14:00';
+                var span = diffDays(aD, dD);
+                var midD = span >= 2 ? addDays(aD, 1) : dD;
+                var midT = (midD === dD && dT <= '09:00') ? '08:00' : '09:00';
+                var prefCar = selPrimary.value || '8';
+                var prefStd = Math.max(1, Number(document.getElementById('f-scooter-std').value) || 0);
+                segments = [
+                    makeSeg({ startDate: aD, startTime: aT, endDate: midD, endTime: midT, kind: 'scooter', scooterStd: prefStd }),
+                    makeSeg({ startDate: midD, startTime: midT, endDate: dD, endTime: dT, kind: 'car', carPrimary: prefCar, carBackup: selBackup.value || '' })
+                ];
+                activeSegUid = segments[0].uid;
+                renderSegments();
+                updateAll();
+            };
+
+            // 7. 計算費用公式
             var calcCarCost = function (car, totalHours, specifyMix) {
                 if (totalHours <= 0) return { cost: 0, days: 0, extraH: 0, desc: '' };
                 if (totalHours <= 5) {
@@ -1151,105 +1536,455 @@
                 return { cost: single * qty, desc: desc };
             };
 
+            var evaluateSegment = function (seg) {
+                var hrs = calcHours(seg.startDate, seg.startTime, seg.endDate, seg.endTime);
+                var useCar = (seg.kind === 'car' || seg.kind === 'both') && seg.carPrimary && CAR_MAP[seg.carPrimary];
+                var useStd = (seg.kind === 'scooter' || seg.kind === 'both') && seg.scooterStd > 0;
+                var useNew = (seg.kind === 'scooter' || seg.kind === 'both') && seg.scooterNew > 0;
+                var hasVeh = Boolean(useCar || useStd || useNew);
+                if (hrs <= 0) return { valid: false, err: '結束時間須晚於開始時間', hrs: hrs, cost: 0, text: '', detail: '' };
+                if (!hasVeh) return { valid: false, err: '請為此段選擇至少 1 項車款', hrs: hrs, cost: 0, text: '（未選車款）', detail: '' };
+
+                var cost = 0, parts = [], detailParts = [];
+                if (useCar) {
+                    var c = CAR_MAP[seg.carPrimary];
+                    var cRes = calcCarCost(c, hrs, seg.mixSpecify);
+                    cost += cRes.cost;
+                    var t = '汽車編號 ' + c.id + '（' + c.name + '）';
+                    if (seg.carBackup && CAR_MAP[seg.carBackup]) t += ' 或 編號 ' + seg.carBackup + '（' + CAR_MAP[seg.carBackup].name + '）';
+                    if (seg.mixSpecify && c.mix) t += '（願加$100/天指定）';
+                    parts.push(t);
+                    detailParts.push('汽車編號 ' + c.id + '（' + cRes.desc + '）$' + cRes.cost.toLocaleString());
+                }
+                if (useStd) {
+                    var sRes = calcScooterCost(350, seg.scooterStd, hrs);
+                    cost += sRes.cost;
+                    parts.push('一般機車 ' + seg.scooterStd + ' 台（$350/天）');
+                    detailParts.push('一般機車 ' + seg.scooterStd + ' 台（' + sRes.desc + '）$' + sRes.cost.toLocaleString());
+                }
+                if (useNew) {
+                    var nRes = calcScooterCost(400, seg.scooterNew, hrs);
+                    cost += nRes.cost;
+                    parts.push('NEW 新車款機車 ' + seg.scooterNew + ' 台（$400/天）');
+                    detailParts.push('NEW 機車 ' + seg.scooterNew + ' 台（' + nRes.desc + '）$' + nRes.cost.toLocaleString());
+                }
+                return {
+                    valid: true, err: '', hrs: hrs, cost: cost,
+                    text: parts.join(' ＋ '),
+                    detail: detailParts.join('＋'),
+                    hasScooter: Boolean(useStd || useNew)
+                };
+            };
+
+            // 8. 渲染分段卡片清單
+            var segListEl = document.getElementById('segments-list');
+            var renderSegments = function () {
+                segListEl.innerHTML = '';
+                segments.forEach(function (seg, idx) {
+                    var isAct = seg.uid === activeSegUid;
+                    var card = document.createElement('div');
+                    card.className = 'seg-card' + (isAct ? ' is-active' : '');
+                    card.setAttribute('data-seg-uid', seg.uid);
+
+                    var showCar = (seg.kind === 'car' || seg.kind === 'both');
+                    var showScooter = (seg.kind === 'scooter' || seg.kind === 'both');
+                    var hasMix = (seg.carPrimary && CAR_MAP[seg.carPrimary] && CAR_MAP[seg.carPrimary].mix) ||
+                                 (seg.carBackup && CAR_MAP[seg.carBackup] && CAR_MAP[seg.carBackup].mix);
+
+                    card.innerHTML =
+                        '<div class="seg-head">' +
+                            '<div class="seg-head-left">' +
+                                '<span class="seg-badge">第 ' + (idx + 1) + ' 段</span>' +
+                                (isAct ? '<span class="seg-editing-tag">✓ 目前編輯中（點上方價目表將套用至此段）</span>' : '<span style="font-size:0.75rem;color:var(--color-text-light);">點此卡片切換編輯</span>') +
+                            '</div>' +
+                            (segments.length > 1 ? '<button type="button" class="seg-del-btn" data-seg-del="' + seg.uid + '">刪除此段</button>' : '') +
+                        '</div>' +
+                        '<div class="field-row">' +
+                            '<div class="field"><label>開始日期</label><input type="date" data-seg-field="startDate" value="' + seg.startDate + '"></div>' +
+                            '<div class="field"><label>開始時間</label><input type="time" data-seg-field="startTime" value="' + seg.startTime + '"></div>' +
+                        '</div>' +
+                        '<div class="field-row">' +
+                            '<div class="field"><label>結束（換車／還車）日期</label><input type="date" data-seg-field="endDate" value="' + seg.endDate + '"></div>' +
+                            '<div class="field"><label>結束時間</label><input type="time" data-seg-field="endTime" value="' + seg.endTime + '"></div>' +
+                        '</div>' +
+                        '<div class="seg-kind-tabs" role="group" aria-label="第 ' + (idx + 1) + ' 段車種">' +
+                            '<button type="button" class="seg-kind-btn' + (seg.kind === 'scooter' ? ' is-active' : '') + '" data-seg-kind="scooter">騎機車</button>' +
+                            '<button type="button" class="seg-kind-btn' + (seg.kind === 'car' ? ' is-active' : '') + '" data-seg-kind="car">開汽車</button>' +
+                            '<button type="button" class="seg-kind-btn' + (seg.kind === 'both' ? ' is-active' : '') + '" data-seg-kind="both">汽機車並租</button>' +
+                        '</div>' +
+                        (showCar ? (
+                            '<div class="field-row">' +
+                                '<div class="field"><label>汽車主選</label><select data-seg-field="carPrimary"></select></div>' +
+                                '<div class="field"><label>汽車備選</label><select data-seg-field="carBackup"></select></div>' +
+                            '</div>' +
+                            (hasMix ? '<label class="check-inline"><input type="checkbox" data-seg-field="mixSpecify"' + (seg.mixSpecify ? ' checked' : '') + '><span>混合車種願加價 $100／天指定車款</span></label>' : '')
+                        ) : '') +
+                        (showScooter ? (
+                            '<div class="field-row" style="margin-top:' + (showCar ? '0.75rem' : '0') + ';">' +
+                                '<div class="field"><label>一般機車（$350／天）</label><select data-seg-field="scooterStd"></select></div>' +
+                                '<div class="field"><label>NEW 新車款機車（$400／天）</label><select data-seg-field="scooterNew"></select></div>' +
+                            '</div>'
+                        ) : '') +
+                        '<div class="seg-summary" data-seg-summary="' + seg.uid + '"></div>';
+
+                    if (showCar) {
+                        var sp = card.querySelector('[data-seg-field="carPrimary"]');
+                        var sb = card.querySelector('[data-seg-field="carBackup"]');
+                        buildCarOptions(sp, '請選擇汽車');
+                        buildCarOptions(sb, '無備選');
+                        sp.value = seg.carPrimary;
+                        sb.value = seg.carBackup;
+                    }
+                    if (showScooter) {
+                        fillNums(card.querySelector('[data-seg-field="scooterStd"]'), 15, '台', seg.scooterStd);
+                        fillNums(card.querySelector('[data-seg-field="scooterNew"]'), 15, '台', seg.scooterNew);
+                    }
+
+                    // 點選段落切換編輯焦點
+                    card.addEventListener('click', function (e) {
+                        if (e.target.closest('[data-seg-del]')) return;
+                        if (activeSegUid !== seg.uid) {
+                            activeSegUid = seg.uid;
+                            renderSegments();
+                            updateAll();
+                        }
+                    });
+
+                    // 刪除段落
+                    var delBtn = card.querySelector('[data-seg-del]');
+                    if (delBtn) {
+                        delBtn.addEventListener('click', function (e) {
+                            e.stopPropagation();
+                            segments = segments.filter(function (item) { return item.uid !== seg.uid; });
+                            if (activeSegUid === seg.uid && segments.length) activeSegUid = segments[0].uid;
+                            renderSegments();
+                            updateAll();
+                        });
+                    }
+
+                    // 切換此段車種（機車／汽車／並租）
+                    card.querySelectorAll('[data-seg-kind]').forEach(function (kbtn) {
+                        kbtn.addEventListener('click', function (e) {
+                            e.stopPropagation();
+                            var nextKind = kbtn.getAttribute('data-seg-kind');
+                            seg.kind = nextKind;
+                            if (nextKind === 'scooter' && seg.scooterStd === 0 && seg.scooterNew === 0) seg.scooterStd = 1;
+                            if (nextKind === 'car' && !seg.carPrimary) seg.carPrimary = '8';
+                            activeSegUid = seg.uid;
+                            renderSegments();
+                            updateAll();
+                        });
+                    });
+
+                    // 綁定此段欄位更新
+                    card.querySelectorAll('[data-seg-field]').forEach(function (inp) {
+                        var field = inp.getAttribute('data-seg-field');
+                        var handler = function () {
+                            activeSegUid = seg.uid;
+                            if (field === 'mixSpecify') {
+                                seg.mixSpecify = inp.checked;
+                            } else if (field === 'scooterStd' || field === 'scooterNew') {
+                                seg[field] = Number(inp.value);
+                            } else {
+                                seg[field] = inp.value;
+                            }
+                            if (field === 'carPrimary' && seg.carBackup === seg.carPrimary) seg.carBackup = '';
+                            if (field === 'carPrimary' || field === 'carBackup') {
+                                var nextHasMix = (seg.carPrimary && CAR_MAP[seg.carPrimary] && CAR_MAP[seg.carPrimary].mix) ||
+                                                 (seg.carBackup && CAR_MAP[seg.carBackup] && CAR_MAP[seg.carBackup].mix);
+                                if (!nextHasMix) seg.mixSpecify = false;
+                                renderSegments();
+                            }
+                            updateAll();
+                        };
+                        inp.addEventListener('change', handler);
+                        if (inp.type === 'date' || inp.type === 'time') inp.addEventListener('input', handler);
+                    });
+
+                    segListEl.appendChild(card);
+                });
+
+                document.getElementById('btn-add-seg').disabled = segments.length >= MAX_SEGMENTS;
+            };
+
+            // 雙模式切換事件
+            var setRentalMode = function (mode) {
+                rentalMode = mode;
+                var isSplit = mode === 'split';
+                document.getElementById('mode-single-btn').classList.toggle('is-active', !isSplit);
+                document.getElementById('mode-single-btn').setAttribute('aria-selected', !isSplit ? 'true' : 'false');
+                document.getElementById('mode-split-btn').classList.toggle('is-active', isSplit);
+                document.getElementById('mode-split-btn').setAttribute('aria-selected', isSplit ? 'true' : 'false');
+                document.getElementById('single-mode-panel').classList.toggle('is-hidden', isSplit);
+                document.getElementById('split-mode-panel').classList.toggle('is-show', isSplit);
+                document.getElementById('car-sync-bar').classList.toggle('is-show', isSplit);
+                document.getElementById('scooter-sync-bar').classList.toggle('is-show', isSplit);
+
+                if (isSplit && segments.length === 0) {
+                    applyPresetMotoCarMoto();
+                    return;
+                }
+                if (isSplit) renderSegments();
+                updateAll();
+            };
+
+            document.getElementById('mode-single-btn').addEventListener('click', function () { setRentalMode('single'); });
+            document.getElementById('mode-split-btn').addEventListener('click', function () { setRentalMode('split'); });
+            document.getElementById('preset-moto-car-moto').addEventListener('click', applyPresetMotoCarMoto);
+            document.getElementById('preset-moto-car').addEventListener('click', applyPresetMotoCar);
+            document.getElementById('btn-add-seg').addEventListener('click', function () {
+                if (segments.length >= MAX_SEGMENTS) return;
+                var prev = segments[segments.length - 1];
+                var nextKind = prev && prev.kind === 'car' ? 'scooter' : 'car';
+                var nextStartD = prev ? prev.endDate : arrDate.value;
+                var nextStartT = prev ? prev.endTime : arrTimeEl.value;
+                var nextEndD = depDate.value >= nextStartD ? depDate.value : nextStartD;
+                var nextEndT = (nextEndD === nextStartD && depTimeEl.value <= nextStartT) ? '18:00' : depTimeEl.value;
+                var created = makeSeg({
+                    startDate: nextStartD, startTime: nextStartT,
+                    endDate: nextEndD, endTime: nextEndT,
+                    kind: nextKind,
+                    carPrimary: nextKind === 'car' ? '8' : '',
+                    scooterStd: nextKind === 'scooter' ? 1 : 0
+                });
+                segments.push(created);
+                activeSegUid = created.uid;
+                renderSegments();
+                updateAll();
+            });
+
+            // 9. 上方車款卡片與機車台數點擊（自動支援單段與分段目前編輯段落）
+            document.querySelectorAll('[data-pick-primary]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var id = btn.getAttribute('data-pick-primary');
+                    if (rentalMode === 'single') {
+                        selPrimary.value = (selPrimary.value === id) ? '' : id;
+                        if (selBackup.value === selPrimary.value) selBackup.value = '';
+                    } else {
+                        var seg = getActiveSeg();
+                        if (seg) {
+                            seg.carPrimary = (seg.carPrimary === id) ? '' : id;
+                            if (seg.carBackup === seg.carPrimary) seg.carBackup = '';
+                            if (seg.carPrimary) {
+                                seg.kind = (seg.scooterStd > 0 || seg.scooterNew > 0) ? 'both' : 'car';
+                            }
+                            renderSegments();
+                        }
+                    }
+                    updateAll();
+                });
+            });
+            document.querySelectorAll('[data-pick-backup]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var id = btn.getAttribute('data-pick-backup');
+                    if (rentalMode === 'single') {
+                        selBackup.value = (selBackup.value === id) ? '' : id;
+                        if (selPrimary.value === selBackup.value) selPrimary.value = '';
+                    } else {
+                        var seg = getActiveSeg();
+                        if (seg) {
+                            seg.carBackup = (seg.carBackup === id) ? '' : id;
+                            if (seg.carPrimary === seg.carBackup) seg.carPrimary = '';
+                            if (seg.carBackup && seg.kind === 'scooter') {
+                                seg.kind = (seg.scooterStd > 0 || seg.scooterNew > 0) ? 'both' : 'car';
+                            }
+                            renderSegments();
+                        }
+                    }
+                    updateAll();
+                });
+            });
+            document.querySelectorAll('[data-qty-target]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var kind = btn.getAttribute('data-qty-target');
+                    var delta = Number(btn.getAttribute('data-qty-delta'));
+                    if (rentalMode === 'single') {
+                        var sel = document.getElementById(kind === 'std' ? 'f-scooter-std' : 'f-scooter-new');
+                        sel.value = String(Math.max(0, Math.min(15, Number(sel.value) + delta)));
+                    } else {
+                        var seg = getActiveSeg();
+                        if (seg) {
+                            var key = kind === 'std' ? 'scooterStd' : 'scooterNew';
+                            seg[key] = Math.max(0, Math.min(15, Number(seg[key]) + delta));
+                            if (seg[key] > 0) {
+                                seg.kind = seg.carPrimary ? 'both' : 'scooter';
+                            }
+                            renderSegments();
+                        }
+                    }
+                    updateAll();
+                });
+            });
+
+            // 10. 主更新函式：同步卡片高亮、即時試算、自動提醒與 LINE 預約文字
             var updateAll = function () {
                 if (arrDate.value) {
                     depDate.min = arrDate.value;
                     if (!depDate.value || depDate.value < arrDate.value) depDate.value = arrDate.value;
                 }
 
-                var pid = selPrimary.value;
-                var bid = selBackup.value;
-                var stdQty = Number(document.getElementById('f-scooter-std').value);
-                var newQty = Number(document.getElementById('f-scooter-new').value);
+                // 取得當前要反映到卡片的車款狀態
+                var curPid = '', curBid = '', curStd = 0, curNew = 0;
+                if (rentalMode === 'single') {
+                    curPid = selPrimary.value;
+                    curBid = selBackup.value;
+                    curStd = Number(document.getElementById('f-scooter-std').value);
+                    curNew = Number(document.getElementById('f-scooter-new').value);
+                } else {
+                    var aSeg = getActiveSeg();
+                    var aIdx = aSeg ? segments.indexOf(aSeg) + 1 : 1;
+                    document.getElementById('car-sync-label').textContent = '第 ' + aIdx + ' 段';
+                    document.getElementById('scooter-sync-label').textContent = '第 ' + aIdx + ' 段';
+                    if (aSeg) {
+                        curPid = (aSeg.kind === 'car' || aSeg.kind === 'both') ? aSeg.carPrimary : '';
+                        curBid = (aSeg.kind === 'car' || aSeg.kind === 'both') ? aSeg.carBackup : '';
+                        curStd = (aSeg.kind === 'scooter' || aSeg.kind === 'both') ? aSeg.scooterStd : 0;
+                        curNew = (aSeg.kind === 'scooter' || aSeg.kind === 'both') ? aSeg.scooterNew : 0;
+                    }
+                }
 
-                // 同步卡片視覺高亮
+                // 同步卡片高亮
                 document.querySelectorAll('.car-card').forEach(function (card) {
                     var id = card.getAttribute('data-car-id');
-                    card.classList.toggle('is-primary', id === pid);
-                    card.classList.toggle('is-backup', id === bid);
+                    card.classList.toggle('is-primary', id === curPid);
+                    card.classList.toggle('is-backup', id === curBid);
                     var bp = card.querySelector('[data-pick-primary]');
                     var bb = card.querySelector('[data-pick-backup]');
-                    bp.classList.toggle('active-primary', id === pid);
-                    bp.textContent = (id === pid) ? '✓ 已為主選' : '選為主選';
-                    bb.classList.toggle('active-backup', id === bid);
-                    bb.textContent = (id === bid) ? '✓ 已為備選' : '設為備選';
+                    bp.classList.toggle('active-primary', id === curPid);
+                    bp.textContent = (id === curPid) ? '✓ 已為主選' : '選為主選';
+                    bb.classList.toggle('active-backup', id === curBid);
+                    bb.textContent = (id === curBid) ? '✓ 已為備選' : '設為備選';
                 });
-                document.getElementById('scooter-std-val').textContent = stdQty + ' 台';
-                document.getElementById('scooter-new-val').textContent = newQty + ' 台';
-                document.getElementById('scooter-std-card').classList.toggle('has-qty', stdQty > 0);
-                document.getElementById('scooter-new-card').classList.toggle('has-qty', newQty > 0);
+                document.getElementById('scooter-std-val').textContent = curStd + ' 台';
+                document.getElementById('scooter-new-val').textContent = curNew + ' 台';
+                document.getElementById('scooter-std-card').classList.toggle('has-qty', curStd > 0);
+                document.getElementById('scooter-new-card').classList.toggle('has-qty', curNew > 0);
 
-                // 混合車種指定加價選項顯示控制
-                var hasMix = (pid && CAR_MAP[pid].mix) || (bid && CAR_MAP[bid].mix);
-                document.getElementById('mix-specify-wrap').style.display = hasMix ? 'inline-flex' : 'none';
-                if (!hasMix) document.getElementById('f-mix-specify').checked = false;
+                // 單段混合車種勾選顯示
+                var singleHasMix = (selPrimary.value && CAR_MAP[selPrimary.value].mix) || (selBackup.value && CAR_MAP[selBackup.value].mix);
+                document.getElementById('mix-specify-wrap').style.display = singleHasMix ? 'inline-flex' : 'none';
+                if (!singleHasMix) document.getElementById('f-mix-specify').checked = false;
 
-                // 行李超過人數補充欄
+                // 行李補充欄顯示
                 var lugOver = document.querySelector('input[name="luggage-over"]:checked').value;
                 document.getElementById('luggage-note-wrap').style.display = (lugOver === '是') ? 'flex' : 'none';
 
-                // 計算總時數
-                var arrTime = document.getElementById('f-arr-time').value || '14:00';
-                var depTime = document.getElementById('f-dep-time').value || '14:00';
-                var totalHours = 0;
-                if (arrDate.value && depDate.value) {
-                    var t1 = new Date(arrDate.value + 'T' + arrTime + ':00');
-                    var t2 = new Date(depDate.value + 'T' + depTime + ':00');
-                    totalHours = (t2 - t1) / 36e5;
-                }
-
-                // 計算參考租金與自動提醒
-                var warnings = [];
-                if (arrDate.value && (arrDate.value < '2027-04-25' || arrDate.value > '2027-08-31')) {
-                    warnings.push('提醒：您的出發日期非 2027/4/25–8/31 旺季區間，以下先以旺季價目試算，實際淡季報價通常更優惠，請以 LINE 回覆為準。');
-                }
-                if (totalHours > 0 && totalHours <= 24) {
-                    warnings.push('提醒：租期一天內僅提供單趟接或送（取還都在機場例外），若租機車行李須自行處理。');
-                }
-                if ((stdQty > 0 || newQty > 0) && depTime && depTime < '09:45') {
-                    warnings.push('提醒：若您需於早上 09:00 前還車（早班機通常須提前報到），機車行李需自行處理。');
-                }
-
+                // 配件費用
                 var seatQty = Number(document.getElementById('f-seat').value);
                 var boosterQty = Number(document.getElementById('f-booster').value);
                 var accessoryCost = (seatQty + boosterQty) * 100;
-                var specifyMix = document.getElementById('f-mix-specify').checked;
 
+                var arrTime = arrTimeEl.value || '14:00';
+                var depTime = depTimeEl.value || '14:00';
                 var estTotalEl = document.getElementById('est-total');
                 var estDetailEl = document.getElementById('est-detail');
                 var estWarnEl = document.getElementById('est-warn');
 
-                var lines = [];
+                var warnings = [];
                 var grandTotal = 0;
-                if (totalHours <= 0) {
-                    estTotalEl.textContent = '請確認離開時間晚於抵達時間';
-                    estDetailEl.textContent = '調整去／回程日期與時間後會即時試算參考租金。';
-                } else if (!pid && stdQty === 0 && newQty === 0) {
-                    estTotalEl.textContent = '請選擇至少 1 項車款';
-                    estDetailEl.textContent = '可在上方汽車或機車價目表直接點選，或在左側下拉選單挑選。';
+                var detailLines = [];
+                var vehMsgBlock = [];
+
+                if (arrDate.value && (arrDate.value < '2027-04-25' || arrDate.value > '2027-08-31')) {
+                    warnings.push('提醒：您的出發日期非 2027/4/25–8/31 旺季區間，以下先以旺季價目試算，實際淡季報價通常更優惠，請以 LINE 回覆為準。');
+                }
+
+                if (rentalMode === 'single') {
+                    var totalHours = calcHours(arrDate.value, arrTime, depDate.value, depTime);
+                    if (totalHours > 0 && totalHours <= 24) {
+                        warnings.push('提醒：租期一天內僅提供單趟接或送（取還都在機場例外），若租機車行李須自行處理。');
+                    }
+                    if ((curStd > 0 || curNew > 0) && depTime && depTime < '09:45') {
+                        warnings.push('提醒：若您需於早上 09:00 前還車（早班機通常須提前報到），機車行李需自行處理。');
+                    }
+                    var specifyMix = document.getElementById('f-mix-specify').checked;
+                    if (totalHours <= 0) {
+                        estTotalEl.textContent = '請確認離開時間晚於抵達時間';
+                        estDetailEl.textContent = '調整去／回程日期與時間後會即時試算參考租金。';
+                    } else if (!curPid && curStd === 0 && curNew === 0) {
+                        estTotalEl.textContent = '請選擇至少 1 項車款';
+                        estDetailEl.textContent = '可在上方汽車或機車價目表直接點選，或在左側下拉選單挑選。';
+                    } else {
+                        if (curPid) {
+                            var car = CAR_MAP[curPid];
+                            var cRes = calcCarCost(car, totalHours, specifyMix);
+                            grandTotal += cRes.cost;
+                            detailLines.push('汽車編號 ' + car.id + '（' + car.name + '）' + cRes.desc + '：約 $' + cRes.cost.toLocaleString());
+                        }
+                        if (curStd > 0) {
+                            var sRes = calcScooterCost(350, curStd, totalHours);
+                            grandTotal += sRes.cost;
+                            detailLines.push('一般機車 ' + curStd + ' 台（' + sRes.desc + '）：約 $' + sRes.cost.toLocaleString());
+                        }
+                        if (curNew > 0) {
+                            var nRes = calcScooterCost(400, curNew, totalHours);
+                            grandTotal += nRes.cost;
+                            detailLines.push('NEW 新車款機車 ' + curNew + ' 台（' + nRes.desc + '）：約 $' + nRes.cost.toLocaleString());
+                        }
+                        if (accessoryCost > 0) {
+                            grandTotal += accessoryCost;
+                            detailLines.push('安全座椅／增高墊共 ' + (seatQty + boosterQty) + ' 個：$' + accessoryCost.toLocaleString());
+                        }
+                        estTotalEl.textContent = '參考合計約 NT$' + grandTotal.toLocaleString();
+                        estDetailEl.textContent = detailLines.join('\n') + '\n（實際費用以車行現場與 LINE 確認為準）';
+                    }
+
+                    var vehParts = [];
+                    if (curPid) {
+                        var cText = '汽車編號 ' + curPid + '（' + CAR_MAP[curPid].name + '）';
+                        if (curBid) cText += ' 或 編號 ' + curBid + '（' + CAR_MAP[curBid].name + '）';
+                        if (specifyMix) cText += '（願加$100/天指定車款）';
+                        vehParts.push(cText);
+                    }
+                    if (curStd > 0) vehParts.push('一般機車 ' + curStd + ' 台（$350/天）');
+                    if (curNew > 0) vehParts.push('NEW 新車款機車 ' + curNew + ' 台（$400/天）');
+                    vehMsgBlock.push('預約車款：' + (vehParts.length ? vehParts.join(' ＋ ') : '（尚未選擇車款）'));
                 } else {
-                    if (pid) {
-                        var car = CAR_MAP[pid];
-                        var cRes = calcCarCost(car, totalHours, specifyMix);
-                        grandTotal += cRes.cost;
-                        lines.push('汽車編號 ' + car.id + '（' + car.name + '）' + cRes.desc + '：約 $' + cRes.cost.toLocaleString());
+                    // 分段混租模式計算與訊息組裝
+                    var anyErr = false;
+                    var hasEarlyScooterReturn = false;
+                    vehMsgBlock.push('預約車款（分段混租共 ' + segments.length + ' 段）：');
+
+                    segments.forEach(function (seg, idx) {
+                        var ev = evaluateSegment(seg);
+                        var sumEl = document.querySelector('[data-seg-summary="' + seg.uid + '"]');
+                        var cardEl = document.querySelector('[data-seg-uid="' + seg.uid + '"]');
+                        if (sumEl && cardEl) {
+                            cardEl.classList.toggle('has-error', !ev.valid);
+                            sumEl.classList.toggle('is-err', !ev.valid);
+                            if (ev.valid) {
+                                sumEl.innerHTML = '<span>' + fmtMD(seg.startDate) + ' ' + seg.startTime + ' → ' + fmtMD(seg.endDate) + ' ' + seg.endTime + '（約 ' + Math.round(ev.hrs * 10) / 10 + 'H）</span><strong>小計約 $' + ev.cost.toLocaleString() + '</strong>';
+                            } else {
+                                sumEl.textContent = '⚠ ' + ev.err;
+                            }
+                        }
+                        if (!ev.valid) {
+                            anyErr = true;
+                        } else {
+                            grandTotal += ev.cost;
+                            detailLines.push('第 ' + (idx + 1) + ' 段：' + ev.detail);
+                            if (ev.hasScooter && seg.endTime && seg.endTime < '09:30') hasEarlyScooterReturn = true;
+                        }
+                        vehMsgBlock.push('・第' + (idx + 1) + '段（' + fmtMD(seg.startDate) + ' ' + seg.startTime + ' → ' + fmtMD(seg.endDate) + ' ' + seg.endTime + '）：' + (ev.text || '（待選車款）'));
+                    });
+
+                    warnings.push('分段換車提醒：中途換車通常須於配合車行據點辦理交接；單段租期一天內或早上 09:00 前還機車時，行李須自行處理；分段實際租金與銜接方式以 LINE 回覆為準。');
+                    if (hasEarlyScooterReturn) {
+                        warnings.push('提醒：您有排程於 09:00 左右歸還機車，早上 09:00 前還機車行李需自行處理。');
                     }
-                    if (stdQty > 0) {
-                        var sRes = calcScooterCost(350, stdQty, totalHours);
-                        grandTotal += sRes.cost;
-                        lines.push('一般機車 ' + stdQty + ' 台（' + sRes.desc + '）：約 $' + sRes.cost.toLocaleString());
+
+                    if (anyErr) {
+                        estTotalEl.textContent = '請確認每段時間與車款';
+                        estDetailEl.textContent = '請修正標示紅框的段落後，系統會自動加總各段參考金額。';
+                        grandTotal = 0;
+                    } else {
+                        if (accessoryCost > 0) {
+                            grandTotal += accessoryCost;
+                            detailLines.push('安全座椅／增高墊共 ' + (seatQty + boosterQty) + ' 個：$' + accessoryCost.toLocaleString());
+                        }
+                        estTotalEl.textContent = '分段參考合計約 NT$' + grandTotal.toLocaleString();
+                        estDetailEl.textContent = detailLines.join('\n') + '\n（分段實際租金與換車交接以 LINE 確認為準）';
                     }
-                    if (newQty > 0) {
-                        var nRes = calcScooterCost(400, newQty, totalHours);
-                        grandTotal += nRes.cost;
-                        lines.push('NEW 新車款機車 ' + newQty + ' 台（' + nRes.desc + '）：約 $' + nRes.cost.toLocaleString());
-                    }
-                    if (accessoryCost > 0) {
-                        grandTotal += accessoryCost;
-                        lines.push('安全座椅／增高墊共 ' + (seatQty + boosterQty) + ' 個：$' + accessoryCost.toLocaleString());
-                    }
-                    estTotalEl.textContent = '參考合計約 NT$' + grandTotal.toLocaleString();
-                    estDetailEl.textContent = lines.join('；') + '（實際費用以車行現場與 LINE 確認為準）。';
                 }
 
                 if (warnings.length) {
@@ -1262,17 +1997,6 @@
                 // 組合完全符合站主慣用格式的標準預約文字
                 var arrNo = (document.getElementById('f-arr-no').value || '').trim() || '（待填班次）';
                 var depVerb = document.getElementById('f-dep-verb').value;
-                var vehParts = [];
-                if (pid) {
-                    var cText = '汽車編號 ' + pid + '（' + CAR_MAP[pid].name + '）';
-                    if (bid) cText += ' 或 編號 ' + bid + '（' + CAR_MAP[bid].name + '）';
-                    if (specifyMix) cText += '（願加$100/天指定車款）';
-                    vehParts.push(cText);
-                }
-                if (stdQty > 0) vehParts.push('一般機車 ' + stdQty + ' 台（$350/天）');
-                if (newQty > 0) vehParts.push('NEW 新車款機車 ' + newQty + ' 台（$400/天）');
-                var vehStr = vehParts.length ? vehParts.join(' ＋ ') : '（尚未選擇車款）';
-
                 var adults = Number(document.getElementById('f-adults').value);
                 var kids = Number(document.getElementById('f-kids').value);
                 var infants = Number(document.getElementById('f-infants').value);
@@ -1288,13 +2012,13 @@
                 var lugLine = lugOver + (lugOver === '是' && lugNote ? '（' + lugNote + '）' : '');
 
                 var msgLines = [
-                    '【期遇配合車行・租車預約】',
+                    rentalMode === 'split' ? '【期遇配合車行・租車預約（分段混租）】' : '【期遇配合車行・租車預約】',
                     '去程：' + fmtMD(arrDate.value) + ' ' + arrNo + ' ' + arrTime + '抵達',
-                    '回程：' + fmtMD(depDate.value) + ' ' + depTime + depVerb,
-                    '預約車款：' + vehStr,
+                    '回程：' + fmtMD(depDate.value) + ' ' + depTime + depVerb
+                ].concat(vehMsgBlock).concat([
                     '聯絡資訊：' + name + ' ' + phone + '（' + paxStr + '）',
                     '行李箱超過總人數：' + lugLine
-                ];
+                ]);
 
                 var oneway = document.getElementById('f-oneway').value;
                 if (oneway !== '同站取還') msgLines.push('取還需求：' + oneway);
@@ -1305,7 +2029,7 @@
                     msgLines.push('兒童配件：' + acc.join('、') + '（$100/個/次）');
                 }
                 if (grandTotal > 0) {
-                    msgLines.push('參考試算：約 NT$' + grandTotal.toLocaleString() + '（以 LINE 回覆確認為準）');
+                    msgLines.push('參考試算：約 NT$' + grandTotal.toLocaleString() + (rentalMode === 'split' ? '（分段換車實際租金與交接以 LINE 確認為準）' : '（以 LINE 回覆確認為準）'));
                 }
 
                 var msg = msgLines.join('\n');
@@ -1314,7 +2038,7 @@
                     'https://line.me/R/oaMessage/' + encodeURIComponent(LINE_OA_ID) + '/?' + encodeURIComponent(msg);
             };
 
-            // 綁定所有輸入監聽
+            // 綁定靜態欄位事件（排除動態段落內欄位，避免重複綁定）
             document.querySelectorAll('.form-panel input, .form-panel select').forEach(function (el) {
                 el.addEventListener('input', updateAll);
                 el.addEventListener('change', updateAll);
@@ -1326,7 +2050,17 @@
                 var missing = [];
                 if (!arrDate.value || !depDate.value) missing.push('去程與回程日期');
                 if (!(document.getElementById('f-arr-no').value || '').trim()) missing.push('去程航班／船班號');
-                if (!selPrimary.value && Number(document.getElementById('f-scooter-std').value) === 0 && Number(document.getElementById('f-scooter-new').value) === 0) missing.push('預約車款（至少選一項汽車或機車）');
+                if (rentalMode === 'single') {
+                    if (!selPrimary.value && Number(document.getElementById('f-scooter-std').value) === 0 && Number(document.getElementById('f-scooter-new').value) === 0) {
+                        missing.push('預約車款（至少選一項汽車或機車）');
+                    }
+                } else {
+                    var invalidIdx = [];
+                    segments.forEach(function (seg, idx) {
+                        if (!evaluateSegment(seg).valid) invalidIdx.push('第 ' + (idx + 1) + ' 段');
+                    });
+                    if (invalidIdx.length) missing.push(invalidIdx.join('、') + ' 的時間或車款');
+                }
                 if (!(document.getElementById('f-name').value || '').trim()) missing.push('預約人姓名');
                 if (!(document.getElementById('f-phone').value || '').trim()) missing.push('手機號碼');
                 if (missing.length) {
@@ -1343,8 +2077,8 @@
                     e.preventDefault();
                 } else if (typeof gtag === 'function') {
                     gtag('event', 'rental_line_submit', {
-                        has_car: Boolean(selPrimary.value),
-                        scooter_qty: Number(document.getElementById('f-scooter-std').value) + Number(document.getElementById('f-scooter-new').value)
+                        rental_mode: rentalMode,
+                        segment_count: rentalMode === 'split' ? segments.length : 1
                     });
                 }
             });
@@ -1378,8 +2112,8 @@
 {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "澎湖租車推薦與 2027 汽機車價目表（免費接駁與送行李）",
-    "description": "澎湖期遇度假會館配合車行 2027 旺季 5/7/8/9 人座汽車與 125cc 機車完整價目表、租金試算與 LINE 線上預約工具，享機場／碼頭免費往返接駁、租機車免費送行李與甲租乙還。",
+    "headline": "澎湖租車推薦與 2027 汽機車價目表（免費接駁、送行李與分段混租）",
+    "description": "澎湖期遇度假會館配合車行 2027 旺季 5/7/8/9 人座汽車與 125cc 機車完整價目表、車款照片、分段混租試算與 LINE 線上預約工具，享機場／碼頭免費往返接駁、租機車免費送行李與甲租乙還。",
     "author": {
         "@type": "Organization",
         "name": "澎湖期遇度假會館 Kiwi Villa"
@@ -1410,6 +2144,14 @@
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "可以！配合車行於澎湖機場站與馬公港碼頭站皆設有據點，汽機車都提供甲租乙還服務，並提供機場／碼頭與車行之間的免費往返接駁（租期一天內僅提供單趟接或送，取還都在機場例外）。"
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "可以中途換車「混租」嗎（例如第一天騎機車、第二天換汽車、第三天換回機車）？",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "可以！請在上方預約表單第 3 步切換至「分段混租／中途換車」，就能直接套用「首尾機車＋中間換汽車」範本或自行增減換車段落。提醒：中途換車通常須於配合車行據點辦理交接，單段租期一天內或早上 09:00 前還機車時行李須自行處理；實際換車銜接與計費以期遇官方 LINE 回覆確認為準。"
             }
         },
         {
