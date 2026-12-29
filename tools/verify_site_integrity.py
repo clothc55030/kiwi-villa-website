@@ -232,6 +232,7 @@ def verify_sitewide(workspace_dir):
 
     if all(p in pages for p in SHARED_PAGES):
         base = _shared_blocks(pages['index'])
+        subpage_css_text = read(subpage_css_path) if os.path.isfile(subpage_css_path) else ""
         for name, block in base.items():
             if block is None:
                 errors.append(f'index.html 找不到共用區塊「{name}」')
@@ -241,6 +242,19 @@ def verify_sitewide(workspace_dir):
                 errors.append(f'{page}.html 未引入 /assets/common.css')
             if page in SUBPAGE_CSS_PAGES and not re.search(r'<link\s+rel="stylesheet"\s+href="/assets/subpage\.css(?:\?[^"]*)?">', c):
                 errors.append(f'{page}.html 未引入 /assets/subpage.css')
+            # 確保每一頁皆有明確 body 背景色定義，且內嵌 <style> 無括號失衡或殘缺選擇器吃掉 @media
+            inline_styles = re.findall(r'<style>(.*?)</style>', c, re.S)
+            inline_css = '\n'.join(inline_styles)
+            stripped_css = re.sub(r'/\*.*?\*/', '', inline_css, flags=re.S)
+            if stripped_css.count('{') != stripped_css.count('}'):
+                errors.append(f'{page}.html 內嵌 <style> 大括號數量不平衡')
+            for m_orph in re.finditer(r'(?:^|[};])\s*([^{};]+?)\s*\{', stripped_css):
+                sel_txt = re.sub(r'\s+', ' ', m_orph.group(1)).strip()
+                if ('@media' in sel_txt and not sel_txt.startswith('@media')) or ('@keyframes' in sel_txt and not sel_txt.startswith('@keyframes')):
+                    errors.append(f'{page}.html 內嵌 CSS 偵測到殘缺選擇器吃掉區塊：「{sel_txt[:60]}」')
+            eff_css = stripped_css + ('\n' + subpage_css_text if page in SUBPAGE_CSS_PAGES else '')
+            if not re.search(r'(?:^|[}\s])body\s*\{[^}]*background(?:-color)?\s*:', eff_css, re.S):
+                errors.append(f'{page}.html 缺少 body 背景色定義（頁面底色會退回純白）')
             if '澎湖縣第734號民宿' not in c or '0933-636-373' not in c:
                 errors.append(f'{page}.html 頁尾缺少正確民宿登記證（澎湖縣第734號民宿）或電話（0933-636-373）')
             if page != 'index':
