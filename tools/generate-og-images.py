@@ -65,7 +65,14 @@ PAGES = [
         "kicker": "澎湖旅遊攻略",
         "en_main": "Penghu",
         "en_accent": "Guides",
-        "subtitle": "摩西分海 ・ 2027 花火節 ・ 伴手禮 ・ 玩法體驗",
+        "subtitle": "摩西分海 ・ 花火節 ・ 租車價目 ・ 伴手禮 ・ 玩法體驗",
+    },
+    {
+        "slug": "car-rental",
+        "kicker": "澎湖配合車行租車",
+        "en_main": "Penghu",
+        "en_accent": "Rental",
+        "subtitle": "2027 汽機車價目表 ｜ 機場碼頭免費接駁送行李",
     },
     {
         "slug": "souvenirs",

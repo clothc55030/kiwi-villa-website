@@ -19,15 +19,15 @@
 ## 真實架構（2026-12 更新，以此為準）
 
 - **全站雙層外部共用 CSS（無建置）**：
-  - `public/assets/common.css`（13 個主內容頁全面載入）：收攏全站共用殼層樣式（`html { font-synthesis: weight; }`、`.icon`、`.noise-overlay`、頂部導覽列與「澎湖攻略 ▾」下拉選單、兩欄全螢幕選單 `.fullscreen-menu`、手機底部浮動 CTA `.mobile-cta-bar`、四欄響應式頁尾 `footer`、`.no-js .reveal-up` / `.reveal-up`、`prefers-reduced-motion`）。
-  - `public/assets/subpage.css`（5 個新內頁載入：`private-villa`、`guides`、`fireworks`、`souvenirs`、`experiences`）：收攏攻略與包棟內頁共用的設計系統（`:root`、`.page-hero`、`.content-section`、`.card`、`.surface-card`、`.grid-*`、`.villa-table`、`.photo-grid`、`.avail-*`、`.faq-*`、`.dark-cta`、`.related-*`）。
+  - `public/assets/common.css`（14 個主內容頁全面載入）：收攏全站共用殼層樣式（`html { font-synthesis: weight; }`、`.icon`、`.noise-overlay`、頂部導覽列與「澎湖攻略 ▾」下拉選單、兩欄全螢幕選單 `.fullscreen-menu`、手機底部浮動 CTA `.mobile-cta-bar`、四欄響應式頁尾 `footer`、`.no-js .reveal-up` / `.reveal-up`、`prefers-reduced-motion`）。
+  - `public/assets/subpage.css`（6 個新內頁載入：`private-villa`、`guides`、`fireworks`、`car-rental`、`souvenirs`、`experiences`）：收攏攻略與包棟內頁共用的設計系統（`:root`、`.page-hero`、`.content-section`、`.card`、`.surface-card`、`.grid-*`、`.villa-table`、`.photo-grid`、`.avail-*`、`.faq-*`、`.dark-cta`、`.related-*`）。
   - **更新外部 CSS 必須遞增連結上的 `?v=YYYYMMDD` 版本參數**（`/assets/*` 在 `_headers` 設為一年 `immutable` 快取）。
-  - **頁尾底色保留原設計**：`index.html` 與 `rooms.html` 的 `:root` 維持 `--color-text: #1A1A1A`（頁尾吃 `var(--color-text)` 故維持深黑 `#1A1A1A`），其餘 11 頁維持 `#162431`（使用者明確要求頁尾底色不變，切勿擅改）。
+  - **頁尾底色保留原設計**：`index.html` 與 `rooms.html` 的 `:root` 維持 `--color-text: #1A1A1A`（頁尾吃 `var(--color-text)` 故維持深黑 `#1A1A1A`），其餘 12 頁維持 `#162431`（使用者明確要求頁尾底色不變，切勿擅改）。
 - **各頁局部 CSS 與內聯 JS**：
   - 舊 8 頁（`index`, `intro`, `rooms`, `location`, `reviews`, `moses`, `faq`, `policy`）各自保留自己的 `:root` 與頁面專屬 `<style>`（例如首頁 `nav { color: white }` 與 `.logo-img` 反白濾鏡、`rooms` 輪播燈箱、`location` 地圖樣式、`moses` 潮汐時間軸）。
   - 頁面互動 JS（捲動進場、3 秒 reveal 安全兜底、nav 滾動變色、全螢幕選單開關）維持內聯在各頁，避免外部 JS 載入失敗觸發 reveal 隱形問題。
 - **共用 HTML 區塊單一來源**：
-  - 13 個主內容頁的頂部導覽列（`NAV_ACTIONS`）、`noscript` 導覽、兩欄全螢幕選單（`FULLSCREEN_MENU`）、四欄頁尾（`FOOTER`）、手機浮動 CTA（`MOBILE_CTA_BAR`）、GA4 點擊追蹤與當前頁高亮腳本，皆由 **`tools/sync_shared_blocks.py`** 統一同步。改完共用 HTML 一律執行 `python tools/sync_shared_blocks.py`。
+  - 14 個主內容頁的頂部導覽列（`NAV_ACTIONS`）、`noscript` 導覽、兩欄全螢幕選單（`FULLSCREEN_MENU`）、四欄頁尾（`FOOTER`）、手機浮動 CTA（`MOBILE_CTA_BAR`）、GA4 點擊追蹤與當前頁高亮腳本，皆由 **`tools/sync_shared_blocks.py`** 統一同步。改完共用 HTML 一律執行 `python tools/sync_shared_blocks.py`。
 - **Cloudflare 安全與快取設定**：
   - SSL 模式為 `Full (Strict)`；HSTS 為 **1 年（`max-age=31536000; includeSubDomains; preload`）**，已同步寫入 `public/_headers`。
   - 啟用免費 WAF Custom Rule 攔截 `.php` / `.env` / `/wp-*` / `/.git` 等惡意掃描。
@@ -47,15 +47,15 @@
 ├── public/                                       # Cloudflare Pages 部署根目錄
 │   ├── index.html / intro.html / rooms.html / private-villa.html
 │   ├── location.html / reviews.html / faq.html / policy.html
-│   ├── guides.html / moses.html / fireworks.html / souvenirs.html / experiences.html  # 13 個主要內容頁
+│   ├── guides.html / moses.html / fireworks.html / car-rental.html / souvenirs.html / experiences.html  # 14 個主要內容頁
 │   ├── wantai.html                               # 萬泰名產代訂（住客工具頁 /wantai，noindex，不在導覽與 sitemap）
 │   ├── 404.html                                  # 錯誤頁（獨立內聯樣式，資源一律絕對路徑）
-│   ├── assets/                                   # common.css, subpage.css, manifest.json, og-*.jpg (13 頁全專屬), tide-*.json
+│   ├── assets/                                   # common.css, subpage.css, manifest.json, og-*.jpg (14 頁全專屬), tide-*.json
 │   ├── images/                                   # WebP 圖片（房型照 1008/1600/2400 三寬度；wantai/ 由工具產生）
 │   ├── _headers / _redirects / robots.txt / sitemap.xml / llms.txt
 ├── tools/                                        # 內部維護與自動化腳本（不發布至線上）
-│   ├── verify_site_integrity.py                  # 全站 12 項完整性、FAQ 同步與事實防呆檢查（pre-commit & CI）
-│   ├── sync_shared_blocks.py                     # 13 頁共用導覽、選單、頁尾、浮動列、GA4 與 common.css 版本同步
+│   ├── verify_site_integrity.py                  # 全站 12 項完整性、FAQ 同步與事實／車行隱私防呆檢查（pre-commit & CI）
+│   ├── sync_shared_blocks.py                     # 14 頁共用導覽、選單、頁尾、浮動列、GA4 與 common.css 版本同步
 │   ├── generate-og-images.py                     # 專屬 1200×630 OG 分享圖批次產圖工具（需 uv run --with pillow）
 │   ├── update-tide-data.py / 更新潮汐資料.bat      # 每年 12 月抓澎管處次年摩西分海潮汐（含跨月連續性與星期自動校正）
 │   ├── make-location-map.py                      # 內政部村里界產生 location.html inline SVG 澎湖地圖
@@ -80,7 +80,7 @@
 - **禁項**：全面禁菸（含電子煙）、禁寵、禁烤肉（包棟亦禁，可安排外燴）、禁打麻將（大理石桌面）、禁帶**榴槤**進房。
 - **包棟**：15 人起、全館 9 房最多 25 人，主人自住館內，須 LINE 確認；專屬頁面 `/private-villa`。
 - **早餐**：依方案提供（`8:30–10:00`），老闆娘手作澎湖特色早餐與在地排隊早餐每天穿插（勿寫成天天手作；早班出海前晚 21:00 前告知可改外帶）。
-- **接駁、租車與代訂**：無接送機；租汽機車推薦透過 LINE 預約配合車行（機場／碼頭↔車行免費往返接駁＋免費送行李至民宿）。機票／船票／行程散客建議自行於官網或 Klook 比價（`/experiences` 預留 `KLOOK_LINKS` 集中管理分潤網址）；**團體出遊或連假等熱門日期**有配合在地旅行社可協助代訂（請加 LINE 諮詢）。
+- **接駁、租車與代訂**：無接送機；配合車行汽機車 2027 價目表與一鍵 LINE 預約表單見 `/car-rental`（5–9 人座汽車 `$1,300–3,500/日`、機車 `$350–400/天`，享機場／碼頭免費往返接駁、甲租乙還、市區周邊免費送行李至民宿；租期一天內僅單趟接或送且行李自理、早上 09:00 前還車行李自理）。**嚴格隱私守則：全站任何公開檔案、註解與 JSON-LD 絕不公開合作車行名稱與聯絡電話，統一稱「期遇配合車行」並導向期遇官方 LINE（`@kiwivilla`），已納入 `verify_site_integrity.py` 自動稽核**。機票／船票／行程散客建議自行於官網或 Klook 比價（`/experiences` 預留 `KLOOK_LINKS` 集中管理分潤網址）；**團體出遊或連假等熱門日期**有配合在地旅行社可協助代訂（請加 LINE 諮詢）。
 - **交通路線**：距馬公市區／南海遊客中心約 9 分鐘（3.5 公里）、澎湖機場約 12 分鐘（8.5 公里，走 **204 縣道**接中華路往西衛）、奎壁山摩西分海約 18 分鐘（12 公里，經東衛接 **202 縣道**轉**澎 14 鄉道**往北寮）、步行海邊約 8 分鐘、距澎科大 1.4 公里、全家便利商店約 600 公尺。
 - **2027 年度活動**：
   - 摩西分海潮汐已更新至 2027（`assets/tide-2027.json`，保留 `tide-2026.json` 跨年過渡；`moses.html` 統一用台灣時區 UTC+8）。
@@ -88,7 +88,7 @@
 
 ## 技術與內容細節守則
 
-- **社群分享圖（`og:image`）**：13 個主內容頁現已全數配置專屬 `1200×630` JPEG（`assets/og-<slug>.jpg`，不可用 WebP，避免 LINE 預覽失效）。新增頁面可用 `uv run --with pillow python tools/generate-og-images.py` 產出。
+- **社群分享圖（`og:image`）**：14 個主內容頁現已全數配置專屬 `1200×630` JPEG（`assets/og-<slug>.jpg`，不可用 WebP，避免 LINE 預覽失效）。新增頁面可用 `uv run --with pillow python tools/generate-og-images.py` 產出。
 - **字體與圖示**：只載入 Google Fonts 的 `Cormorant Garamond`、`Inter` 與 `LXGW WenKai TC 400`，中文內文用裝置系統字體（勿加回 Noto Sans TC）。圖示一律用內嵌 SVG `<svg class="icon" ...>`。
 - **位置頁地圖（`/location`）**：由 `tools/make-location-map.py` 產出 inline SVG 寫在 `MAP:BEGIN/END` 之間（勿手改、勿嵌入 Google 地圖、勿自行加回政府資料來源顯名文字）。
 - **萬泰名產代訂頁（`/wantai`）**：純前端住客工具頁（`noindex`、不在導覽與 sitemap、不列酒類符合菸酒管理法），改價改 `RAW`、同步商品圖文跑 `tools/update-wantai-catalog.py`。
@@ -100,7 +100,7 @@
 # 1. 本地預覽（支援乾淨網址 /fireworks、/rooms 與 404 模擬）
 python tools/preview_server.py
 
-# 2. 同步全站 13 頁共用導覽、選單、頁尾、手機浮動列、GA4 與 common.css 連結
+# 2. 同步全站 14 頁共用導覽、選單、頁尾、手機浮動列、GA4 與 common.css 連結
 python tools/sync_shared_blocks.py
 
 # 3. 提交前全站完整性、FAQ 同步與事實防呆驗證（pre-commit hook 與 CI 跑同一支）
@@ -114,4 +114,4 @@ uv run --with pillow python tools/generate-og-images.py
 
 ---
 
-*最後更新：2026-12-29（完成 13 頁架構盤點、抽離 `common.css`／`subpage.css` 瘦身約 9,858 行、補齊新 5 頁專屬 OG 圖、強化 `verify_site_integrity.py` FAQ 同步與事實稽核、上線 2027 摩西潮汐與 2027 花火節 25 周年 18 場官方時刻表、並完成 Cloudflare SSL/HSTS/WAF 安全強化）*
+*最後更新：2026-12-29（新增 `/car-rental` 配合車行 2027 汽機車價目與線上預約頁並同步全站 14 頁導覽與車行隱私防呆稽核；抽離 `common.css`／`subpage.css` 瘦身約 9,858 行、全站 14 頁皆配專屬 OG 圖、上線 2027 摩西潮汐與 2027 花火節 25 周年 18 場官方時刻表、並完成 Cloudflare SSL/HSTS/WAF 安全強化）*

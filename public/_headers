@@ -60,6 +60,9 @@
 /fireworks
   Cache-Control: public, max-age=3600, must-revalidate
 
+/car-rental
+  Cache-Control: public, max-age=3600, must-revalidate
+
 /souvenirs
   Cache-Control: public, max-age=3600, must-revalidate
 

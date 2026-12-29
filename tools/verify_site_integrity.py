@@ -9,7 +9,7 @@
 4. <img> 的 src / srcset 與本機 <link rel="stylesheet"> 指到的檔案都存在
 5. 沒有 Font Awesome 圖示標籤（2026-11 起圖示改內嵌 SVG，<i class="fas ..."> 不會顯示）
 全站：
-6. 13 個內容頁的共用區塊一致（頂部導覽、全螢幕選單、頁尾、手機浮動列、GA4 點擊追蹤），
+6. 14 個內容頁的共用區塊一致（頂部導覽、全螢幕選單、頁尾、手機浮動列、GA4 點擊追蹤），
    且全數引入 /assets/common.css（內含 .icon、.fullscreen-menu.open、html.menu-open、body.menu-open nav）
 7. 每個網頁路徑在 _headers 都有 Cache-Control
 8. 站內連結都對得到檔案、_redirects 或頁內的 id
@@ -37,11 +37,11 @@ if sys.platform == "win32":
 
 SHARED_PAGES = [
     'index', 'intro', 'rooms', 'private-villa', 'location', 'reviews',
-    'guides', 'moses', 'fireworks', 'souvenirs', 'experiences', 'faq', 'policy'
+    'guides', 'moses', 'fireworks', 'car-rental', 'souvenirs', 'experiences', 'faq', 'policy'
 ]
 
 SUBPAGE_CSS_PAGES = [
-    'private-villa', 'guides', 'fireworks', 'souvenirs', 'experiences'
+    'private-villa', 'guides', 'fireworks', 'car-rental', 'souvenirs', 'experiences'
 ]
 
 # 全站事實防回流禁用規則（正規表示式, 說明）
@@ -59,6 +59,9 @@ BANNED_PATTERNS = [
     (r'渡假', '字詞未統一（全站統一用「度假」）'),
     (r'0~12歲', '12 歲加人邊界模糊（應為「未滿 12 歲（0–11 歲）」）'),
     (r'超過12歲', '12 歲加床邊界模糊（應為「滿 12 歲（含）以上」）'),
+    # 合作車行隱私防線：全站僅稱「期遇配合車行」並統一透過期遇官方 LINE 預約，絕不公開車行名稱與聯絡電話
+    (r'皇威|帝威|HUANG-?WEI|DI\s*WEI', '禁止公開合作車行名稱（全站統一稱「期遇配合車行」）'),
+    (r'922\s*-?\s*8881|921\s*-?\s*5952|921\s*-?\s*9959|0903\s*-?\s*001\s*-?\s*376|0967\s*-?\s*181\s*-?\s*853|0967\s*-?\s*026\s*-?\s*991|0989\s*-?\s*929\s*-?\s*859', '禁止公開合作車行聯絡電話（統一由期遇官方 LINE 協助預約）'),
 ]
 
 

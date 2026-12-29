@@ -339,7 +339,7 @@ body {
             });
             var dd = document.querySelector('.nav-dropdown');
             var trg = dd && dd.querySelector('.nav-dropdown-trigger');
-            if (trg && ['/guides', '/moses', '/fireworks', '/souvenirs', '/experiences'].indexOf(cur) !== -1) {
+            if (trg && ['/guides', '/moses', '/fireworks', '/car-rental', '/souvenirs', '/experiences'].indexOf(cur) !== -1) {
                 trg.setAttribute('data-active', 'true');
             }
             // 點擊「澎湖攻略」按鈕只切換下拉選單，不跳轉頁面
@@ -421,6 +421,7 @@ body {
                     <a href="/guides" role="menuitem">攻略總覽<small>所有行程與工具</small></a>
                     <a href="/moses" role="menuitem">摩西分海查詢<small>潮汐時刻與日出場</small></a>
                     <a href="/fireworks" role="menuitem">花火節攻略<small>觀賞點與避塞車</small></a>
+                    <a href="/car-rental" role="menuitem">租車價目預約<small>汽機車價目與免費接駁</small></a>
                     <a href="/souvenirs" role="menuitem">伴手禮攻略<small>挑選與機場托運</small></a>
                     <a href="/experiences" role="menuitem">澎湖玩法體驗<small>跳島、水上與親子精選</small></a>
                 </div>
@@ -441,6 +442,7 @@ body {
             <a href="/guides" style="color:#F9F7F3;margin:0 1rem;text-decoration:none;">澎湖攻略</a>
             <a href="/moses" style="color:#F9F7F3;margin:0 1rem;text-decoration:none;">摩西分海</a>
             <a href="/fireworks" style="color:#F9F7F3;margin:0 1rem;text-decoration:none;">花火節攻略</a>
+            <a href="/car-rental" style="color:#F9F7F3;margin:0 1rem;text-decoration:none;">租車價目預約</a>
             <a href="/souvenirs" style="color:#F9F7F3;margin:0 1rem;text-decoration:none;">伴手禮攻略</a>
             <a href="/experiences" style="color:#F9F7F3;margin:0 1rem;text-decoration:none;">澎湖玩法體驗</a>
             <a href="/faq" style="color:#F9F7F3;margin:0 1rem;text-decoration:none;">常見問題</a>
@@ -470,6 +472,7 @@ body {
                     <a href="/guides" class="menu-link">攻略總覽 All Guides</a>
                     <a href="/moses" class="menu-link">摩西分海查詢 Moses Tide</a>
                     <a href="/fireworks" class="menu-link">花火節攻略 Fireworks</a>
+                    <a href="/car-rental" class="menu-link">租車價目預約 Car Rental</a>
                     <a href="/souvenirs" class="menu-link">伴手禮攻略 Souvenirs</a>
                     <a href="/experiences" class="menu-link">澎湖玩法體驗 Experiences</a>
                 </div>
@@ -546,7 +549,7 @@ body {
                                     <li><strong>免費接駁：</strong>機場／碼頭 ↔ 車行的往返接送。</li>
                                     <li><strong>行李託運：</strong>若租機車無法載行李，車行可免費將行李運送至民宿，您可直接輕鬆出遊。</li>
                                 </ul>
-                                <p>需要租車的話，可以 <a href="https://page.line.me/ucz4004x" target="_blank" rel="noopener">LINE 聯繫我們</a>。</p>
+                                <p>需要租車的話，歡迎先查看<a href="/car-rental">2027 配合車行汽機車價目與線上預約</a>（可挑主選／備選車款並一鍵帶入格式），或直接 <a href="https://page.line.me/ucz4004x" target="_blank" rel="noopener">LINE 聯繫我們</a>。</p>
                             </div>
                         </div>
                     </div>
@@ -686,7 +689,7 @@ body {
                             <div class="faq-answer-content">
                                 <p><strong>機車優點：</strong>費用較低、一群人出遊可以不需要集體行動。</p>
                                 <p><strong>汽車優點：</strong>比較涼快不被曬、除了花火節市區外其餘景點都很好停車。</p>
-                                <p>從機場與碼頭前往會館的路線請見<a href="/location">地理資訊</a>；花火節期間市區停車與避塞車動線請見<a href="/fireworks">花火節攻略</a>。</p>
+                                <p>配合車行 5–9 人座汽車與機車價目表請見<a href="/car-rental">租車價目預約</a>；從機場與碼頭前往會館的路線請見<a href="/location">地理資訊</a>；花火節期間市區停車與避塞車動線請見<a href="/fireworks">花火節攻略</a>。</p>
                             </div>
                         </div>
                     </div>
@@ -703,7 +706,7 @@ body {
                             <div class="faq-answer-content">
                                 <p><strong>機票：</strong>散客建議自行到華信、立榮官網預訂；團體出遊或熱門日期有配合的在地旅行社可協助。</p>
                                 <p><strong>船票與行程：</strong>散客建議於 Klook 等平台比價挑選最合適的場次（可先參考<a href="/experiences">澎湖玩法與體驗精選</a>）；若是<strong>團體或連假等熱門日期</strong>，我們有配合的在地旅行社可協助規劃與代訂船票／行程，請加 <a href="https://page.line.me/ucz4004x" target="_blank" rel="noopener">LINE</a> 諮詢。</p>
-                                <p><strong>租機車／汽車：</strong>無論人數多寡皆推薦透過 LINE 預約配合車行，享機場／碼頭免費接駁與免費送行李至民宿。</p>
+                                <p><strong>租機車／汽車：</strong>無論人數多寡皆推薦先查看<a href="/car-rental">配合車行 2027 汽機車價目表與線上預約</a>，透過 LINE 預約享機場／碼頭免費接駁與免費送行李至民宿。</p>
                             </div>
                         </div>
                     </div>
@@ -820,6 +823,7 @@ body {
                 <a href="/guides">攻略總覽</a>
                 <a href="/moses">摩西分海</a>
                 <a href="/fireworks">花火節攻略</a>
+                <a href="/car-rental">租車價目預約</a>
                 <a href="/souvenirs">伴手禮攻略</a>
                 <a href="/experiences">澎湖玩法體驗</a>
             </div>

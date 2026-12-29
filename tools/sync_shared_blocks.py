@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 澎湖期遇度假會館 (Kiwi Villa) - 全站共用區塊單一來源同步工具
-同步 13 個主要內容頁：
+同步 14 個主要內容頁：
 1. 共用外部樣式連結 (/assets/common.css?v=...)
 2. 頂部導覽列 (.nav-actions)：房型設施、包棟方案、澎湖攻略▾下拉、線上訂房、Menu
 3. 全螢幕選單 (.fullscreen-menu)：桌機左右兩欄分區（會館與住宿 / 澎湖攻略）＋底部行動按鈕
@@ -23,7 +23,7 @@ if sys.platform == "win32":
 
 CONTENT_PAGES = [
     "index", "intro", "rooms", "private-villa", "location", "reviews",
-    "guides", "moses", "fireworks", "souvenirs", "experiences", "faq", "policy",
+    "guides", "moses", "fireworks", "car-rental", "souvenirs", "experiences", "faq", "policy",
 ]
 
 COMMON_CSS_VERSION = "20261229"
@@ -38,6 +38,7 @@ NAV_ACTIONS = """<!-- NAV_ACTIONS:BEGIN --><div class="nav-actions">
                     <a href="/guides" role="menuitem">攻略總覽<small>所有行程與工具</small></a>
                     <a href="/moses" role="menuitem">摩西分海查詢<small>潮汐時刻與日出場</small></a>
                     <a href="/fireworks" role="menuitem">花火節攻略<small>觀賞點與避塞車</small></a>
+                    <a href="/car-rental" role="menuitem">租車價目預約<small>汽機車價目與免費接駁</small></a>
                     <a href="/souvenirs" role="menuitem">伴手禮攻略<small>挑選與機場托運</small></a>
                     <a href="/experiences" role="menuitem">澎湖玩法體驗<small>跳島、水上與親子精選</small></a>
                 </div>
@@ -57,6 +58,7 @@ NOSCRIPT_NAV = """    <noscript>
             <a href="/guides" style="color:#F9F7F3;margin:0 1rem;text-decoration:none;">澎湖攻略</a>
             <a href="/moses" style="color:#F9F7F3;margin:0 1rem;text-decoration:none;">摩西分海</a>
             <a href="/fireworks" style="color:#F9F7F3;margin:0 1rem;text-decoration:none;">花火節攻略</a>
+            <a href="/car-rental" style="color:#F9F7F3;margin:0 1rem;text-decoration:none;">租車價目預約</a>
             <a href="/souvenirs" style="color:#F9F7F3;margin:0 1rem;text-decoration:none;">伴手禮攻略</a>
             <a href="/experiences" style="color:#F9F7F3;margin:0 1rem;text-decoration:none;">澎湖玩法體驗</a>
             <a href="/faq" style="color:#F9F7F3;margin:0 1rem;text-decoration:none;">常見問題</a>
@@ -86,6 +88,7 @@ FULLSCREEN_MENU = """    <!-- FULLSCREEN_MENU:BEGIN -->
                     <a href="/guides" class="menu-link">攻略總覽 All Guides</a>
                     <a href="/moses" class="menu-link">摩西分海查詢 Moses Tide</a>
                     <a href="/fireworks" class="menu-link">花火節攻略 Fireworks</a>
+                    <a href="/car-rental" class="menu-link">租車價目預約 Car Rental</a>
                     <a href="/souvenirs" class="menu-link">伴手禮攻略 Souvenirs</a>
                     <a href="/experiences" class="menu-link">澎湖玩法體驗 Experiences</a>
                 </div>
@@ -123,6 +126,7 @@ FOOTER = """    <footer>
                 <a href="/guides">攻略總覽</a>
                 <a href="/moses">摩西分海</a>
                 <a href="/fireworks">花火節攻略</a>
+                <a href="/car-rental">租車價目預約</a>
                 <a href="/souvenirs">伴手禮攻略</a>
                 <a href="/experiences">澎湖玩法體驗</a>
             </div>
@@ -160,7 +164,7 @@ GA4_TRACKING = """    <script>
             });
             var dd = document.querySelector('.nav-dropdown');
             var trg = dd && dd.querySelector('.nav-dropdown-trigger');
-            if (trg && ['/guides', '/moses', '/fireworks', '/souvenirs', '/experiences'].indexOf(cur) !== -1) {
+            if (trg && ['/guides', '/moses', '/fireworks', '/car-rental', '/souvenirs', '/experiences'].indexOf(cur) !== -1) {
                 trg.setAttribute('data-active', 'true');
             }
             // 點擊「澎湖攻略」按鈕只切換下拉選單，不跳轉頁面
