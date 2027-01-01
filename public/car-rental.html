@@ -473,7 +473,7 @@
             .scooter-card .vehicle-photo img { aspect-ratio: 16 / 9; height: auto; }
             .scooter-card .photo-ref-bar { position: static; display: block; font-size: 0.64rem; padding: 0.22rem 0.35rem; line-height: 1.35; letter-spacing: 0.02em; }
             .scooter-card .card-tag { font-size: 0.68rem; padding: 0.14rem 0.45rem; margin-bottom: 0.1rem; }
-            .scooter-card h3 { font-size: 0.96rem; line-height: 1.3; margin-bottom: 0; }
+            .scooter-card h3 { font-size: 0.88rem; line-height: 1.3; margin-bottom: 0; white-space: nowrap; }
             .scooter-price { font-size: 1.32rem; line-height: 1.2; }
             .scooter-price small { display: block; font-size: 0.68rem; line-height: 1.4; margin-top: 0.15rem; }
             .scooter-card > p:not(.scooter-notice) { font-size: 0.76rem; line-height: 1.55; }
@@ -935,7 +935,7 @@
                         <span class="photo-ref-bar">圖片僅供參考・車款隨機，無法接受指定</span>
                     </div>
                     <span class="card-tag">新款推薦</span>
-                    <h3>NEW 新車款機車（125cc）</h3>
+                    <h3>NEW 新車款（125cc）</h3>
                     <div class="scooter-price">$400 <small>/ 天（超時 $50/H，第 5H 起算一天）</small></div>
                     <p>較新年份車況佳、騎乘平穩，長途騎跨海大橋與西嶼北環更省力舒適。</p>
                     <p class="scooter-notice">※ 圖片僅供參考，車款隨機安排，無法接受指定車型或車色。</p>
@@ -1030,11 +1030,11 @@
 
                                 <div class="field-row" style="margin-top:0.95rem;">
                                     <div class="field">
-                                        <label for="f-scooter-std">一般機車（$350／天）</label>
+                                        <label for="f-scooter-std" style="white-space:nowrap;">一般機車 <small>$350/天</small></label>
                                         <select id="f-scooter-std"></select>
                                     </div>
                                     <div class="field">
-                                        <label for="f-scooter-new">NEW 新車款機車（$400／天）</label>
+                                        <label for="f-scooter-new" style="white-space:nowrap;">NEW 新車款 <small>$400/天</small></label>
                                         <select id="f-scooter-new"></select>
                                     </div>
                                 </div>
@@ -1840,8 +1840,8 @@
                         ) : '') +
                         (showScooter ? (
                             '<div class="field-row" style="margin-top:' + (showCar ? '0.85rem' : '0') + ';">' +
-                                '<div class="field"><label>一般機車（$350／天）</label><select data-seg-field="scooterStd"></select></div>' +
-                                '<div class="field"><label>NEW 新車款機車（$400／天）</label><select data-seg-field="scooterNew"></select></div>' +
+                                '<div class="field"><label style="white-space:nowrap;">一般機車 <small>$350/天</small></label><select data-seg-field="scooterStd"></select></div>' +
+                                '<div class="field"><label style="white-space:nowrap;">NEW 新車款 <small>$400/天</small></label><select data-seg-field="scooterNew"></select></div>' +
                             '</div>'
                         ) : '') +
                         '<div class="seg-summary" data-seg-summary="' + seg.uid + '"></div>';
