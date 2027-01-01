@@ -118,6 +118,26 @@
             white-space: nowrap;
         }
 
+        /* 手機橫滑導引列（桌機隱藏，≤768px 顯示） */
+        .swipe-bar { display: none; }
+        .swipe-hint {
+            font-size: 0.78rem; color: var(--grp-color); font-weight: 500;
+            letter-spacing: 0.04em; display: inline-flex; align-items: center; gap: 0.3rem;
+        }
+        .swipe-ctrl { display: inline-flex; align-items: center; gap: 0.35rem; flex-shrink: 0; }
+        .swipe-counter {
+            font-size: 0.76rem; color: var(--color-text-light); font-variant-numeric: tabular-nums;
+            min-width: 34px; text-align: center;
+        }
+        .swipe-btn {
+            width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(22, 36, 49, 0.2);
+            background: #fff; color: var(--color-text); font-size: 1.05rem; line-height: 1;
+            display: inline-flex; align-items: center; justify-content: center;
+            cursor: pointer; padding: 0; transition: all 0.18s ease;
+        }
+        .swipe-btn:active { background: var(--grp-color); border-color: var(--grp-color); color: #fff; }
+        .swipe-btn:disabled { opacity: 0.32; cursor: default; }
+
         /* 車款卡片與車照 */
         .car-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
         .car-grid.single-col { grid-template-columns: 1fr; }
@@ -421,8 +441,36 @@
             .preview-panel { position: static; }
         }
         @media (max-width: 768px) {
-            .seat-group { padding: 1.25rem 1rem 1.35rem; }
-            .car-grid, .scooter-grid, .field-row, .field-row.cols-3, .mode-switcher { grid-template-columns: 1fr; }
+            .filter-tabs { gap: 0.45rem; margin-bottom: 1.2rem; }
+            .filter-tab { min-height: 38px; padding: 0.35rem 0.85rem; font-size: 0.82rem; }
+            .seat-group { padding: 1.1rem 0.95rem 1.2rem; margin-bottom: 1.35rem; }
+            .seat-group-head { padding-bottom: 0.75rem; margin-bottom: 0.75rem; gap: 0.45rem 0.75rem; }
+            .seat-group-title { font-size: 1.18rem; }
+            .seat-group-desc { font-size: 0.8rem; line-height: 1.6; }
+            .swipe-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.65rem; }
+            .car-grid:not(.single-col) {
+                display: flex; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden;
+                scroll-snap-type: x mandatory; scroll-padding-left: 0.15rem;
+                -webkit-overflow-scrolling: touch; gap: 0.8rem;
+                padding: 0.1rem 0.15rem 0.75rem; margin: 0 -0.15rem;
+                scrollbar-width: thin; scrollbar-color: rgba(142, 112, 75, 0.38) transparent;
+            }
+            .car-grid:not(.single-col)::-webkit-scrollbar { height: 5px; }
+            .car-grid:not(.single-col)::-webkit-scrollbar-track { background: rgba(22, 36, 49, 0.06); border-radius: 99px; }
+            .car-grid:not(.single-col)::-webkit-scrollbar-thumb { background: rgba(142, 112, 75, 0.45); border-radius: 99px; }
+            .car-grid:not(.single-col) .car-card {
+                flex: 0 0 74%; min-width: 215px; max-width: 295px;
+                scroll-snap-align: start; padding: 0.9rem 0.95rem 1rem;
+            }
+            .car-card.is-wide { padding: 0.95rem 0.95rem 1rem; gap: 0.7rem; }
+            .car-card .vehicle-photo { margin-bottom: 0.65rem; }
+            .car-card .car-head { margin-bottom: 0.35rem; }
+            .car-card .car-name { font-size: 1.04rem; line-height: 1.3; }
+            .car-card .car-meta { font-size: 0.77rem; margin-bottom: 0.5rem; }
+            .car-card .car-prices { padding: 0.5rem 0; margin-bottom: 0.5rem; }
+            .car-card .car-price-item strong { font-size: 1.05rem; }
+            .car-card .car-overtime { font-size: 0.75rem; line-height: 1.45; }
+            .scooter-grid, .field-row, .field-row.cols-3, .mode-switcher { grid-template-columns: 1fr; }
             .car-row-grid { grid-template-columns: minmax(0, 1.5fr) minmax(86px, 0.8fr); }
             .car-row-grid .car-primary-col { grid-column: 1 / -1; }
             .form-panel, .preview-panel { padding: 1.4rem 1.15rem; }
@@ -1378,7 +1426,72 @@
                 return (e - s) / 36e5;
             };
 
-            // 5. 座位篩選頁籤（5 / 7 / 8 / 9 人座明顯區隔）
+            // 5. 座位篩選頁籤（5 / 7 / 8 / 9 人座明顯區隔）＋ 手機版分區左右橫滑導引
+            var swipeUpdaters = [];
+            document.querySelectorAll('.seat-group').forEach(function (grp) {
+                var grid = grp.querySelector('.car-grid:not(.single-col)');
+                if (!grid) return;
+                var cards = Array.from(grid.querySelectorAll('.car-card'));
+                var total = cards.length;
+                if (total <= 1) return;
+
+                var bar = document.createElement('div');
+                bar.className = 'swipe-bar';
+                bar.innerHTML =
+                    '<span class="swipe-hint">← 左右滑動看全部 ' + total + ' 款</span>' +
+                    '<div class="swipe-ctrl">' +
+                        '<button type="button" class="swipe-btn" data-swipe-dir="-1" aria-label="上一款車">‹</button>' +
+                        '<span class="swipe-counter">1 / ' + total + '</span>' +
+                        '<button type="button" class="swipe-btn" data-swipe-dir="1" aria-label="下一款車">›</button>' +
+                    '</div>';
+                grid.parentNode.insertBefore(bar, grid);
+
+                var counterEl = bar.querySelector('.swipe-counter');
+                var prevBtn = bar.querySelector('[data-swipe-dir="-1"]');
+                var nextBtn = bar.querySelector('[data-swipe-dir="1"]');
+
+                var getActiveIndex = function () {
+                    if (grid.scrollWidth <= grid.clientWidth + 2) return 0;
+                    if (grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 6) return total - 1;
+                    var base = cards[0].offsetLeft;
+                    var cur = grid.scrollLeft;
+                    var best = 0, minDiff = Infinity;
+                    for (var i = 0; i < total; i++) {
+                        var diff = Math.abs((cards[i].offsetLeft - base) - cur);
+                        if (diff < minDiff) { minDiff = diff; best = i; }
+                    }
+                    return best;
+                };
+
+                var syncBar = function () {
+                    var idx = getActiveIndex();
+                    counterEl.textContent = (idx + 1) + ' / ' + total;
+                    prevBtn.disabled = idx <= 0;
+                    nextBtn.disabled = idx >= total - 1;
+                };
+
+                var stepTo = function (delta) {
+                    var base = cards[0].offsetLeft;
+                    var nextIdx = Math.max(0, Math.min(total - 1, getActiveIndex() + delta));
+                    grid.scrollTo({ left: cards[nextIdx].offsetLeft - base, behavior: 'smooth' });
+                };
+
+                prevBtn.addEventListener('click', function () { stepTo(-1); });
+                nextBtn.addEventListener('click', function () { stepTo(1); });
+
+                var rafId = 0;
+                grid.addEventListener('scroll', function () {
+                    if (rafId) return;
+                    rafId = window.requestAnimationFrame(function () {
+                        rafId = 0;
+                        syncBar();
+                    });
+                }, { passive: true });
+                window.addEventListener('resize', syncBar);
+                swipeUpdaters.push(syncBar);
+                syncBar();
+            });
+
             document.querySelectorAll('.filter-tab').forEach(function (tab) {
                 tab.addEventListener('click', function () {
                     var target = tab.getAttribute('data-seat-filter');
@@ -1391,6 +1504,7 @@
                         var match = target === 'all' || grp.getAttribute('data-seat-group') === target;
                         grp.classList.toggle('is-hidden', !match);
                     });
+                    swipeUpdaters.forEach(function (fn) { fn(); });
                 });
             });
 
