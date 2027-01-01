@@ -177,6 +177,11 @@ def _norm(s):
     return re.sub(r'\s+', ' ', s).strip()
 
 
+def _strip_html_comments(s):
+    """移除 HTML 註解，避免被註解隱藏的舊內容干擾連結與房型檢查。"""
+    return re.sub(r'<!--.*?-->', '', s, flags=re.S)
+
+
 def _shared_blocks(content):
     pats = {
         '頂部導覽列': r'<!-- NAV_ACTIONS:BEGIN -->.*?<!-- NAV_ACTIONS:END -->',
@@ -195,7 +200,8 @@ def _shared_blocks(content):
 def _room_prices_from_rooms_page(rooms):
     """房號 → (房名, 平日起價, 旺季起價或 None)。價格標「平日 NT$… 起」（Ricky 2026-11-07 定的標準）。"""
     prices = {}
-    for m in re.finditer(r'<article class="room-showcase[^"]*" id="room-(\d+)">(.*?)</article>', rooms, re.S):
+    visible_rooms = _strip_html_comments(rooms)
+    for m in re.finditer(r'<article class="room-showcase[^"]*" id="room-(\d+)">(.*?)</article>', visible_rooms, re.S):
         name = re.search(r'<h2 class="room-name">(.*?)</h2>', m.group(2), re.S)
         text = re.sub(r'<[^>]+>', '', m.group(2))
         price = re.search(r'平日 NT\$([\d,]+) 起', text)
@@ -298,7 +304,9 @@ def verify_sitewide(workspace_dir):
             name = name[:-5]
         return name if name in pages else None
 
-    for page, content in sorted(pages.items()):
+    pages_visible = {k: _strip_html_comments(v) for k, v in pages.items()}
+
+    for page, content in sorted(pages_visible.items()):
         bad = []
         for href in re.findall(r'<a\b[^>]*?\shref="([^"]+)"', content):
             href = href.replace('&amp;', '&')
@@ -315,7 +323,7 @@ def verify_sitewide(workspace_dir):
                     continue
             else:
                 continue
-            if frag and not re.search(r'\sid="%s"' % re.escape(frag), pages[target]):
+            if frag and not re.search(r'\sid="%s"' % re.escape(frag), pages_visible[target]):
                 bad.append(f'{href}（{target}.html 沒有 id="{frag}"）')
         for b in sorted(set(bad)):
             errors.append(f'{page}.html 的站內連結 {b}')
@@ -345,14 +353,14 @@ def verify_sitewide(workspace_dir):
                     errors.append(f'sitemap.xml 的 {loc} lastmod 是 {lastmod}，但這頁 {last} 有改過（改頁面時一起更新日期）')
 
     # 10. 房型價格：房型頁 ↔ 房型一覽、首頁房型卡、llms.txt
-    if 'rooms' in pages:
-        prices = _room_prices_from_rooms_page(pages['rooms'])
-        if len(prices) < 6:
-            errors.append('房型頁找不到 6 種房型的「平日 NT$… 起」價格')
-        for room, price in re.findall(r'<a href="#room-(\d+)">.*?</a></th>(?:<td>[^<]*</td>){2}<td>NT\$([\d,]+)</td>', pages['rooms']):
+    if 'rooms' in pages_visible:
+        prices = _room_prices_from_rooms_page(pages_visible['rooms'])
+        if len(prices) < 5:
+            errors.append('房型頁找不到 5 種房型的「平日 NT$… 起」價格')
+        for room, price in re.findall(r'<a href="#room-(\d+)">.*?</a></th>(?:<td>[^<]*</td>){2}<td>NT\$([\d,]+)</td>', pages_visible['rooms']):
             if room in prices and prices[room][1] != price:
                 errors.append(f'房型一覽的 {room} 寫 NT${price}，房型卡寫 NT${prices[room][1]}')
-        for room, card in re.findall(r'<a class="home-room[^"]*" href="/rooms#room-(\d+)">(.*?)</a>', pages.get('index', ''), re.S):
+        for room, card in re.findall(r'<a class="home-room[^"]*" href="/rooms#room-(\d+)">(.*?)</a>', pages_visible.get('index', ''), re.S):
             if room not in prices:
                 continue
             card = re.sub(r'<[^>]+>', '', card)

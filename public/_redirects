@@ -1,11 +1,12 @@
 # Cloudflare Pages 重定向規則
 # 房號直接跳轉到房間頁面
 
-# 房間號短網址（例：kiwi-villa.com/205）→ 房型頁對應區塊
+# 房間號短網址（例：kiwi-villa.com/203）→ 房型頁對應區塊
 # 用 302 而非 301：瀏覽器會永久快取 301，日後改目標時舊手機會卡在舊網址（2025 年的 ?goto= 就是這樣）
 /201   /rooms#room-201   302
+/202   /rooms#room-203   302
 /203   /rooms#room-203   302
-/205   /rooms#room-205   302
+/205   /rooms            302
 /301   /rooms#room-301   302
 /302   /rooms#room-301   302
 /303   /rooms#room-303   302
@@ -15,8 +16,9 @@
 
 # 確保支援帶斜線的版本
 /201/  /rooms#room-201   302
+/202/  /rooms#room-203   302
 /203/  /rooms#room-203   302
-/205/  /rooms#room-205   302
+/205/  /rooms            302
 /301/  /rooms#room-301   302
 /302/  /rooms#room-301   302
 /303/  /rooms#room-303   302

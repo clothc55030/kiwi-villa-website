@@ -72,7 +72,7 @@ python update-tide-data.py 2027 --from-json
    ```
    python tools/room-photo.py "<原檔路徑>" <房型資料夾> <新檔名>
    ```
-   房型資料夾：`luxuryFamily`（201）、`premiumQuad`（203）、`deluxeQuad`（205）、`premiumTwin`（301／302）、
+   房型資料夾：`luxuryFamily`（201）、`premiumQuad`（202／203）、`deluxeQuad`（原 205，自住不售）、`premiumTwin`（301／302）、
    `premiumTriple`（303）、`premiumDouble`（305／306／307）。
    新檔名沿用 `penghu-kiwi-villa-<房型>-room<編號>`，編號接在該房型現有最後一號後面。
 3. 把腳本印出的 `<img>` 貼進 `public/rooms.html` 該房型的 `<div class="room-slider">` 裡，alt 照實描述照片內容。

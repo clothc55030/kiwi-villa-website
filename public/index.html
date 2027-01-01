@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>澎湖民宿推薦｜期遇度假會館 Kiwi Villa｜三面環海歐風建築</title>
-    <meta name="description" content="澎湖馬公西衛，三面環海半島上的歐風度假會館。全館 9 間客房 6 種房型、間間附私人陽台，可包棟最多 25 人，雙人房平日 NT$3,000 起，附免費停車、部分方案含特色早餐。線上訂房，預約您的澎湖期遇之旅。">
+    <meta name="description" content="澎湖馬公西衛，三面環海半島上的歐風度假會館。全館 9 間客房 5 種房型、間間附私人陽台，可包棟最多 25 人，雙人房平日 NT$3,000 起，附免費停車、部分方案含特色早餐。線上訂房，預約您的澎湖期遇之旅。">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.kiwi-villa.com/">
     <meta property="og:title" content="澎湖期遇度假會館 - 三面環海歐風建築度假首選">
@@ -862,13 +862,16 @@
         .home-rooms-grid {
             max-width: 1200px;
             margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
             gap: 2.6rem 2rem;
         }
 
         .home-room {
             display: block;
+            flex: 0 1 calc((100% - 4rem) / 3);
+            min-width: 0;
             color: inherit;
             text-decoration: none;
         }
@@ -1097,8 +1100,8 @@
         }
 
         @media (max-width: 992px) {
-            .home-rooms-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
+            .home-room {
+                flex-basis: calc((100% - 2rem) / 2);
             }
         }
 
@@ -1115,6 +1118,10 @@
 
             .home-rooms-grid {
                 gap: 1.8rem 1rem;
+            }
+
+            .home-room {
+                flex-basis: calc((100% - 1rem) / 2);
             }
 
             .home-room-name {
@@ -1440,7 +1447,7 @@
                     <br>
                     <p>捨棄繁複的裝飾，回歸建築與空間的本質。從踏入門的那一刻起，我們將用最極致的寧靜與最高品質的細節，為您洗滌城市的喧囂。</p>
                     <br>
-                    <p>座落於澎湖馬公西衛、三面環海的半島上，榮獲交通部觀光署「好客民宿」與「自行車友善旅宿」雙認證。全館 9 間客房、6 種房型，間間附落地窗與私人陽台；鄰馬公市區約 9 分鐘車程，附免費停車，部分住宿方案含早餐（老闆娘手作和在地有名的排隊早餐每天穿插）。雙人房平日 NT$3,000 起，亦可整棟包下最多 25 人。</p>
+                    <p>座落於澎湖馬公西衛、三面環海的半島上，榮獲交通部觀光署「好客民宿」與「自行車友善旅宿」雙認證。全館 9 間客房、5 種房型，間間附落地窗與私人陽台；鄰馬公市區約 9 分鐘車程，附免費停車，部分住宿方案含早餐（老闆娘手作和在地有名的排隊早餐每天穿插）。雙人房平日 NT$3,000 起，亦可整棟包下最多 25 人。</p>
                 </div>
             </div>
         </section>
@@ -1496,7 +1503,7 @@
         <section class="home-rooms" id="home-rooms">
             <div class="home-head reveal-up">
                 <h2 class="home-h2">The Rooms</h2>
-                <p class="home-sub">6 種房型、9 間客房，間間附私人陽台</p>
+                <p class="home-sub">5 種房型、9 間客房，間間附私人陽台</p>
             </div>
             <div class="home-rooms-grid">
                 <a class="home-room reveal-up" href="/rooms#room-201">
@@ -1515,6 +1522,7 @@
                     <span class="home-room-meta">4 人・13 坪（44㎡）</span>
                     <span class="home-room-price">平日 <span class="nowrap">NT$5,200 起／晚</span></span>
                 </a>
+                <!-- [暫停售賣・205 改自住，取消註解即可恢復]
                 <a class="home-room reveal-up" href="/rooms#room-205">
                     <span class="home-room-img"><img width="1008" height="672" src="images/rooms/deluxeQuad/penghu-kiwi-villa-deluxe-quad-room1.webp"
                         srcset="images/rooms/deluxeQuad/penghu-kiwi-villa-deluxe-quad-room1.webp 1008w, images/rooms/deluxeQuad/penghu-kiwi-villa-deluxe-quad-room1-1600.webp 1600w"
@@ -1523,6 +1531,7 @@
                     <span class="home-room-meta">4 人・16 坪（54㎡）</span>
                     <span class="home-room-price">平日 <span class="nowrap">NT$5,600 起／晚</span></span>
                 </a>
+                -->
                 <a class="home-room reveal-up" href="/rooms#room-301">
                     <span class="home-room-img"><img width="1008" height="672" src="images/rooms/premiumTwin/penghu-kiwi-villa-premium-twin-room1.webp"
                         srcset="images/rooms/premiumTwin/penghu-kiwi-villa-premium-twin-room1.webp 1008w, images/rooms/premiumTwin/penghu-kiwi-villa-premium-twin-room1-1600.webp 1600w"
