@@ -335,6 +335,41 @@
         .btn-add-seg:hover { background: var(--color-accent); color: #fff; }
         .btn-add-seg:disabled { opacity: 0.45; cursor: not-allowed; }
 
+        /* 多台／多款汽車清單樣式 */
+        .car-rows-list { display: flex; flex-direction: column; gap: 0.75rem; }
+        .car-row-box.is-multi {
+            background: #faf9f6; border: 1px solid rgba(22, 36, 49, 0.12);
+            border-radius: 4px; padding: 0.8rem 0.85rem;
+        }
+        .car-row-head {
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.55rem;
+            font-size: 0.78rem; color: var(--color-accent-text); font-weight: 500;
+        }
+        .car-row-del {
+            background: none; border: 1px solid rgba(181, 69, 52, 0.35); color: #9c3829;
+            border-radius: 3px; padding: 0.14rem 0.5rem; font-size: 0.74rem; cursor: pointer;
+            font-family: var(--font-body);
+        }
+        .car-row-del:hover { background: #b54534; border-color: #b54534; color: #fff; }
+        .car-row-grid {
+            display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1.35fr) minmax(78px, 0.65fr);
+            gap: 0.7rem; align-items: end;
+        }
+        .btn-add-car {
+            display: inline-flex; align-items: center; gap: 0.35rem;
+            min-height: 36px; padding: 0.3rem 0.85rem; border-radius: 3px; cursor: pointer;
+            border: 1px dashed rgba(142, 112, 75, 0.6); background: rgba(142, 112, 75, 0.05);
+            color: var(--color-accent-text); font-family: var(--font-body); font-size: 0.82rem;
+            font-weight: 500; transition: all 0.2s ease;
+        }
+        .btn-add-car:hover { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+        .btn-add-car:disabled { opacity: 0.45; cursor: not-allowed; }
+        .car-add-bar {
+            margin-top: 0.6rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem 0.85rem;
+        }
+        .car-multi-hint { font-size: 0.78rem; color: var(--color-text-light); }
+        .field select:disabled { opacity: 0.55; cursor: not-allowed; background: #f2f1ed; }
+
         .estimate-box {
             background: var(--color-bg); border: 1px solid rgba(142, 112, 75, 0.3);
             padding: 1.1rem 1.2rem; margin-bottom: 1.15rem; border-radius: 4px;
@@ -388,6 +423,8 @@
         @media (max-width: 768px) {
             .seat-group { padding: 1.25rem 1rem 1.35rem; }
             .car-grid, .scooter-grid, .field-row, .field-row.cols-3, .mode-switcher { grid-template-columns: 1fr; }
+            .car-row-grid { grid-template-columns: minmax(0, 1.5fr) minmax(86px, 0.8fr); }
+            .car-row-grid .car-primary-col { grid-column: 1 / -1; }
             .form-panel, .preview-panel { padding: 1.4rem 1.15rem; }
         }
     </style>
@@ -909,7 +946,7 @@
                             <div class="mode-switcher" role="tablist" aria-label="選擇租車模式">
                                 <button type="button" class="mode-btn is-active" id="mode-single-btn" data-mode="single" role="tab" aria-selected="true">
                                     <strong>全程同一組車款</strong>
-                                    <span>單租汽車、機車，或全程同時並租</span>
+                                    <span>單台或多台汽車、機車，皆可同時混搭</span>
                                 </button>
                                 <button type="button" class="mode-btn" id="mode-split-btn" data-mode="split" role="tab" aria-selected="false">
                                     <strong>分段混租／中途換車</strong>
@@ -919,26 +956,13 @@
 
                             <!-- 模式一：全程同一組車款 -->
                             <div class="single-mode-panel" id="single-mode-panel">
-                                <div class="field-row">
-                                    <div class="field">
-                                        <label for="f-car-primary">汽車主選 <small>（只租機車請留空）</small></label>
-                                        <select id="f-car-primary">
-                                            <option value="">不租汽車</option>
-                                        </select>
-                                    </div>
-                                    <div class="field">
-                                        <label for="f-car-backup">汽車備選 <small>（旺季建議多填 1 款）</small></label>
-                                        <select id="f-car-backup">
-                                            <option value="">無備選</option>
-                                        </select>
-                                    </div>
+                                <div class="car-rows-list" id="single-car-rows"></div>
+                                <div class="car-add-bar">
+                                    <button type="button" class="btn-add-car" id="btn-add-single-car">＋ 加租其他車款</button>
+                                    <span class="car-multi-hint">同款多台請直接選台數；混搭不同車款點此新增</span>
                                 </div>
-                                <label class="check-inline" id="mix-specify-wrap" style="display:none;">
-                                    <input type="checkbox" id="f-mix-specify">
-                                    <span>混合車種（編號 3 或 5）願加價 $100／天指定特定車款</span>
-                                </label>
 
-                                <div class="field-row" style="margin-top:0.85rem;">
+                                <div class="field-row" style="margin-top:0.95rem;">
                                     <div class="field">
                                         <label for="f-scooter-std">一般機車（$350／天）</label>
                                         <select id="f-scooter-std"></select>
@@ -1300,9 +1324,7 @@
                 });
             });
 
-            // 4. 共用工具與單段下拉初始化
-            var selPrimary = document.getElementById('f-car-primary');
-            var selBackup = document.getElementById('f-car-backup');
+            // 4. 共用工具與下拉初始化
             var buildCarOptions = function (sel, emptyLabel) {
                 sel.innerHTML = '';
                 sel.add(new Option(emptyLabel, ''));
@@ -1315,12 +1337,11 @@
                     sel.appendChild(grp);
                 });
             };
-            buildCarOptions(selPrimary, '不租汽車');
-            buildCarOptions(selBackup, '無備選');
 
-            var fillNums = function (el, max, unit, defVal) {
+            var fillNums = function (el, max, unit, defVal, minVal) {
+                var start = typeof minVal === 'number' ? minVal : 0;
                 el.innerHTML = '';
-                for (var i = 0; i <= max; i++) el.add(new Option(i + ' ' + unit, String(i)));
+                for (var i = start; i <= max; i++) el.add(new Option(i + ' ' + unit, String(i)));
                 el.value = String(defVal);
             };
             fillNums(document.getElementById('f-scooter-std'), 15, '台', 0);
@@ -1373,13 +1394,133 @@
                 });
             });
 
-            // 6. 單段 / 分段混租狀態管理
+            // 6. 單段 / 分段混租狀態管理（均支援多台同款與混搭不同汽車）
             var rentalMode = 'single'; // 'single' | 'split'
             var segSeq = 1;
             var segments = [];
             var MAX_SEGMENTS = 6;
+            var MAX_CAR_ROWS = 5;
+
+            var makeCarRow = function (opts) {
+                opts = opts || {};
+                return {
+                    primary: opts.primary || '',
+                    backup: opts.backup || '',
+                    qty: Math.max(1, Number(opts.qty) || 1),
+                    mixSpecify: Boolean(opts.mixSpecify)
+                };
+            };
+            var singleCars = [ makeCarRow() ];
+
+            var renderCarRows = function (containerEl, list, opts) {
+                opts = opts || {};
+                containerEl.innerHTML = '';
+                var isMulti = list.length > 1;
+                list.forEach(function (item, idx) {
+                    var box = document.createElement('div');
+                    box.className = 'car-row-box' + (isMulti ? ' is-multi' : '');
+                    var hasMix = (item.primary && CAR_MAP[item.primary] && CAR_MAP[item.primary].mix) ||
+                                 (item.backup && CAR_MAP[item.backup] && CAR_MAP[item.backup].mix);
+                    var emptyPrimary = (idx === 0 && opts.allowEmptyFirst) ? '不租汽車' : '請選擇汽車';
+
+                    box.innerHTML =
+                        (isMulti ? (
+                            '<div class="car-row-head">' +
+                                '<span>汽車 ' + (idx + 1) + '</span>' +
+                                '<button type="button" class="car-row-del" data-car-del="' + idx + '">移除</button>' +
+                            '</div>'
+                        ) : '') +
+                        '<div class="car-row-grid">' +
+                            '<div class="field car-primary-col"><label>汽車主選' + (!isMulti && opts.allowEmptyFirst ? ' <small>（只租機車請留空）</small>' : '') + '</label><select data-car-field="primary"></select></div>' +
+                            '<div class="field"><label>備選車款</label><select data-car-field="backup"></select></div>' +
+                            '<div class="field"><label>台數</label><select data-car-field="qty"></select></div>' +
+                        '</div>' +
+                        (hasMix ? '<label class="check-inline"><input type="checkbox" data-car-field="mixSpecify"' + (item.mixSpecify ? ' checked' : '') + '><span>混合車種（編號 3 或 5）願加價 $100／天／台指定特定車款</span></label>' : '');
+
+                    var sp = box.querySelector('[data-car-field="primary"]');
+                    var sb = box.querySelector('[data-car-field="backup"]');
+                    var sq = box.querySelector('[data-car-field="qty"]');
+                    buildCarOptions(sp, emptyPrimary);
+                    buildCarOptions(sb, '無備選');
+                    fillNums(sq, 6, '台', item.qty, 1);
+                    sp.value = item.primary;
+                    sb.value = item.backup;
+                    sb.disabled = !item.primary;
+                    sq.disabled = !item.primary;
+
+                    var delBtn = box.querySelector('[data-car-del]');
+                    if (delBtn) {
+                        delBtn.addEventListener('click', function () {
+                            list.splice(idx, 1);
+                            if (opts.onRerender) opts.onRerender();
+                            updateAll();
+                        });
+                    }
+
+                    sp.addEventListener('change', function () {
+                        item.primary = sp.value;
+                        if (item.backup === item.primary) item.backup = '';
+                        if (!item.primary) { item.backup = ''; item.qty = 1; item.mixSpecify = false; }
+                        var nextHasMix = (item.primary && CAR_MAP[item.primary] && CAR_MAP[item.primary].mix) ||
+                                         (item.backup && CAR_MAP[item.backup] && CAR_MAP[item.backup].mix);
+                        if (!nextHasMix) item.mixSpecify = false;
+                        if (opts.onRerender) opts.onRerender();
+                        updateAll();
+                    });
+                    sb.addEventListener('change', function () {
+                        item.backup = sb.value;
+                        if (item.primary === item.backup) item.backup = '';
+                        var nextHasMix = (item.primary && CAR_MAP[item.primary] && CAR_MAP[item.primary].mix) ||
+                                         (item.backup && CAR_MAP[item.backup] && CAR_MAP[item.backup].mix);
+                        if (!nextHasMix) item.mixSpecify = false;
+                        if (opts.onRerender) opts.onRerender();
+                        updateAll();
+                    });
+                    sq.addEventListener('change', function () {
+                        item.qty = Math.max(1, Number(sq.value) || 1);
+                        updateAll();
+                    });
+                    var mixChk = box.querySelector('[data-car-field="mixSpecify"]');
+                    if (mixChk) {
+                        mixChk.addEventListener('change', function () {
+                            item.mixSpecify = mixChk.checked;
+                            updateAll();
+                        });
+                    }
+                    containerEl.appendChild(box);
+                });
+                if (opts.addBtn) opts.addBtn.disabled = list.length >= MAX_CAR_ROWS;
+            };
+
+            var singleCarRowsEl = document.getElementById('single-car-rows');
+            var addSingleCarBtn = document.getElementById('btn-add-single-car');
+            var renderSingleCars = function () {
+                renderCarRows(singleCarRowsEl, singleCars, {
+                    allowEmptyFirst: true,
+                    addBtn: addSingleCarBtn,
+                    onRerender: renderSingleCars
+                });
+            };
+            addSingleCarBtn.addEventListener('click', function () {
+                if (singleCars.length >= MAX_CAR_ROWS) return;
+                singleCars.push(makeCarRow());
+                renderSingleCars();
+                updateAll();
+            });
+            renderSingleCars();
+
+            var getDefaultCarList = function () {
+                var picked = singleCars.filter(function (c) { return c.primary && CAR_MAP[c.primary]; });
+                if (picked.length) {
+                    return picked.map(function (c) { return makeCarRow(c); });
+                }
+                return [ makeCarRow({ primary: '8', qty: 1 }) ];
+            };
 
             var makeSeg = function (opts) {
+                var cars = Array.isArray(opts.cars) && opts.cars.length
+                    ? opts.cars.map(function (c) { return makeCarRow(c); })
+                    : [ makeCarRow({ primary: opts.carPrimary || '', backup: opts.carBackup || '', qty: opts.carQty || 1 }) ];
                 return {
                     uid: 'seg-' + (segSeq++),
                     startDate: opts.startDate || arrDate.value,
@@ -1387,9 +1528,7 @@
                     endDate: opts.endDate || depDate.value,
                     endTime: opts.endTime || depTimeEl.value || '14:00',
                     kind: opts.kind || 'scooter', // 'scooter' | 'car' | 'both'
-                    carPrimary: opts.carPrimary || '',
-                    carBackup: opts.carBackup || '',
-                    mixSpecify: Boolean(opts.mixSpecify),
+                    cars: cars,
                     scooterStd: Number(opts.scooterStd || 0),
                     scooterNew: Number(opts.scooterNew || 0)
                 };
@@ -1410,11 +1549,10 @@
                     s1EndD = aD; s1EndT = (aT < '17:00' ? '18:00' : aT);
                     s2EndD = dD; s2EndT = (dT > '09:00' ? '09:00' : dT);
                 }
-                var prefCar = selPrimary.value || '8';
                 var prefStd = Math.max(1, Number(document.getElementById('f-scooter-std').value) || 0);
                 segments = [
                     makeSeg({ startDate: aD, startTime: aT, endDate: s1EndD, endTime: s1EndT, kind: 'scooter', scooterStd: prefStd }),
-                    makeSeg({ startDate: s1EndD, startTime: s1EndT, endDate: s2EndD, endTime: s2EndT, kind: 'car', carPrimary: prefCar, carBackup: selBackup.value || '' }),
+                    makeSeg({ startDate: s1EndD, startTime: s1EndT, endDate: s2EndD, endTime: s2EndT, kind: 'car', cars: getDefaultCarList() }),
                     makeSeg({ startDate: s2EndD, startTime: s2EndT, endDate: dD, endTime: dT, kind: 'scooter', scooterStd: prefStd })
                 ];
                 renderSegments();
@@ -1427,11 +1565,10 @@
                 var span = diffDays(aD, dD);
                 var midD = span >= 2 ? addDays(aD, 1) : dD;
                 var midT = (midD === dD && dT <= '09:00') ? '08:00' : '09:00';
-                var prefCar = selPrimary.value || '8';
                 var prefStd = Math.max(1, Number(document.getElementById('f-scooter-std').value) || 0);
                 segments = [
                     makeSeg({ startDate: aD, startTime: aT, endDate: midD, endTime: midT, kind: 'scooter', scooterStd: prefStd }),
-                    makeSeg({ startDate: midD, startTime: midT, endDate: dD, endTime: dT, kind: 'car', carPrimary: prefCar, carBackup: selBackup.value || '' })
+                    makeSeg({ startDate: midD, startTime: midT, endDate: dD, endTime: dT, kind: 'car', cars: getDefaultCarList() })
                 ];
                 renderSegments();
                 updateAll();
@@ -1485,26 +1622,43 @@
                 return { cost: single * qty, desc: desc };
             };
 
+            var evaluateCarList = function (carList, totalHours) {
+                var validItems = carList.filter(function (c) { return c.primary && CAR_MAP[c.primary]; });
+                var cost = 0, msgParts = [], detailParts = [], totalCount = 0;
+                var multiMode = validItems.length > 1;
+                validItems.forEach(function (item) {
+                    var car = CAR_MAP[item.primary];
+                    var qty = Math.max(1, Number(item.qty) || 1);
+                    totalCount += qty;
+                    var cRes = calcCarCost(car, totalHours, item.mixSpecify);
+                    var sub = cRes.cost * qty;
+                    cost += sub;
+                    var showQty = (qty > 1 || multiMode);
+                    var t = '汽車編號 ' + car.id + '（' + car.name + '）' + (showQty ? ' × ' + qty + ' 台' : '');
+                    if (item.backup && CAR_MAP[item.backup]) {
+                        t += showQty ? '（備選編號 ' + item.backup + ' ' + CAR_MAP[item.backup].name + '）'
+                                     : ' 或 編號 ' + item.backup + '（' + CAR_MAP[item.backup].name + '）';
+                    }
+                    if (item.mixSpecify && car.mix) t += '（願加$100/天' + (qty > 1 ? '/台' : '') + '指定）';
+                    msgParts.push(t);
+                    detailParts.push('汽車編號 ' + car.id + '（' + car.name + '）' + (qty > 1 ? ' × ' + qty + ' 台' : '') + '（' + cRes.desc + '）：約 $' + sub.toLocaleString());
+                });
+                return { count: totalCount, cost: cost, msgParts: msgParts, detailParts: detailParts };
+            };
+
             var evaluateSegment = function (seg) {
                 var hrs = calcHours(seg.startDate, seg.startTime, seg.endDate, seg.endTime);
-                var useCar = (seg.kind === 'car' || seg.kind === 'both') && seg.carPrimary && CAR_MAP[seg.carPrimary];
+                var wantCar = (seg.kind === 'car' || seg.kind === 'both');
+                var carEval = wantCar ? evaluateCarList(seg.cars, hrs) : { count: 0, cost: 0, msgParts: [], detailParts: [] };
                 var useStd = (seg.kind === 'scooter' || seg.kind === 'both') && seg.scooterStd > 0;
                 var useNew = (seg.kind === 'scooter' || seg.kind === 'both') && seg.scooterNew > 0;
-                var hasVeh = Boolean(useCar || useStd || useNew);
+                var hasVeh = Boolean(carEval.count > 0 || useStd || useNew);
                 if (hrs <= 0) return { valid: false, err: '結束時間須晚於開始時間', hrs: hrs, cost: 0, text: '', detail: '' };
                 if (!hasVeh) return { valid: false, err: '請為此段選擇至少 1 項車款', hrs: hrs, cost: 0, text: '（未選車款）', detail: '' };
 
-                var cost = 0, parts = [], detailParts = [];
-                if (useCar) {
-                    var c = CAR_MAP[seg.carPrimary];
-                    var cRes = calcCarCost(c, hrs, seg.mixSpecify);
-                    cost += cRes.cost;
-                    var t = '汽車編號 ' + c.id + '（' + c.name + '）';
-                    if (seg.carBackup && CAR_MAP[seg.carBackup]) t += ' 或 編號 ' + seg.carBackup + '（' + CAR_MAP[seg.carBackup].name + '）';
-                    if (seg.mixSpecify && c.mix) t += '（願加$100/天指定）';
-                    parts.push(t);
-                    detailParts.push('汽車編號 ' + c.id + '（' + cRes.desc + '）$' + cRes.cost.toLocaleString());
-                }
+                var cost = carEval.cost;
+                var parts = carEval.msgParts.slice();
+                var detailParts = carEval.detailParts.map(function (d) { return d.replace('：約 ', ' '); });
                 if (useStd) {
                     var sRes = calcScooterCost(350, seg.scooterStd, hrs);
                     cost += sRes.cost;
@@ -1536,8 +1690,6 @@
 
                     var showCar = (seg.kind === 'car' || seg.kind === 'both');
                     var showScooter = (seg.kind === 'scooter' || seg.kind === 'both');
-                    var hasMix = (seg.carPrimary && CAR_MAP[seg.carPrimary] && CAR_MAP[seg.carPrimary].mix) ||
-                                 (seg.carBackup && CAR_MAP[seg.carBackup] && CAR_MAP[seg.carBackup].mix);
 
                     card.innerHTML =
                         '<div class="seg-head">' +
@@ -1560,14 +1712,14 @@
                             '<button type="button" class="seg-kind-btn' + (seg.kind === 'both' ? ' is-active' : '') + '" data-seg-kind="both">汽機車並租</button>' +
                         '</div>' +
                         (showCar ? (
-                            '<div class="field-row">' +
-                                '<div class="field"><label>汽車主選</label><select data-seg-field="carPrimary"></select></div>' +
-                                '<div class="field"><label>汽車備選</label><select data-seg-field="carBackup"></select></div>' +
-                            '</div>' +
-                            (hasMix ? '<label class="check-inline"><input type="checkbox" data-seg-field="mixSpecify"' + (seg.mixSpecify ? ' checked' : '') + '><span>混合車種願加價 $100／天指定車款</span></label>' : '')
+                            '<div class="car-rows-list" data-seg-cars="' + seg.uid + '"></div>' +
+                            '<div class="car-add-bar">' +
+                                '<button type="button" class="btn-add-car" data-seg-add-car="' + seg.uid + '">＋ 此段加租其他車款</button>' +
+                                '<span class="car-multi-hint">同款多台直接選台數，混搭不同車款點此新增</span>' +
+                            '</div>'
                         ) : '') +
                         (showScooter ? (
-                            '<div class="field-row" style="margin-top:' + (showCar ? '0.75rem' : '0') + ';">' +
+                            '<div class="field-row" style="margin-top:' + (showCar ? '0.85rem' : '0') + ';">' +
                                 '<div class="field"><label>一般機車（$350／天）</label><select data-seg-field="scooterStd"></select></div>' +
                                 '<div class="field"><label>NEW 新車款機車（$400／天）</label><select data-seg-field="scooterNew"></select></div>' +
                             '</div>'
@@ -1575,12 +1727,19 @@
                         '<div class="seg-summary" data-seg-summary="' + seg.uid + '"></div>';
 
                     if (showCar) {
-                        var sp = card.querySelector('[data-seg-field="carPrimary"]');
-                        var sb = card.querySelector('[data-seg-field="carBackup"]');
-                        buildCarOptions(sp, '請選擇汽車');
-                        buildCarOptions(sb, '無備選');
-                        sp.value = seg.carPrimary;
-                        sb.value = seg.carBackup;
+                        var segCarBox = card.querySelector('[data-seg-cars="' + seg.uid + '"]');
+                        var segAddBtn = card.querySelector('[data-seg-add-car="' + seg.uid + '"]');
+                        renderCarRows(segCarBox, seg.cars, {
+                            allowEmptyFirst: false,
+                            addBtn: segAddBtn,
+                            onRerender: renderSegments
+                        });
+                        segAddBtn.addEventListener('click', function () {
+                            if (seg.cars.length >= MAX_CAR_ROWS) return;
+                            seg.cars.push(makeCarRow());
+                            renderSegments();
+                            updateAll();
+                        });
                     }
                     if (showScooter) {
                         fillNums(card.querySelector('[data-seg-field="scooterStd"]'), 15, '台', seg.scooterStd);
@@ -1603,29 +1762,22 @@
                             var nextKind = kbtn.getAttribute('data-seg-kind');
                             seg.kind = nextKind;
                             if (nextKind === 'scooter' && seg.scooterStd === 0 && seg.scooterNew === 0) seg.scooterStd = 1;
-                            if (nextKind === 'car' && !seg.carPrimary) seg.carPrimary = '8';
+                            if ((nextKind === 'car' || nextKind === 'both') && !seg.cars.some(function (c) { return c.primary; })) {
+                                seg.cars = [ makeCarRow({ primary: '8', qty: 1 }) ];
+                            }
                             renderSegments();
                             updateAll();
                         });
                     });
 
-                    // 綁定此段欄位更新
+                    // 綁定此段日期時間與機車欄位更新
                     card.querySelectorAll('[data-seg-field]').forEach(function (inp) {
                         var field = inp.getAttribute('data-seg-field');
                         var handler = function () {
-                            if (field === 'mixSpecify') {
-                                seg.mixSpecify = inp.checked;
-                            } else if (field === 'scooterStd' || field === 'scooterNew') {
+                            if (field === 'scooterStd' || field === 'scooterNew') {
                                 seg[field] = Number(inp.value);
                             } else {
                                 seg[field] = inp.value;
-                            }
-                            if (field === 'carPrimary' && seg.carBackup === seg.carPrimary) seg.carBackup = '';
-                            if (field === 'carPrimary' || field === 'carBackup') {
-                                var nextHasMix = (seg.carPrimary && CAR_MAP[seg.carPrimary] && CAR_MAP[seg.carPrimary].mix) ||
-                                                 (seg.carBackup && CAR_MAP[seg.carBackup] && CAR_MAP[seg.carBackup].mix);
-                                if (!nextHasMix) seg.mixSpecify = false;
-                                renderSegments();
                             }
                             updateAll();
                         };
@@ -1689,15 +1841,8 @@
                     if (!depDate.value || depDate.value < arrDate.value) depDate.value = arrDate.value;
                 }
 
-                var curPid = selPrimary.value;
-                var curBid = selBackup.value;
                 var curStd = Number(document.getElementById('f-scooter-std').value);
                 var curNew = Number(document.getElementById('f-scooter-new').value);
-
-                // 單段混合車種勾選顯示
-                var singleHasMix = (curPid && CAR_MAP[curPid].mix) || (curBid && CAR_MAP[curBid].mix);
-                document.getElementById('mix-specify-wrap').style.display = singleHasMix ? 'inline-flex' : 'none';
-                if (!singleHasMix) document.getElementById('f-mix-specify').checked = false;
 
                 // 行李補充欄顯示
                 var lugOver = document.querySelector('input[name="luggage-over"]:checked').value;
@@ -1731,19 +1876,17 @@
                     if ((curStd > 0 || curNew > 0) && depTime && depTime < '09:45') {
                         warnings.push('提醒：若您需於早上 09:00 前還車（早班機通常須提前報到），機車行李需自行處理。');
                     }
-                    var specifyMix = document.getElementById('f-mix-specify').checked;
+                    var carEval = evaluateCarList(singleCars, totalHours);
                     if (totalHours <= 0) {
                         estTotalEl.textContent = '請確認離開時間晚於抵達時間';
                         estDetailEl.textContent = '調整去／回程日期與時間後會即時試算參考租金。';
-                    } else if (!curPid && curStd === 0 && curNew === 0) {
+                    } else if (carEval.count === 0 && curStd === 0 && curNew === 0) {
                         estTotalEl.textContent = '請選擇至少 1 項車款';
                         estDetailEl.textContent = '請在左側第 3 步選擇欲預約的汽車或機車，系統會即時試算參考租金。';
                     } else {
-                        if (curPid) {
-                            var car = CAR_MAP[curPid];
-                            var cRes = calcCarCost(car, totalHours, specifyMix);
-                            grandTotal += cRes.cost;
-                            detailLines.push('汽車編號 ' + car.id + '（' + car.name + '）' + cRes.desc + '：約 $' + cRes.cost.toLocaleString());
+                        if (carEval.count > 0) {
+                            grandTotal += carEval.cost;
+                            detailLines = detailLines.concat(carEval.detailParts);
                         }
                         if (curStd > 0) {
                             var sRes = calcScooterCost(350, curStd, totalHours);
@@ -1763,13 +1906,7 @@
                         estDetailEl.textContent = detailLines.join('\n') + '\n（實際費用以車行現場與 LINE 確認為準）';
                     }
 
-                    var vehParts = [];
-                    if (curPid) {
-                        var cText = '汽車編號 ' + curPid + '（' + CAR_MAP[curPid].name + '）';
-                        if (curBid) cText += ' 或 編號 ' + curBid + '（' + CAR_MAP[curBid].name + '）';
-                        if (specifyMix) cText += '（願加$100/天指定車款）';
-                        vehParts.push(cText);
-                    }
+                    var vehParts = carEval.msgParts.slice();
                     if (curStd > 0) vehParts.push('一般機車 ' + curStd + ' 台（$350/天）');
                     if (curNew > 0) vehParts.push('NEW 新車款機車 ' + curNew + ' 台（$400/天）');
                     vehMsgBlock.push('預約車款：' + (vehParts.length ? vehParts.join(' ＋ ') : '（尚未選擇車款）'));
@@ -1872,8 +2009,9 @@
                     'https://line.me/R/oaMessage/' + encodeURIComponent(LINE_OA_ID) + '/?' + encodeURIComponent(msg);
             };
 
-            // 綁定靜態欄位事件（排除動態段落內欄位，避免重複綁定）
+            // 綁定靜態欄位事件（排除動態汽車列與分段段落內欄位，避免重複綁定）
             document.querySelectorAll('.form-panel input, .form-panel select').forEach(function (el) {
+                if (el.closest('#single-car-rows') || el.closest('#segments-list')) return;
                 el.addEventListener('input', updateAll);
                 el.addEventListener('change', updateAll);
             });
@@ -1885,7 +2023,8 @@
                 if (!arrDate.value || !depDate.value) missing.push('去程與回程日期');
                 if (!(document.getElementById('f-arr-no').value || '').trim()) missing.push('去程航班／船班號');
                 if (rentalMode === 'single') {
-                    if (!selPrimary.value && Number(document.getElementById('f-scooter-std').value) === 0 && Number(document.getElementById('f-scooter-new').value) === 0) {
+                    var hasAnyCar = singleCars.some(function (c) { return c.primary && CAR_MAP[c.primary]; });
+                    if (!hasAnyCar && Number(document.getElementById('f-scooter-std').value) === 0 && Number(document.getElementById('f-scooter-new').value) === 0) {
                         missing.push('預約車款（至少選一項汽車或機車）');
                     }
                 } else {
