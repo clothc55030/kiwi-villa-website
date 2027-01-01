@@ -121,7 +121,7 @@
         /* 手機橫滑導引列（桌機隱藏，≤768px 顯示） */
         .swipe-bar { display: none; }
         .swipe-hint {
-            font-size: 0.78rem; color: var(--grp-color); font-weight: 500;
+            font-size: 0.78rem; color: var(--grp-color, var(--color-accent-text)); font-weight: 500;
             letter-spacing: 0.04em; display: inline-flex; align-items: center; gap: 0.3rem;
         }
         .swipe-ctrl { display: inline-flex; align-items: center; gap: 0.35rem; flex-shrink: 0; }
@@ -135,7 +135,7 @@
             display: inline-flex; align-items: center; justify-content: center;
             cursor: pointer; padding: 0; transition: all 0.18s ease;
         }
-        .swipe-btn:active { background: var(--grp-color); border-color: var(--grp-color); color: #fff; }
+        .swipe-btn:active { background: var(--grp-color, var(--color-accent)); border-color: var(--grp-color, var(--color-accent)); color: #fff; }
         .swipe-btn:disabled { opacity: 0.32; cursor: default; }
 
         /* 車款卡片與車照 */
@@ -448,6 +448,7 @@
             .seat-group-title { font-size: 1.18rem; }
             .seat-group-desc { font-size: 0.8rem; line-height: 1.6; }
             .swipe-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.65rem; }
+            .perks-grid,
             .car-grid:not(.single-col) {
                 display: flex; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden;
                 scroll-snap-type: x mandatory; scroll-padding-left: 0.15rem;
@@ -455,9 +456,18 @@
                 padding: 0.1rem 0.15rem 0.75rem; margin: 0 -0.15rem;
                 scrollbar-width: thin; scrollbar-color: rgba(142, 112, 75, 0.38) transparent;
             }
+            .perks-grid::-webkit-scrollbar,
             .car-grid:not(.single-col)::-webkit-scrollbar { height: 5px; }
+            .perks-grid::-webkit-scrollbar-track,
             .car-grid:not(.single-col)::-webkit-scrollbar-track { background: rgba(22, 36, 49, 0.06); border-radius: 99px; }
+            .perks-grid::-webkit-scrollbar-thumb,
             .car-grid:not(.single-col)::-webkit-scrollbar-thumb { background: rgba(142, 112, 75, 0.45); border-radius: 99px; }
+            .perks-grid .surface-card {
+                flex: 0 0 78%; min-width: 235px; max-width: 310px;
+                scroll-snap-align: start; padding: 1.15rem 1.1rem;
+            }
+            .perks-grid .surface-card h3 { font-size: 1.06rem; margin-bottom: 0.45rem; }
+            .perks-grid .surface-card p { font-size: 0.84rem; line-height: 1.7; }
             .car-grid:not(.single-col) .car-card {
                 flex: 0 0 74%; min-width: 215px; max-width: 295px;
                 scroll-snap-align: start; padding: 0.9rem 0.95rem 1rem;
@@ -470,7 +480,18 @@
             .car-card .car-prices { padding: 0.5rem 0; margin-bottom: 0.5rem; }
             .car-card .car-price-item strong { font-size: 1.05rem; }
             .car-card .car-overtime { font-size: 0.75rem; line-height: 1.45; }
-            .scooter-grid, .field-row, .field-row.cols-3, .mode-switcher { grid-template-columns: 1fr; }
+            .scooter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+            .scooter-card { padding: 0.75rem 0.7rem 0.85rem; gap: 0.38rem; }
+            .scooter-card .vehicle-photo { margin-bottom: 0.35rem; aspect-ratio: auto; }
+            .scooter-card .vehicle-photo img { aspect-ratio: 16 / 9; height: auto; }
+            .scooter-card .photo-ref-bar { position: static; display: block; font-size: 0.64rem; padding: 0.22rem 0.35rem; line-height: 1.35; letter-spacing: 0.02em; }
+            .scooter-card .card-tag { font-size: 0.68rem; padding: 0.14rem 0.45rem; margin-bottom: 0.1rem; }
+            .scooter-card h3 { font-size: 0.96rem; line-height: 1.3; margin-bottom: 0; }
+            .scooter-price { font-size: 1.32rem; line-height: 1.2; }
+            .scooter-price small { display: block; font-size: 0.68rem; line-height: 1.4; margin-top: 0.15rem; }
+            .scooter-card > p:not(.scooter-notice) { font-size: 0.76rem; line-height: 1.55; }
+            .scooter-notice { font-size: 0.7rem; padding: 0.42rem 0.5rem; line-height: 1.45; }
+            .field-row, .field-row.cols-3, .mode-switcher { grid-template-columns: 1fr; }
             .car-row-grid { grid-template-columns: minmax(0, 1.5fr) minmax(86px, 0.8fr); }
             .car-row-grid .car-primary-col { grid-column: 1 / -1; }
             .form-panel, .preview-panel { padding: 1.4rem 1.15rem; }
@@ -675,7 +696,7 @@
         <section class="content-section reveal-up">
             <p class="sec-kicker">Why Book With Us</p>
             <h2 class="sec-title">透過期遇預約配合車行的三大省心服務</h2>
-            <div class="grid-3">
+            <div class="grid-3 perks-grid">
                 <div class="surface-card">
                     <h3>機場／碼頭免費接駁</h3>
                     <p>抵達澎湖機場或馬公港碼頭後，配合車行專車免費接駁往返車行取還車，不用頂著太陽拉行李找路（註：租期一天內僅提供單趟接或送，取還都在機場例外）。</p>
@@ -1426,38 +1447,37 @@
                 return (e - s) / 36e5;
             };
 
-            // 5. 座位篩選頁籤（5 / 7 / 8 / 9 人座明顯區隔）＋ 手機版分區左右橫滑導引
+            // 5. 座位篩選頁籤（5 / 7 / 8 / 9 人座明顯區隔）＋ 手機版橫滑導引（三大服務與各座位分區共用）
             var swipeUpdaters = [];
-            document.querySelectorAll('.seat-group').forEach(function (grp) {
-                var grid = grp.querySelector('.car-grid:not(.single-col)');
-                if (!grid) return;
-                var cards = Array.from(grid.querySelectorAll('.car-card'));
-                var total = cards.length;
+            var initSwipeTrack = function (trackEl, itemSel, hintText, prevLabel, nextLabel) {
+                if (!trackEl) return;
+                var items = Array.from(trackEl.querySelectorAll(itemSel));
+                var total = items.length;
                 if (total <= 1) return;
 
                 var bar = document.createElement('div');
                 bar.className = 'swipe-bar';
                 bar.innerHTML =
-                    '<span class="swipe-hint">← 左右滑動看全部 ' + total + ' 款</span>' +
+                    '<span class="swipe-hint">' + hintText + '</span>' +
                     '<div class="swipe-ctrl">' +
-                        '<button type="button" class="swipe-btn" data-swipe-dir="-1" aria-label="上一款車">‹</button>' +
+                        '<button type="button" class="swipe-btn" data-swipe-dir="-1" aria-label="' + prevLabel + '">‹</button>' +
                         '<span class="swipe-counter">1 / ' + total + '</span>' +
-                        '<button type="button" class="swipe-btn" data-swipe-dir="1" aria-label="下一款車">›</button>' +
+                        '<button type="button" class="swipe-btn" data-swipe-dir="1" aria-label="' + nextLabel + '">›</button>' +
                     '</div>';
-                grid.parentNode.insertBefore(bar, grid);
+                trackEl.parentNode.insertBefore(bar, trackEl);
 
                 var counterEl = bar.querySelector('.swipe-counter');
                 var prevBtn = bar.querySelector('[data-swipe-dir="-1"]');
                 var nextBtn = bar.querySelector('[data-swipe-dir="1"]');
 
                 var getActiveIndex = function () {
-                    if (grid.scrollWidth <= grid.clientWidth + 2) return 0;
-                    if (grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 6) return total - 1;
-                    var base = cards[0].offsetLeft;
-                    var cur = grid.scrollLeft;
+                    if (trackEl.scrollWidth <= trackEl.clientWidth + 2) return 0;
+                    if (trackEl.scrollLeft + trackEl.clientWidth >= trackEl.scrollWidth - 6) return total - 1;
+                    var base = items[0].offsetLeft;
+                    var cur = trackEl.scrollLeft;
                     var best = 0, minDiff = Infinity;
                     for (var i = 0; i < total; i++) {
-                        var diff = Math.abs((cards[i].offsetLeft - base) - cur);
+                        var diff = Math.abs((items[i].offsetLeft - base) - cur);
                         if (diff < minDiff) { minDiff = diff; best = i; }
                     }
                     return best;
@@ -1471,16 +1491,16 @@
                 };
 
                 var stepTo = function (delta) {
-                    var base = cards[0].offsetLeft;
+                    var base = items[0].offsetLeft;
                     var nextIdx = Math.max(0, Math.min(total - 1, getActiveIndex() + delta));
-                    grid.scrollTo({ left: cards[nextIdx].offsetLeft - base, behavior: 'smooth' });
+                    trackEl.scrollTo({ left: items[nextIdx].offsetLeft - base, behavior: 'smooth' });
                 };
 
                 prevBtn.addEventListener('click', function () { stepTo(-1); });
                 nextBtn.addEventListener('click', function () { stepTo(1); });
 
                 var rafId = 0;
-                grid.addEventListener('scroll', function () {
+                trackEl.addEventListener('scroll', function () {
                     if (rafId) return;
                     rafId = window.requestAnimationFrame(function () {
                         rafId = 0;
@@ -1490,6 +1510,13 @@
                 window.addEventListener('resize', syncBar);
                 swipeUpdaters.push(syncBar);
                 syncBar();
+            };
+
+            initSwipeTrack(document.querySelector('.perks-grid'), '.surface-card', '← 左右滑動看 3 大服務', '上一項服務', '下一項服務');
+            document.querySelectorAll('.seat-group').forEach(function (grp) {
+                var grid = grp.querySelector('.car-grid:not(.single-col)');
+                var count = grid ? grid.querySelectorAll('.car-card').length : 0;
+                initSwipeTrack(grid, '.car-card', '← 左右滑動看全部 ' + count + ' 款', '上一款車', '下一款車');
             });
 
             document.querySelectorAll('.filter-tab').forEach(function (tab) {
